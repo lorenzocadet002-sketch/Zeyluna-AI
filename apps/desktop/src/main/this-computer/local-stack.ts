@@ -164,6 +164,13 @@ export function parseStackEnv(env: string): Map<string, string> {
     const value = double ?? single ?? (gap + bare).replace(/\s+#.*$/, "").trim();
     values.set(name!, value);
   }
+  // Phase 4 renamed RAKAZO_* to ZEYLUNA_*: a stack .env written before then
+  // keeps working, the new name winning when both are present.
+  for (const [name, value] of values) {
+    if (!name.startsWith("RAKAZO_")) continue;
+    const renamed = `ZEYLUNA_${name.slice("RAKAZO_".length)}`;
+    if (!values.has(renamed)) values.set(renamed, value);
+  }
   return values;
 }
 
