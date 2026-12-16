@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Web:** The supplied visual interface now fronts the main chat, with the multi-agent sidebar and avatars connected to real Zeyluna bots, threads, approvals and Usage. Existing account and feature routes remain available behind it.
+
 ### Changed
 
 - **Self-hosting:** Container images, install downloads, desktop updates, plugin listings, and support now resolve to this project's own repository and registry instead of the upstream hosted service. No paid hosted service is required; existing instance and operator configuration remain available.

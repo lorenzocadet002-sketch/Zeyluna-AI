@@ -26,6 +26,7 @@ const SERVER_PACKAGES = [
 const CLIENT_CODE = [
   "apps/mobile",
   "apps/web",
+  "apps/zeyluna-skin",
   "packages/chat-ui",
   "packages/page-kit",
   "packages/ui-web",
@@ -43,6 +44,7 @@ const BROWSER_CODE = [
   "apps/desktop/src/setup-renderer",
   "apps/mobile",
   "apps/web/src",
+  "apps/zeyluna-skin/src",
   "packages/chat-ui",
   "packages/page-kit",
   "packages/ui-web",
@@ -54,6 +56,7 @@ const SERVER_SUBPATH = /^@zeyluna\/core\/node(?:\/|$)/;
 const BUNDLED = ["apps/desktop"];
 // Each provider implementation lives in providers/<family>/<provider id>/ and stands alone.
 const PROVIDER_FOLDER = /^packages\/adapters\/src\/providers\/[^/]+\/[^/]+\//;
+const SUPPLIED_VISUAL_BODY = /^apps\/zeyluna-skin\/src\/(?:recovered|production)\//;
 
 const under = (dirs, file) => dirs.some((dir) => file.startsWith(`${dir}/`));
 
@@ -200,6 +203,7 @@ function findEagerImports(sources) {
   const shipped = sources.filter(
     ({ file }) =>
       !isTestCode(file) &&
+      !SUPPLIED_VISUAL_BODY.test(file) &&
       !/(?:^|\/)scripts\//.test(file) &&
       !client.some((dir) => file.startsWith(`${dir}/`)),
   );
@@ -292,7 +296,8 @@ function resolveRelativeModule(fromFile, specifier, knownFiles) {
 /** Shipped modules linked into a value-level circular import by static relative imports. */
 function findModuleCycles(sources) {
   const shipped = sources.filter(
-    ({ file }) => !isTestCode(file) && !/(?:^|\/)generated\//.test(file),
+    ({ file }) =>
+      !isTestCode(file) && !SUPPLIED_VISUAL_BODY.test(file) && !/(?:^|\/)generated\//.test(file),
   );
   const knownFiles = new Set(shipped.map(({ file }) => file));
   const adjacency = new Map();

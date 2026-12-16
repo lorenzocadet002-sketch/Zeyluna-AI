@@ -1,14 +1,14 @@
 import path from "node:path";
 import { lingui } from "@lingui/vite-plugin";
+import babel from "@rolldown/plugin-babel";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
 import { buildIdAt } from "@zeyluna/contracts/client-build";
 import {
   COMPUTER_SCREEN_PREFIX,
   COMPUTER_SCREEN_RUNTIME_PATH,
   contentSecurityPolicyFor,
 } from "@zeyluna/contracts/content-security-policy";
-import babel from "@rolldown/plugin-babel";
-import tailwindcss from "@tailwindcss/vite";
-import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 import { wuyingScreenAssets } from "../../packages/adapters/src/providers/computer/wuying/wuying-screen-assets.ts";
 import { wuyingScreenPolicy } from "../../packages/adapters/src/providers/computer/wuying/wuying-screen-policy.ts";
@@ -23,6 +23,7 @@ import {
   webServerSettings,
 } from "./server/preview-middleware.js";
 import { zeylunaPwa } from "./server/pwa-plugin.js";
+import { skinInterfaceMiddleware } from "./server/skin-interface.js";
 import { dedupeTldtsTrie } from "./server/tldts-trie.js";
 
 export default defineConfig(({ command, mode }) => {
@@ -112,13 +113,15 @@ export default defineConfig(({ command, mode }) => {
           proxyHosts = server.config.preview.allowedHosts;
           const { config } = server;
           const outDir = path.resolve(config.root, config.build.outDir);
-          // Returned as a post hook, so it runs after Vite's SPA fallback has resolved the page.
-          return attachPreviewMiddleware(server, settings, {
+          const afterFallback = attachPreviewMiddleware(server, settings, {
             root: config.root,
             outDir,
             assetsDir: path.join(outDir, config.build.assetsDir),
             assetsUrl: `${config.base}${config.build.assetsDir}/`,
           });
+          // Friend visual interface on main chat addresses; existing routes remain.
+          server.middlewares.use(skinInterfaceMiddleware(config.root));
+          return afterFallback;
         },
       },
       {

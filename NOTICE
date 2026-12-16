@@ -27,3 +27,7 @@ Nous Research, used under the MIT License:
   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
+
+The visual interface in apps/zeyluna-skin adapts a visual design supplied
+for Zeyluna AI. Its provenance and limits are recorded in that directory's
+README. No third-party trademark or hosted service is used by the interface.

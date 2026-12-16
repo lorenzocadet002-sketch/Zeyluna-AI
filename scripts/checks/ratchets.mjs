@@ -55,6 +55,12 @@ export async function loadRules(dir = rulesDir) {
 // them costs more than the rest of the run, so it skips that walk.
 const UNTRACKED = process.env.CI ? [] : ["--others", "--exclude-standard"];
 
+// The supplied visual interface keeps its recovered/production structure. It is
+// still gated by its own typecheck and production build; repository style
+// ratchets govern the Zeyluna code around it and the adapter/entry files.
+const SUPPLIED_VISUAL_BODY =
+  /^apps\/zeyluna-skin\/(?:src\/(?:recovered|production)\/|src\/zeyluna\/animation\/|manifests\/)/;
+
 export function repoFiles(root = repoRoot) {
   return execFileSync("git", ["ls-files", "-z", "--cached", ...UNTRACKED], {
     cwd: root,
@@ -62,7 +68,7 @@ export function repoFiles(root = repoRoot) {
     maxBuffer: 1 << 28,
   })
     .split("\0")
-    .filter(Boolean);
+    .filter((file) => file && !SUPPLIED_VISUAL_BODY.test(file));
 }
 
 /**

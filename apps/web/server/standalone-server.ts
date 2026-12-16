@@ -19,6 +19,7 @@ import { CONTENT_TYPES } from "./missing-asset.js";
 import type { Middleware } from "./preview-middleware.js";
 import { attachPreviewMiddleware, webServerSettings } from "./preview-middleware.js";
 import { novncRequestPath } from "./screen-proxy.js";
+import { skinInterfaceMiddleware } from "./skin-interface.js";
 
 const HOP_BY_HOP = new Set(["connection", "keep-alive", "proxy-connection", "transfer-encoding"]);
 
@@ -219,7 +220,12 @@ export function createWebServer(root: string, env: NodeJS.ProcessEnv): http.Serv
     assetsDir: path.join(dist, "assets"),
     assetsUrl: "/assets/",
   });
-  chain.push(forwardRequests(settings.api), staticFiles(dist), spaFallback(dist));
+  chain.push(
+    forwardRequests(settings.api),
+    skinInterfaceMiddleware(root, env),
+    staticFiles(dist),
+    spaFallback(dist),
+  );
   afterFallback();
   chain.push(staticFiles(dist));
   return server;

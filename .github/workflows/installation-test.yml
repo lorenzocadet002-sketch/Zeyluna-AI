@@ -1,0 +1,92 @@
+name: Installation test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/installation-test.yml
+      - apps/zeyluna-skin/**
+      - apps/web/server/skin-interface.ts
+      - apps/web/server/standalone-server.ts
+      - apps/web/vite.config.ts
+      - infra/compose/Dockerfile
+      - infra/compose/docker-compose.yml
+      - scripts/capture-installed-session.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: installation-test
+  cancel-in-progress: false
+
+jobs:
+  install:
+    name: Source installation and signed-in visual interface
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Prepare local installation environment
+        run: |
+          cp infra/compose/.env.images.example .env
+          python3 - <<'PY'
+          import secrets
+          from pathlib import Path
+          p = Path('.env')
+          s = p.read_text()
+          for key in [
+              'POSTGRES_PASSWORD', 'POSTGRES_APP_PASSWORD', 'BETTER_AUTH_SECRET',
+              'SCREEN_PROXY_SECRET', 'SANDBOX_SUPERVISOR_TOKEN', 'ZEYLUNA_UPDATER_TOKEN',
+          ]:
+              lines = []
+              for line in s.splitlines():
+                  if line.startswith(key + '='):
+                      line = key + '=' + secrets.token_hex(32)
+                  lines.append(line)
+              s = '\n'.join(lines) + '\n'
+          s = s.replace('SANDBOX_PROVIDER=docker', 'SANDBOX_PROVIDER=none')
+          p.write_text(s)
+          PY
+          mkdir -p data
+      - name: Build and start the real installation
+        run: |
+          docker compose --env-file .env -f infra/compose/docker-compose.yml up -d --build --wait --wait-timeout 900 postgres data-init migrate api worker web
+          docker compose --env-file .env -f infra/compose/docker-compose.yml ps
+      - name: Prove account, session, Usage and multi-agent visual interface
+        run: |
+          curl -fsS -c /tmp/zeyluna-cookies.txt -H 'Content-Type: application/json' \
+            -d '{"name":"Visual Test","email":"visual-test@example.com","password":"visual-test-password-1"}' \
+            http://127.0.0.1:5173/api/auth/sign-up/email > /tmp/zeyluna-signup.json
+          curl -fsS -b /tmp/zeyluna-cookies.txt http://127.0.0.1:5173/api/auth/get-session > /tmp/zeyluna-session.json
+          grep -q 'visual-test@example.com' /tmp/zeyluna-session.json
+          curl -fsS -b /tmp/zeyluna-cookies.txt http://127.0.0.1:5173/ > /tmp/zeyluna-home.html
+          grep -q 'data-zeyluna-real-installation' /tmp/zeyluna-home.html
+          grep -q '/skin-assets/' /tmp/zeyluna-home.html
+          curl -fsS -b /tmp/zeyluna-cookies.txt -H 'Content-Type: application/json' \
+            -d '{"json":{"range":"30d"}}' \
+            http://127.0.0.1:5173/rpc/usage/breakdown > /tmp/zeyluna-usage.json
+          grep -q 'totals' /tmp/zeyluna-usage.json
+          for spec in 'Research:#A97EFE::shape_5' 'Code:#1CC3B0::shape_2' 'Operations:#FF781C::shape_1'; do
+            name="${spec%%:*}"; color="${spec#*:}"
+            curl -fsS -b /tmp/zeyluna-cookies.txt -H 'Content-Type: application/json' \
+              -d "{\"json\":{\"name\":\"$name\",\"color\":\"$color\"}}" \
+              http://127.0.0.1:5173/rpc/bots/create > "/tmp/zeyluna-bot-$name.json"
+            grep -q "$name" "/tmp/zeyluna-bot-$name.json"
+          done
+      - name: Capture after sign-in
+        run: |
+          node scripts/capture-installed-session.mjs /tmp/zeyluna-cookies.txt zeyluna-session
+          ls -lh zeyluna-session-*.png
+      - name: Upload signed-in captures
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: zeyluna-session-interface
+          path: zeyluna-session-*.png
+          if-no-files-found: error
+      - name: Show service logs on failure
+        if: failure()
+        run: |
+          docker compose --env-file .env -f infra/compose/docker-compose.yml ps -a || true
+          docker compose --env-file .env -f infra/compose/docker-compose.yml logs --tail=200 || true
