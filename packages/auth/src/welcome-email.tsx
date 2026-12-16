@@ -8,9 +8,9 @@ import { emailCopy } from "./email-copy/deployment-copy.js";
 const APPS: Readonly<Record<string, string>> = {
   iPhone: IOS_APP_STORE_URL,
   Android: ANDROID_APP_STORE_URL,
-  Mac: "https://rakazo.com/api/download?platform=mac",
-  Windows: "https://rakazo.com/api/download?platform=windows",
-  Linux: "https://rakazo.com/api/download?platform=linux",
+  Mac: "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/releases",
+  Windows: "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/releases",
+  Linux: "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/releases",
 };
 
 const stepStyle = { margin: "20px 0 4px" };
@@ -76,6 +76,6 @@ export function welcomeEmail(
       <Text>{copy("signature")}</Text>
     </>,
     unsubscribeUrl,
-    { src: "https://rakazo.com/email/welcome.jpg", alt: "Rakazo" },
+    { src: "https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/docs/screenshots/readme/computer.png", alt: "Rakazo" },
   );
 }

@@ -76,7 +76,7 @@ const AI_SUMMARY: Record<AiDataUse, string> = {
 const OPTIONAL_SUMMARY =
   "Messages, files, bot instructions, memories and connected-app content are sent when a helper or backup model uses it. Not now: bots in this Space won't use it.";
 
-const RAKAZO_PRIVACY = "https://rakazo.com/privacy/";
+const RAKAZO_PRIVACY = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI";
 
 /** A web address to open, or null: a link opens only an http or https page. */
 function webAddress(url: string | undefined): string | null {

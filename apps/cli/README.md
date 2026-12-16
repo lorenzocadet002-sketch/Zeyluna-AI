@@ -1,6 +1,6 @@
 # Rakazo CLI
 
-Chat with your [Rakazo](https://rakazo.com) bots and delegate tasks from a terminal or script.
+Chat with your [Zeyluna AI](https://github.com/lorenzocadet002-sketch/Zeyluna-AI) bots and delegate tasks from a terminal or script.
 
 ## Install
 
