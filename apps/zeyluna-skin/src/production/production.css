@@ -793,7 +793,6 @@ input {
   --zeyluna-glass-bg: color-mix(in srgb, var(--cursor-text-primary) 9%, transparent);
   --zeyluna-glass-bg-strong: color-mix(in srgb, var(--cursor-text-primary) 14%, transparent);
   --zeyluna-glass-edge: color-mix(in srgb, var(--cursor-text-primary) 16%, transparent);
-  --zeyluna-glass-blur: blur(14px) saturate(1.4);
 }
 
 .sand-agent-item,
@@ -826,8 +825,8 @@ input {
     inset 0 0 0 1px var(--zeyluna-glass-edge),
     inset 0 1px 0 color-mix(in srgb, var(--cursor-text-primary) 10%, transparent),
     0 6px 18px rgba(0, 0, 0, 0.22);
-  backdrop-filter: var(--zeyluna-glass-blur);
-  -webkit-backdrop-filter: var(--zeyluna-glass-blur);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
 }
 .sand-agent-item[data-active],
 .sand-settings-nav__item[data-active] {
@@ -851,8 +850,8 @@ input {
     inset 0 0 0 1px var(--zeyluna-glass-edge),
     inset 0 1px 0 color-mix(in srgb, var(--cursor-text-primary) 8%, transparent),
     0 6px 18px rgba(0, 0, 0, 0.18);
-  backdrop-filter: var(--zeyluna-glass-blur);
-  -webkit-backdrop-filter: var(--zeyluna-glass-blur);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
 }
 .sand-agent-item:hover,
 .sand-agent-item:focus-visible,
@@ -894,8 +893,8 @@ input {
     inset 0 0 0 1px var(--zeyluna-glass-edge),
     inset 0 1px 0 color-mix(in srgb, var(--cursor-text-primary) 8%, transparent),
     0 4px 14px rgba(0, 0, 0, 0.18);
-  backdrop-filter: var(--zeyluna-glass-blur);
-  -webkit-backdrop-filter: var(--zeyluna-glass-blur);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
   transform: scale(1.04);
 }
 .sand-agents-sidebar__search:hover,
