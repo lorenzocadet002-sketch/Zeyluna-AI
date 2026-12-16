@@ -102,7 +102,9 @@ try {
     text = String(await evaluate("document.body ? document.body.innerText : ''"));
     if (text.includes("Research") && text.includes("Operations")) break;
   }
-  console.log(text.slice(0, 1200));
+  console.log(`url: ${await evaluate("location.href")}`);
+  console.log(text.slice(0, 2000));
+  await screenshot(`${outPrefix}-sidebar.png`);
   if (text.includes("Local demo mode")) throw new Error("capture fell back to demo mode");
   for (const name of ["Research", "Code", "Operations"]) {
     if (!text.includes(name)) throw new Error(`sidebar agent missing after sign-in: ${name}`);
@@ -111,7 +113,6 @@ try {
     "getComputedStyle(document.body).backgroundColor + '|' + document.documentElement.dataset.theme",
   );
   console.log(`background/theme: ${background}`);
-  await screenshot(`${outPrefix}-sidebar.png`);
 
   // Settings: open via any visible Settings control, then prove the
   // restored Router / Usage & Billing sections render.
@@ -132,11 +133,11 @@ try {
       settingsText = String(await evaluate("document.body ? document.body.innerText : ''"));
       if (settingsText.includes("Router") && settingsText.includes("Usage & Billing")) break;
     }
-    console.log(settingsText.slice(0, 1200));
+    console.log(settingsText.slice(0, 2000));
+    await screenshot(`${outPrefix}-settings.png`);
     if (!settingsText.includes("Router")) throw new Error("Router section missing in settings");
     if (!settingsText.includes("Usage & Billing"))
       throw new Error("Usage & Billing section missing in settings");
-    await screenshot(`${outPrefix}-settings.png`);
   }
 } finally {
   ws.close();

@@ -77,14 +77,20 @@ jobs:
           done
       - name: Capture after sign-in
         run: |
-          node scripts/capture-installed-session.mjs /tmp/zeyluna-cookies.txt zeyluna-session
+          which google-chrome || which chromium || which chromium-browser || true
+          google-chrome --version || true
+          set -o pipefail
+          node scripts/capture-installed-session.mjs /tmp/zeyluna-cookies.txt zeyluna-session 2>&1 | tee capture.log
           ls -lh zeyluna-session-*.png
       - name: Upload signed-in captures
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: zeyluna-session-interface
-          path: zeyluna-session-*.png
-          if-no-files-found: error
+          path: |
+            zeyluna-session-*.png
+            capture.log
+          if-no-files-found: ignore
       - name: Show service logs on failure
         if: failure()
         run: |
