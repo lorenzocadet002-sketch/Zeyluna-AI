@@ -58,9 +58,7 @@ describe("passkeyEntitlements", () => {
     expect(plist).toContain("<key>com.apple.security.get-task-allow</key>\n    <true/>\n  </dict>");
     expect(
       passkeyEntitlements(base, "ABCDE12345", pkg.build.appId, { rpId: "rakazo.example.org" }),
-    ).not.toContain(
-      "get-task-allow",
-    );
+    ).not.toContain("get-task-allow");
   });
 
   it("keeps helpers on the base entitlements", () => {

@@ -148,9 +148,7 @@ function mount(saved: DesktopSetup | null, locale = ENGLISH, platform = "linux")
     starts: () => starts,
     links,
     resolveAppState: (next) =>
-      stateCalls
-        .shift()
-        ?.resolve({ defaultLocalUrl: DEFAULT_LOCAL_URL, saved: next }),
+      stateCalls.shift()?.resolve({ defaultLocalUrl: DEFAULT_LOCAL_URL, saved: next }),
     resolveStackState: (state) => stackStateCalls.shift()?.resolve(state),
     rejectStackState: (reason) => stackStateCalls.shift()?.reject(reason),
     pushStackState: (state) => {
