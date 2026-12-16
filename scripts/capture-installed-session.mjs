@@ -115,31 +115,23 @@ try {
   );
   console.log(`background/theme: ${background}`);
 
-  // Settings: open via any visible Settings control, then prove the
-  // restored Router / Usage & Billing sections render.
-  const clicked = await evaluate(`(() => {
-    const controls = [...document.querySelectorAll('button, [role="button"], a')];
-    const target = controls.find((el) =>
-      /settings/i.test(el.getAttribute('aria-label') || '') ||
-      /settings/i.test(el.textContent || ''));
-    if (!target) return false;
-    target.click();
-    return true;
-  })()`);
-  console.log(`settings control clicked: ${clicked}`);
-  if (clicked) {
-    let settingsText = "";
-    for (let attempt = 0; attempt < 30; attempt += 1) {
-      await sleep(1000);
-      settingsText = String(await evaluate("document.body ? document.body.innerText : ''"));
-      if (settingsText.includes("Router") && settingsText.includes("Usage & Billing")) break;
-    }
-    console.log(settingsText.slice(0, 2000));
-    await screenshot(`${outPrefix}-settings.png`);
-    if (!settingsText.includes("Router")) throw new Error("Router section missing in settings");
-    if (!settingsText.includes("Usage & Billing"))
-      throw new Error("Usage & Billing section missing in settings");
+  // Settings: use the interface's own global settings shortcut. Clicking a
+  // generic "Settings" control opens the active agent's settings instead.
+  await evaluate(
+    "document.dispatchEvent(new KeyboardEvent('keydown', { key: ',', ctrlKey: true, bubbles: true, cancelable: true }))",
+  );
+  let settingsText = "";
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    await sleep(1000);
+    settingsText = String(await evaluate("document.body ? document.body.innerText : ''"));
+    if (settingsText.includes("Router") && settingsText.includes("Usage & Billing")) break;
   }
+  console.log(settingsText.slice(0, 2000));
+  await screenshot(`${outPrefix}-settings.png`);
+  if (!settingsText.includes("General")) throw new Error("General section missing in settings");
+  if (!settingsText.includes("Router")) throw new Error("Router section missing in settings");
+  if (!settingsText.includes("Usage & Billing"))
+    throw new Error("Usage & Billing section missing in settings");
 } finally {
   ws.close();
   chrome.kill("SIGTERM");
