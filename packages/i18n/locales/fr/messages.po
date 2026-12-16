@@ -24,6 +24,18 @@ msgstr " (non lu)"
 msgid "(No subject)"
 msgstr "(Sans objet)"
 
+#: apps/mobile/lib/billing/self-hosted-support.ts
+msgid "Get support"
+msgstr "Get support"
+
+#: apps/mobile/lib/billing/self-hosted-support.ts
+msgid "This app is free to self-host. Support and feedback live in the project repository."
+msgstr "This app is free to self-host. Support and feedback live in the project repository."
+
+#: apps/mobile/lib/billing/self-hosted-support.ts
+msgid "View the project"
+msgstr "View the project"
+
 #. placeholder {0}: item.claims
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 msgid "{0, plural, one {# claimed} other {# claimed}}"
@@ -11965,10 +11977,6 @@ msgstr "Auparavant : {value}"
 msgid "Priority"
 msgstr "Priorité"
 
-#: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Priority support for $100 / month"
-msgstr "Support prioritaire pour 100 $ / mois"
-
 #: apps/mobile/app/paywall.tsx
 msgid "Privacy"
 msgstr "Confidentialité"
@@ -12153,10 +12161,6 @@ msgstr "Rakazo"
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "Rakazo credits"
 msgstr "Crédits Rakazo"
-
-#: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Rakazo is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "Rakazo est gratuit en auto-hébergement. Si vous souhaitez le soutenir, les abonnés peuvent écrire à support@rakazo.com pour obtenir de l’aide."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "rakazo-shared and IDs starting with bot- are reserved for Rakazo."
@@ -14974,10 +14978,6 @@ msgstr "dimanche"
 #: packages/i18n/src/app-icon.ts
 msgid "Sunglasses"
 msgstr "Lunettes de soleil"
-
-#: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Support for $25 / month"
-msgstr "Support pour 25 $ / mois"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/lib/billing/self-hosted-support.ts
