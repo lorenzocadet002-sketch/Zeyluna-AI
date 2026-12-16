@@ -125,7 +125,7 @@ function parseSubmissionEndpoint(source: string): string {
  * An approved MCP server has no repository, so it installs as a plugin made from its listing,
  * under a source of its own that pins the listing's content like a commit pins a repository's.
  */
-const LISTED_SERVER_SOURCE = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/mcp/";
+const LISTED_SERVER_SOURCE = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/tree/main/mcp";
 
 function listedServerPlugin(
   row: Pick<PluginSubmissionRow, "name" | "description" | "website">,
