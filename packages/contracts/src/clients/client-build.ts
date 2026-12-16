@@ -29,7 +29,7 @@ export const ANDROID_APK_URL =
 export const ANDROID_APP_STORE_URL = "https://play.google.com/store/apps/details?id=com.zeyluna.app";
 export const CHANGELOG_URL = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/blob/main/CHANGELOG.md";
 export const FEEDBACK_ISSUE_URL = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/issues/new";
-export const SUPPORT_EMAIL = "support@rakazo.com";
+export const SUPPORT_EMAIL = "support.zeylunaai@gmail.com";
 
 const BUILD_ID = /^\d{14}$/;
 
