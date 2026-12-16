@@ -781,3 +781,195 @@ input {
     box-sizing: border-box;
   }
 }
+
+/*
+ * Phase 6: dosed glass bubbles on clickable options.
+ * Only the surfaces below get the translucent bubble; panels, text and
+ * window controls (close / minimize / maximize) stay exactly as they were.
+ * The bubble sits behind the label/icon, which stays sharp: only the
+ * whole control scales a touch on hover, focus and press.
+ */
+.sand-shell {
+  --zeyluna-glass-bg: color-mix(in srgb, var(--cursor-text-primary) 9%, transparent);
+  --zeyluna-glass-bg-strong: color-mix(in srgb, var(--cursor-text-primary) 14%, transparent);
+  --zeyluna-glass-edge: color-mix(in srgb, var(--cursor-text-primary) 16%, transparent);
+  --zeyluna-glass-blur: blur(14px) saturate(1.4);
+}
+
+.sand-agent-item,
+.sand-settings-nav__item,
+.sand-agents-sidebar__plugins,
+.sand-agents-sidebar__account > button,
+.sand-agents-sidebar__search,
+.sand-agents-sidebar__header button,
+.sand-chat-header__controls [data-info-row="channels"],
+.sand-prompt-actions-row button[aria-label="Attach file"],
+.sand-prompt-actions-row button[aria-label="Start voice input"],
+.sand-prompt-actions-row button[aria-label="Stop dictation"],
+[aria-label="Account"].ui-menu__content [role="menuitem"],
+.sand-settings-panel__body button,
+.sand-settings-panel__body .ui-select-trigger {
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Resting glass: the active agent, the active settings section, the open
+   account and the open Channels toggle carry a visible bubble. */
+.sand-agent-item[data-active],
+.sand-settings-nav__item[data-active],
+.sand-agents-sidebar__account > button[aria-expanded="true"],
+.sand-chat-header__controls [data-info-row="channels"][aria-expanded="true"] {
+  background: var(--zeyluna-glass-bg-strong);
+  box-shadow:
+    inset 0 0 0 1px var(--zeyluna-glass-edge),
+    inset 0 1px 0 color-mix(in srgb, var(--cursor-text-primary) 10%, transparent),
+    0 6px 18px rgba(0, 0, 0, 0.22);
+  backdrop-filter: var(--zeyluna-glass-blur);
+  -webkit-backdrop-filter: var(--zeyluna-glass-blur);
+}
+.sand-agent-item[data-active],
+.sand-settings-nav__item[data-active] {
+  border-radius: 14px;
+}
+
+/* Hover / keyboard focus / press: bubble appears and grows slightly. */
+.sand-agent-item:hover,
+.sand-agent-item:focus-visible,
+.sand-settings-nav__item:hover,
+.sand-settings-nav__item:focus-visible,
+.sand-agents-sidebar__plugins:hover,
+.sand-agents-sidebar__plugins:focus-visible,
+.sand-agents-sidebar__account > button:hover,
+.sand-agents-sidebar__account > button:focus-visible,
+[aria-label="Account"].ui-menu__content [role="menuitem"]:hover:not([aria-disabled="true"]),
+[aria-label="Account"].ui-menu__content
+  [role="menuitem"]:focus-visible:not([aria-disabled="true"]) {
+  background: var(--zeyluna-glass-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--zeyluna-glass-edge),
+    inset 0 1px 0 color-mix(in srgb, var(--cursor-text-primary) 8%, transparent),
+    0 6px 18px rgba(0, 0, 0, 0.18);
+  backdrop-filter: var(--zeyluna-glass-blur);
+  -webkit-backdrop-filter: var(--zeyluna-glass-blur);
+}
+.sand-agent-item:hover,
+.sand-agent-item:focus-visible,
+.sand-settings-nav__item:hover,
+.sand-settings-nav__item:focus-visible,
+.sand-agents-sidebar__plugins:hover,
+.sand-agents-sidebar__plugins:focus-visible,
+.sand-agents-sidebar__account > button:hover,
+.sand-agents-sidebar__account > button:focus-visible {
+  transform: scale(1.015);
+}
+[aria-label="Account"].ui-menu__content [role="menuitem"]:hover:not([aria-disabled="true"]),
+[aria-label="Account"].ui-menu__content
+  [role="menuitem"]:focus-visible:not([aria-disabled="true"]) {
+  transform: scale(1.02);
+  transform-origin: left center;
+}
+
+/* Small round/square controls: sidebar header (broadcast, network, new),
+   search, Channels, composer attach and microphone. */
+.sand-agents-sidebar__header button:hover,
+.sand-agents-sidebar__header button:focus-visible,
+.sand-agents-sidebar__search:hover,
+.sand-agents-sidebar__search:focus-visible,
+.sand-chat-header__controls [data-info-row="channels"]:hover,
+.sand-chat-header__controls [data-info-row="channels"]:focus-visible,
+.sand-prompt-actions-row button[aria-label="Attach file"]:hover,
+.sand-prompt-actions-row button[aria-label="Attach file"]:focus-visible,
+.sand-prompt-actions-row button[aria-label="Start voice input"]:hover,
+.sand-prompt-actions-row button[aria-label="Start voice input"]:focus-visible,
+.sand-prompt-actions-row button[aria-label="Stop dictation"]:hover,
+.sand-prompt-actions-row button[aria-label="Stop dictation"]:focus-visible,
+.sand-settings-panel__body button:hover:not(:disabled),
+.sand-settings-panel__body button:focus-visible:not(:disabled),
+.sand-settings-panel__body .ui-select-trigger:hover,
+.sand-settings-panel__body .ui-select-trigger:focus-visible {
+  background: var(--zeyluna-glass-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--zeyluna-glass-edge),
+    inset 0 1px 0 color-mix(in srgb, var(--cursor-text-primary) 8%, transparent),
+    0 4px 14px rgba(0, 0, 0, 0.18);
+  backdrop-filter: var(--zeyluna-glass-blur);
+  -webkit-backdrop-filter: var(--zeyluna-glass-blur);
+  transform: scale(1.04);
+}
+.sand-agents-sidebar__search:hover,
+.sand-agents-sidebar__search:focus-visible,
+.sand-chat-header__controls [data-info-row="channels"]:hover,
+.sand-chat-header__controls [data-info-row="channels"]:focus-visible {
+  transform: scale(1.03);
+}
+
+/* Pressed state keeps a smaller growth so the click feels held, not jumped. */
+.sand-agent-item:active,
+.sand-settings-nav__item:active,
+.sand-agents-sidebar__plugins:active,
+.sand-agents-sidebar__account > button:active,
+.sand-agents-sidebar__header button:active,
+.sand-agents-sidebar__search:active,
+.sand-chat-header__controls [data-info-row="channels"]:active,
+.sand-prompt-actions-row button[aria-label="Attach file"]:active,
+.sand-prompt-actions-row button[aria-label="Start voice input"]:active,
+.sand-settings-panel__body button:active:not(:disabled) {
+  background: var(--zeyluna-glass-bg-strong);
+  transform: scale(1.01);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sand-agent-item,
+  .sand-settings-nav__item,
+  .sand-agents-sidebar__plugins,
+  .sand-agents-sidebar__account > button,
+  .sand-agents-sidebar__search,
+  .sand-agents-sidebar__header button,
+  .sand-chat-header__controls [data-info-row="channels"],
+  .sand-prompt-actions-row button[aria-label="Attach file"],
+  .sand-prompt-actions-row button[aria-label="Start voice input"],
+  .sand-prompt-actions-row button[aria-label="Stop dictation"],
+  [aria-label="Account"].ui-menu__content [role="menuitem"],
+  .sand-settings-panel__body button,
+  .sand-settings-panel__body .ui-select-trigger {
+    transition: none;
+  }
+  .sand-agent-item:hover,
+  .sand-agent-item:focus-visible,
+  .sand-agent-item:active,
+  .sand-settings-nav__item:hover,
+  .sand-settings-nav__item:focus-visible,
+  .sand-settings-nav__item:active,
+  .sand-agents-sidebar__plugins:hover,
+  .sand-agents-sidebar__plugins:focus-visible,
+  .sand-agents-sidebar__plugins:active,
+  .sand-agents-sidebar__account > button:hover,
+  .sand-agents-sidebar__account > button:focus-visible,
+  .sand-agents-sidebar__account > button:active,
+  .sand-agents-sidebar__header button:hover,
+  .sand-agents-sidebar__header button:focus-visible,
+  .sand-agents-sidebar__header button:active,
+  .sand-agents-sidebar__search:hover,
+  .sand-agents-sidebar__search:focus-visible,
+  .sand-agents-sidebar__search:active,
+  .sand-chat-header__controls [data-info-row="channels"]:hover,
+  .sand-chat-header__controls [data-info-row="channels"]:focus-visible,
+  .sand-chat-header__controls [data-info-row="channels"]:active,
+  .sand-prompt-actions-row button[aria-label="Attach file"]:hover,
+  .sand-prompt-actions-row button[aria-label="Attach file"]:focus-visible,
+  .sand-prompt-actions-row button[aria-label="Attach file"]:active,
+  .sand-prompt-actions-row button[aria-label="Start voice input"]:hover,
+  .sand-prompt-actions-row button[aria-label="Start voice input"]:focus-visible,
+  .sand-prompt-actions-row button[aria-label="Start voice input"]:active,
+  [aria-label="Account"].ui-menu__content [role="menuitem"]:hover,
+  [aria-label="Account"].ui-menu__content [role="menuitem"]:focus-visible,
+  .sand-settings-panel__body button:hover,
+  .sand-settings-panel__body button:focus-visible,
+  .sand-settings-panel__body button:active,
+  .sand-settings-panel__body .ui-select-trigger:hover,
+  .sand-settings-panel__body .ui-select-trigger:focus-visible {
+    transform: none;
+  }
+}

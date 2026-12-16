@@ -115,6 +115,46 @@ try {
   );
   console.log(`background/theme: ${background}`);
 
+  // Phase 6 glass bubbles: the active agent carries a translucent bubble,
+  // and hovering another agent grows its bubble slightly.
+  const glass = await evaluate(`(() => {
+    const active = document.querySelector('.sand-agent-item[data-active]');
+    if (!active) return 'missing-active-agent';
+    const style = getComputedStyle(active);
+    return [active.getAttribute('aria-label'), style.backgroundColor, style.backdropFilter].join('|');
+  })()`);
+  console.log(`active agent glass: ${glass}`);
+  if (!String(glass).includes("blur"))
+    throw new Error(`active agent glass bubble missing: ${glass}`);
+  const hoverRect = await evaluate(`(() => {
+    const item = document.querySelector('.sand-agent-item[aria-label="Code"]');
+    if (!item) return null;
+    const rect = item.getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  })()`);
+  if (hoverRect) {
+    await send("Input.dispatchMouseEvent", {
+      type: "mouseMoved",
+      x: hoverRect.x,
+      y: hoverRect.y,
+    });
+    await sleep(600);
+    const hoverTransform = await evaluate(
+      "getComputedStyle(document.querySelector('.sand-agent-item[aria-label=\"Code\"]')).transform",
+    );
+    console.log(`hover agent transform: ${hoverTransform}`);
+    await screenshot(`${outPrefix}-hover.png`);
+    await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 900, y: 600 });
+    await sleep(300);
+  }
+
+  // Account menu: open it from the sidebar account button and capture it.
+  await evaluate("document.querySelector('.sand-agents-sidebar__account > button')?.click()");
+  await sleep(800);
+  await screenshot(`${outPrefix}-account.png`);
+  await evaluate("document.querySelector('.sand-agents-sidebar__account > button')?.click()");
+  await sleep(400);
+
   // Settings: use the interface's own global settings shortcut. Clicking a
   // generic "Settings" control opens the active agent's settings instead.
   await evaluate(
