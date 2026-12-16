@@ -1,0 +1,33 @@
+/*
+ * Zeyluna dosing for amazing-glass: the refraction layer is invisible
+ * at rest and only carries the bubble on the active / open / hovered /
+ * focused / pressed control. Phase 6 CSS stays underneath as fallback.
+ * Removal: delete this whole folder (see README.md).
+ */
+[data-zeyluna-amazing-glass="true"] > .ag-refract {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.sand-agent-item[data-active] > .ag-refract,
+.sand-settings-nav__item[data-active] > .ag-refract,
+.sand-agents-sidebar__account > button[aria-expanded="true"] > .ag-refract,
+.sand-chat-header__controls [data-info-row="channels"][aria-expanded="true"] > .ag-refract,
+[data-zeyluna-amazing-glass="true"]:hover > .ag-refract,
+[data-zeyluna-amazing-glass="true"]:focus-visible > .ag-refract,
+[data-zeyluna-amazing-glass="true"]:active > .ag-refract {
+  opacity: 1;
+}
+[data-zeyluna-amazing-glass="true"] {
+  --ag-tint: rgb(255 255 255 / 0.07);
+  --ag-ink: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-zeyluna-amazing-glass="true"] > .ag-refract {
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-zeyluna-amazing-glass="true"] > .ag-refract {
+    opacity: 0 !important;
+  }
+}

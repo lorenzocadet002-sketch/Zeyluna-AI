@@ -7,6 +7,7 @@ import {
 } from "./production/bootstrap";
 import { ProductionRenderer } from "./production/ProductionRenderer";
 import { RootShellErrorBoundary } from "./recovered/features/window-chrome/root-shell-state";
+import { installAmazingGlass } from "./zeyluna/amazing-glass";
 import { installZeylunaBridge } from "./zeyluna/adapter";
 import { ZeylunaMotionProvider } from "./zeyluna/motion/ZeylunaMotion";
 
@@ -49,6 +50,7 @@ async function start() {
     window.location.replace(`${returning ? "/sign-in" : "/sign-up"}?next=${next}`);
     return;
   }
+  installAmazingGlass();
   installZeylunaBridge();
   const mount = requireProductionRendererMount(document.getElementById("root"));
   const runtime = acquireProductionRendererRuntime(window);

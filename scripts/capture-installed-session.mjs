@@ -126,6 +126,16 @@ try {
   console.log(`active agent glass: ${glass}`);
   if (!String(glass).includes("blur"))
     throw new Error(`active agent glass bubble missing: ${glass}`);
+  const amazing = await evaluate(`(() => {
+    const active = document.querySelector('.sand-agent-item[data-active]');
+    const layer = active?.querySelector(':scope > .ag-refract');
+    if (!layer) return 'missing-amazing-glass-layer';
+    const style = getComputedStyle(layer);
+    return [active.dataset.zeylunaAmazingGlass, style.opacity, style.backdropFilter].join('|');
+  })()`);
+  console.log(`active agent amazing-glass: ${amazing}`);
+  if (!String(amazing).startsWith("true|1|"))
+    throw new Error(`amazing-glass refraction layer missing: ${amazing}`);
   const hoverRect = await evaluate(`(() => {
     const item = document.querySelector('.sand-agent-item[aria-label="Code"]');
     if (!item) return null;
