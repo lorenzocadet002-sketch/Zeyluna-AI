@@ -17,7 +17,7 @@ log="${STUB_DOCKER_LOG:?}"
 printf 'docker %s\n' "$*" >> "$log"
 if [[ "${1:-}" == image && "${2:-}" == inspect ]]; then
   case "${!#}" in
-    ghcr.io/lorenzocadet002-sketch/zeyluna-ai/*) echo https://github.com/elie222/rakazo ;;
+    ghcr.io/lorenzocadet002-sketch/zeyluna-ai/*) echo https://github.com/lorenzocadet002-sketch/Zeyluna-AI ;;
     registry.example.com:5000/rakazo-fork/*) echo https://github.com/example/rakazo-fork ;;
     missing:*) echo "No such image" >&2; exit 1 ;;
     *) echo ;;
@@ -68,7 +68,7 @@ run_install() {
 setup_work "$tmp/ok"
 run_install "$tmp/ok" >/dev/null 2>&1 || fail "install failed"
 pruned="$(sed -n 's/^docker image prune //p' "$tmp/ok/docker.log" | sort | tr '\n' ' ')"
-expected="--force --filter label=org.opencontainers.image.source=https://github.com/elie222/rakazo --force --filter label=org.opencontainers.image.source=https://github.com/example/rakazo-fork "
+expected="--force --filter label=org.opencontainers.image.source=https://github.com/lorenzocadet002-sketch/Zeyluna-AI --force --filter label=org.opencontainers.image.source=https://github.com/example/rakazo-fork "
 [[ "$pruned" == "$expected" ]] || fail "pruned [$pruned], expected [$expected]"
 ! grep -q '^docker image rm' "$tmp/ok/docker.log" || fail "images were removed one by one instead of pruned by origin"
 
