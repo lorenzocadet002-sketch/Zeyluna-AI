@@ -46,9 +46,10 @@ export function evalWeb(): FakeWebProvider {
       web.pages[url] = readFileSync(new URL("../../../../CHANGELOG.md", import.meta.url), "utf8");
       continue;
     }
-    // The site serves its first page, getting-started, at /docs.md.
-    const slug =
-      new URL(url).pathname.replace(/^\/docs\/?/, "").replace(/\.md$/, "") || "getting-started";
+    // Docs are served from this repository; README is the entry page.
+    const slug = url.endsWith("/README.md")
+      ? "getting-started"
+      : (new URL(url).pathname.split("/").pop() ?? "").replace(/\.md$/, "");
     web.pages[url] = readFileSync(new URL(`${slug}.md`, docs), "utf8");
   }
   return web;
