@@ -826,8 +826,37 @@ export function installZeylunaBridge() {
       clientPersistence,
       getPinnedAgents: async () => coordinator.agents.filter((a) => a.isPinned).map((a) => a.id),
       setPinnedAgents: async (ids: string[]) => ids,
-      getSidebarSections: async () => [],
-      setSidebarSections: async () => [],
+      getSidebarSections: async () => {
+        await coordinator.ensureMode();
+        try {
+          const stored = window.localStorage.getItem("zeyluna:sidebar-sections");
+          if (stored) {
+            const parsed = JSON.parse(stored);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch {
+          /* storage denied or invalid: fall through to the default section */
+        }
+        // The visual sidebar renders agents through sections. Without one
+        // section record it shows an empty rail even though real agents
+        // loaded, so seed the default Agents section with every real agent.
+        return [
+          {
+            id: "agents",
+            name: "Agents",
+            agentIds: coordinator.agents.map((agent) => agent.id),
+            isCollapsed: false,
+          },
+        ];
+      },
+      setSidebarSections: async (sections: unknown) => {
+        try {
+          window.localStorage.setItem("zeyluna:sidebar-sections", JSON.stringify(sections));
+        } catch {
+          /* storage denied: sections still apply for this session */
+        }
+        return sections;
+      },
     },
     update: {
       getStatus: async () => ({
