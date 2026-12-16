@@ -12,6 +12,7 @@ const origin = "http://127.0.0.1:5173";
 
 const cookies = readFileSync(cookieFile, "utf8")
   .split("\n")
+  .map((line) => line.replace(/^#HttpOnly_/, ""))
   .filter((line) => line && !line.startsWith("#"))
   .map((line) => line.split("\t"))
   .filter((parts) => parts.length >= 7)
