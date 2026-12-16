@@ -473,7 +473,8 @@ export const MCP_SOURCE_PRESETS: SourcePreset[] = [
     site: "https://postiz.com",
     url: "https://api.postiz.com/mcp-oauth-dynamic",
     signIn: true,
-    signInOrigins: ["https://app.rakazo.com"],
+    // The provider only accepts loopback sign-in origins for this self-hosted system.
+    signInOrigins: [],
   },
   // A self-hosted Executor serves the same endpoint at its own origin, so the URL stays editable.
   {

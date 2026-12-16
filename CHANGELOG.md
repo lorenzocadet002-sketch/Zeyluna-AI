@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Self-hosting:** Container images, install downloads, desktop updates, plugin listings, and support now resolve to this project's own repository and registry instead of the upstream hosted service. No paid hosted service is required; existing instance and operator configuration remain available.
 - **Desktop:** First launch now opens setup with **This computer** selected instead of a hosted service. No cloud, VPS, or prepaid plan is imposed; connecting to an existing instance you run remains available. Desktop passkey association likewise assumes no hosted domain unless `RAKAZO_PASSKEY_RP_ID` is set at build time.
 
 ## [0.30.0] - 2026-12-14
