@@ -949,7 +949,7 @@ app.whenReady().then(async () => {
       if (target.source === "saved") await desktop.localStack.servesAddress(target.url);
       await openInitialServer(target.url);
     } else {
-      // An unreachable first-launch Cloud lands in setup, where the other servers are.
+      // An unreachable saved server lands in setup, where the other servers are.
       showSetupWindow(
         target.source === "saved"
           ? t("Could not reconnect to the saved server. {detail}", {

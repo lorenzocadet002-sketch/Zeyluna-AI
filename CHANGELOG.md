@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Desktop:** First launch now opens setup with **This computer** selected instead of a hosted service. No cloud, VPS, or prepaid plan is imposed; connecting to an existing instance you run remains available. Desktop passkey association likewise assumes no hosted domain unless `RAKAZO_PASSKEY_RP_ID` is set at build time.
+
 ## [0.30.0] - 2026-12-14
 
 ### Added
