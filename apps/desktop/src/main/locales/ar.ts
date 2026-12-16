@@ -229,7 +229,6 @@ export const AR_MESSAGES: Record<string, string> = {
     "تُنقل بوتاتك وبياناتك. يُوقَف Docker ولا يُزال.",
   Move: "نقل",
   "Keep Docker": "الإبقاء على Docker",
-  "Nothing to install.": "لا يوجد ما يلزم تثبيته.",
   "Your data stays on this computer.": "تبقى بياناتك على هذا الحاسوب.",
   "Connect to a server you or your team already run.": "اتصل بخادم تشغّله أنت أو فريقك بالفعل.",
   "Rakazo needs Docker Desktop to run on this computer.":

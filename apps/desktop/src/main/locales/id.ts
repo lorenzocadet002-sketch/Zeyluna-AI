@@ -235,7 +235,6 @@ export const ID_MESSAGES: Record<string, string> = {
     "Bot dan data Anda akan dipindahkan. Docker dihentikan, bukan dihapus.",
   Move: "Pindahkan",
   "Keep Docker": "Pertahankan Docker",
-  "Nothing to install.": "Tidak ada yang perlu dipasang.",
   "Your data stays on this computer.": "Data Anda tetap berada di komputer ini.",
   "Connect to a server you or your team already run.":
     "Hubungkan ke server yang sudah dijalankan oleh Anda atau tim Anda.",

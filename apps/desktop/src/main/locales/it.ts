@@ -240,7 +240,6 @@ export const IT_MESSAGES: Record<string, string> = {
     "I tuoi bot e i tuoi dati verranno trasferiti. Docker verrà arrestato, non rimosso.",
   Move: "Sposta",
   "Keep Docker": "Mantieni Docker",
-  "Nothing to install.": "Nulla da installare.",
   "Your data stays on this computer.": "I tuoi dati restano su questo computer.",
   "Connect to a server you or your team already run.":
     "Connettiti a un server già gestito da te o dal tuo team.",
