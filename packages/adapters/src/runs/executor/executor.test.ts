@@ -1,11 +1,11 @@
 import { normalizeContext } from "@earendil-works/pi-ai";
-import { routineWakeupJob, WorkspaceTooLargeError } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { FLEET_TOOL_NAMES } from "@rakazo/contracts";
-import { BACKGROUND_HELPER_TRIGGER, isOwnerStartedRun, ONCE_ROUTINE_CRON } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { personalOrManagedOrganizationItemIn, RunHistoryWriteError } from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import { routineWakeupJob, WorkspaceTooLargeError } from "@zeyluna/adapter-kit";
+import type { MessageBlock } from "@zeyluna/contracts";
+import { FLEET_TOOL_NAMES } from "@zeyluna/contracts";
+import { BACKGROUND_HELPER_TRIGGER, isOwnerStartedRun, ONCE_ROUTINE_CRON } from "@zeyluna/core";
+import type { PrismaClient } from "@zeyluna/db";
+import { personalOrManagedOrganizationItemIn, RunHistoryWriteError } from "@zeyluna/db";
+import { createLogger, createTestSink, installLogger } from "@zeyluna/logging";
 import { describe, expect, it, vi } from "vitest";
 import { parseUpdateBotPatch } from "../../bots/update-bot-patch.js";
 import {
@@ -36,7 +36,7 @@ import { builtinAgentTools } from "../../tools/builtin.tool-definition.js";
 import {
   dockerComputerToolInstruction,
   persistentComputerInstruction,
-  RAKAZO_PLATFORM_INSTRUCTION,
+  ZEYLUNA_PLATFORM_INSTRUCTION,
   threadContextForRun,
   userTurnInstructions,
   VOICE_CALL_INSTRUCTION,
@@ -1719,7 +1719,7 @@ describe("userTurnInstructions", () => {
     }).filter(Boolean);
 
     expect(instructions).toEqual([
-      RAKAZO_PLATFORM_INSTRUCTION,
+      ZEYLUNA_PLATFORM_INSTRUCTION,
       "Bot instructions",
       computerLine,
       memoryLine,
@@ -1730,7 +1730,7 @@ describe("userTurnInstructions", () => {
       archiveBot,
       "Connected plugins: none",
       "Agent skills",
-      expect.stringContaining("read the Rakazo skill"),
+      expect.stringContaining("read the Zeyluna skill"),
       "Taught skills",
       ...stableTail,
       "Group context",
@@ -1758,7 +1758,7 @@ describe("userTurnInstructions", () => {
     }).filter(Boolean);
 
     expect(instructions).toEqual([
-      RAKAZO_PLATFORM_INSTRUCTION,
+      ZEYLUNA_PLATFORM_INSTRUCTION,
       "Bot instructions",
       computerLine,
       memoryLine,
@@ -1809,7 +1809,7 @@ describe("userTurnInstructions", () => {
     }).filter(Boolean);
 
     expect(instructions).toEqual([
-      RAKAZO_PLATFORM_INSTRUCTION,
+      ZEYLUNA_PLATFORM_INSTRUCTION,
       "Bot instructions",
       computerLine,
       memoryLine,

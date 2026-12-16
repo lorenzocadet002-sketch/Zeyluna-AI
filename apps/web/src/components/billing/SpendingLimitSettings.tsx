@@ -5,10 +5,10 @@ import type {
   SpendingPayment,
   SpendingPeriod,
   SpendingStatus,
-} from "@rakazo/contracts";
-import { SPENDING_CURRENCIES } from "@rakazo/contracts";
-import { formatMinorAmount, parseLimitInput } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
+} from "@zeyluna/contracts";
+import { SPENDING_CURRENCIES } from "@zeyluna/contracts";
+import { formatMinorAmount, parseLimitInput } from "@zeyluna/core";
+import { writeSaved } from "@zeyluna/core/query";
 import {
   Button,
   FormActions,
@@ -19,7 +19,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@rakazo/ui-web";
+} from "@zeyluna/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
 import { useState } from "react";

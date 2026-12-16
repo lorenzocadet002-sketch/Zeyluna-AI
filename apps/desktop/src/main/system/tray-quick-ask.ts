@@ -1,9 +1,9 @@
 import { release } from "node:os";
 import path from "node:path";
-import type { DesktopRecentBot } from "@rakazo/contracts";
-import { DESKTOP_RECENT_BOTS_LIMIT } from "@rakazo/contracts";
-import { isBotChatRouteId, isReservedAppSegment } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import type { DesktopRecentBot } from "@zeyluna/contracts";
+import { DESKTOP_RECENT_BOTS_LIMIT } from "@zeyluna/contracts";
+import { isBotChatRouteId, isReservedAppSegment } from "@zeyluna/core";
+import { bestEffort } from "@zeyluna/logging";
 import type { BrowserWindow, MenuItemConstructorOptions, WebContents } from "electron";
 import { app, Menu, nativeImage, Tray } from "electron";
 import { desktop } from "../desktop-state.js";
@@ -129,7 +129,7 @@ export function registerDesktopTrayQuickAsk(
     if (!tray) return;
     const menu: MenuItemConstructorOptions[] = [
       { label: t("Quick Ask"), click: () => reveal(true) },
-      { label: t("Open Rakazo"), click: () => reveal(false) },
+      { label: t("Open Zeyluna"), click: () => reveal(false) },
       ...(isMac
         ? [
             {
@@ -245,7 +245,7 @@ export function registerDesktopTrayQuickAsk(
           tray?.destroy();
           tray = undefined;
         });
-        tray.setToolTip("Rakazo");
+        tray.setToolTip("Zeyluna");
         if (isMac) updateUnreadTitle();
         refreshMenu();
       })(),

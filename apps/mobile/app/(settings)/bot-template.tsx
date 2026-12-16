@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown, LinkFaviconsContext, RemoteImagesContext } from "@rakazo/chat-ui/native";
-import type { Bot, BotTemplateListing } from "@rakazo/contracts";
-import { isBotTemplateChanged } from "@rakazo/contracts";
+import { ChatMarkdown, LinkFaviconsContext, RemoteImagesContext } from "@zeyluna/chat-ui/native";
+import type { Bot, BotTemplateListing } from "@zeyluna/contracts";
+import { isBotTemplateChanged } from "@zeyluna/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { Alert, StyleSheet, Text, View } from "react-native";

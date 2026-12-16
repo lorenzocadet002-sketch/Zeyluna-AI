@@ -1,10 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { PageReview, PageSectionAnchor } from "@rakazo/contracts";
-import { pageReviewPath } from "@rakazo/contracts";
-import type { PageReviewSections } from "@rakazo/core";
-import { followStream, pageReviewContent } from "@rakazo/core";
-import { unavailablePageReviewText } from "@rakazo/i18n/page-review";
-import { Button, Dialog, DialogContent, DialogTitle, Spinner } from "@rakazo/ui-web";
+import type { PageReview, PageSectionAnchor } from "@zeyluna/contracts";
+import { pageReviewPath } from "@zeyluna/contracts";
+import type { PageReviewSections } from "@zeyluna/core";
+import { followStream, pageReviewContent } from "@zeyluna/core";
+import { unavailablePageReviewText } from "@zeyluna/i18n/page-review";
+import { Button, Dialog, DialogContent, DialogTitle, Spinner } from "@zeyluna/ui-web";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";

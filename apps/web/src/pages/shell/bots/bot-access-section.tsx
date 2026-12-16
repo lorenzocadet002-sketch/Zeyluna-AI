@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { BotAccess, BotMemberRole, SetBotAccessInput } from "@rakazo/contracts";
-import { Button, Field, FieldLabel, OptionSelect } from "@rakazo/ui-web";
+import type { BotAccess, BotMemberRole, SetBotAccessInput } from "@zeyluna/contracts";
+import { Button, Field, FieldLabel, OptionSelect } from "@zeyluna/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import { useEffect, useId } from "react";

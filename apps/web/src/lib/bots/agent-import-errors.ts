@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
-import { agentImportErrorReason } from "@rakazo/contracts";
-import type { GrokBotExportErrorCode } from "@rakazo/core";
-import { translateRunError } from "@rakazo/i18n/run-error";
+import { agentImportErrorReason } from "@zeyluna/contracts";
+import type { GrokBotExportErrorCode } from "@zeyluna/core";
+import { translateRunError } from "@zeyluna/i18n/run-error";
 
 function errorProvider(error: unknown): string {
   const data = error && typeof error === "object" && "data" in error ? error.data : undefined;
@@ -58,16 +58,16 @@ export function grokBotErrorText(code: GrokBotExportErrorCode): string {
     case "too_large":
       return t`This export is too large to import.`;
     case "newer_version":
-      return t`This export is newer than Rakazo can read. Update Rakazo and try again.`;
+      return t`This export is newer than Zeyluna can read. Update Zeyluna and try again.`;
   }
 }
 
-export function rakazoExportErrorText(code: GrokBotExportErrorCode): string {
-  return code === "not_export" ? t`That isn't a bot export from Rakazo.` : grokBotErrorText(code);
+export function zeylunaExportErrorText(code: GrokBotExportErrorCode): string {
+  return code === "not_export" ? t`That isn't a bot export from Zeyluna.` : grokBotErrorText(code);
 }
 
-/** A refused Rakazo bot import, in words that fit its one block of instructions. */
-export function rakazoImportErrorText(error: unknown): string | undefined {
+/** A refused Zeyluna bot import, in words that fit its one block of instructions. */
+export function zeylunaImportErrorText(error: unknown): string | undefined {
   return agentImportErrorReason(error) === "instructions_too_long"
     ? t`Its instructions are longer than a bot can have.`
     : agentImportErrorText(error);

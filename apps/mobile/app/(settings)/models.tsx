@@ -5,16 +5,16 @@ import {
   OPENAI_COMPATIBLE_PROVIDER_ID,
   providerDisplayName,
   savedCompatibleEndpointMatches,
-} from "@rakazo/contracts";
+} from "@zeyluna/contracts";
 import {
   isFirstModelConnection,
   MAIN_MODEL_PROVIDER_OPTIONS,
   modelMark,
   popularModelProvidersFirst,
-} from "@rakazo/core";
-import { fetchFresh } from "@rakazo/core/query";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@zeyluna/core";
+import { fetchFresh } from "@zeyluna/core/query";
+import { localizeModelEntry } from "@zeyluna/i18n/model-provider";
+import { bestEffort } from "@zeyluna/logging/best-effort";
 import { isCancelledError, useQuery } from "@tanstack/react-query";
 import type { Href } from "expo-router";
 import { useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";

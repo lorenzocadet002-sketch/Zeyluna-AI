@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { SettingsScope, SpaceMemoryConfig } from "@rakazo/contracts";
+import type { SettingsScope, SpaceMemoryConfig } from "@zeyluna/contracts";
 import {
   Button,
   Field,
@@ -10,7 +10,7 @@ import {
   Spinner,
   ToggleGroup,
   ToggleGroupItem,
-} from "@rakazo/ui-web";
+} from "@zeyluna/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 import { useEffect, useId, useState } from "react";

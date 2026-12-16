@@ -20,7 +20,7 @@ describe("release-watch diagnosis", () => {
     expect(assessReleaseWatchRoutinePrompt("check updates").diagnosis).toBe("vague_routine_prompt");
     expect(
       assessReleaseWatchRoutinePrompt(
-        "Open Bing and search for rakazo releases on the computer browser.",
+        "Open Bing and search for zeyluna releases on the computer browser.",
       ).diagnosis,
     ).toBe("browser_used_instead_of_integrations");
 
@@ -38,7 +38,7 @@ describe("release-watch diagnosis", () => {
     const missingTools = diagnoseReleaseWatchRun({
       availableToolNames: ["computer_observe", "computer_act"],
       calledToolNames: ["computer_act"],
-      routinePrompt: "Stay current on rakazo somehow.",
+      routinePrompt: "Stay current on zeyluna somehow.",
       resultText: "I searched Bing and hit an error.",
       seededReleaseTags: ["v0.4.2"],
     });

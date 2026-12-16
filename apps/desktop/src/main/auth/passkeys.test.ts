@@ -10,10 +10,10 @@ const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")) as
 const base = readFileSync(path.join(root, pkg.build.mac.entitlements), "utf8");
 
 describe("associatedPasskeyRpIds", () => {
-  const resourcesPath = "/Applications/Rakazo.app/Contents/Resources";
-  const profile = "/Applications/Rakazo.app/Contents/embedded.provisionprofile";
+  const resourcesPath = "/Applications/Zeyluna.app/Contents/Resources";
+  const profile = "/Applications/Zeyluna.app/Contents/embedded.provisionprofile";
 
-  it("lists no domain without RAKAZO_PASSKEY_RP_ID, even packaged with a profile", () => {
+  it("lists no domain without ZEYLUNA_PASSKEY_RP_ID, even packaged with a profile", () => {
     const exists = (file: string) => file === profile;
     expect(
       associatedPasskeyRpIds({ platform: "darwin", packaged: true, resourcesPath, exists }),
@@ -38,26 +38,26 @@ describe("associatedPasskeyRpIds", () => {
 describe("passkeyEntitlements", () => {
   it("adds the application identifier and webcredentials domain to the base entitlements", () => {
     const plist = passkeyEntitlements(base, "ABCDE12345", pkg.build.appId, {
-      rpId: "rakazo.example.org",
+      rpId: "zeyluna.example.org",
     });
     expect(plist.startsWith(base.slice(0, base.lastIndexOf("</dict>")).trimEnd())).toBe(true);
     expect(plist).toContain(
-      "<key>com.apple.application-identifier</key>\n    <string>ABCDE12345.dev.rakazo.desktop</string>",
+      "<key>com.apple.application-identifier</key>\n    <string>ABCDE12345.dev.zeyluna.desktop</string>",
     );
     expect(plist).toContain(
-      `<key>com.apple.developer.associated-domains</key>\n    <array>\n      <string>webcredentials:rakazo.example.org</string>\n    </array>\n  </dict>\n</plist>`,
+      `<key>com.apple.developer.associated-domains</key>\n    <array>\n      <string>webcredentials:zeyluna.example.org</string>\n    </array>\n  </dict>\n</plist>`,
     );
   });
 
   it("marks a development build that fetches the association itself in developer mode", () => {
     const plist = passkeyEntitlements(base, "ABCDE12345", pkg.build.appId, {
       developerMode: true,
-      rpId: "rakazo.example.org",
+      rpId: "zeyluna.example.org",
     });
-    expect(plist).toContain("<string>webcredentials:rakazo.example.org?mode=developer</string>");
+    expect(plist).toContain("<string>webcredentials:zeyluna.example.org?mode=developer</string>");
     expect(plist).toContain("<key>com.apple.security.get-task-allow</key>\n    <true/>\n  </dict>");
     expect(
-      passkeyEntitlements(base, "ABCDE12345", pkg.build.appId, { rpId: "rakazo.example.org" }),
+      passkeyEntitlements(base, "ABCDE12345", pkg.build.appId, { rpId: "zeyluna.example.org" }),
     ).not.toContain("get-task-allow");
   });
 
@@ -71,12 +71,12 @@ describe("passkeyEntitlements", () => {
     expect(() => passkeyEntitlements(base, "", pkg.build.appId)).toThrow();
     expect(() => passkeyEntitlements(base, "abcde12345", pkg.build.appId)).toThrow();
     expect(() => passkeyEntitlements(base, "ABCDE12345</string>", pkg.build.appId)).toThrow();
-    expect(() => passkeyEntitlements(base, "ABCDE12345", "dev rakazo")).toThrow();
+    expect(() => passkeyEntitlements(base, "ABCDE12345", "dev zeyluna")).toThrow();
     const derived = passkeyEntitlements(base, "ABCDE12345", pkg.build.appId, {
-      rpId: "rakazo.example.org",
+      rpId: "zeyluna.example.org",
     });
     expect(() =>
-      passkeyEntitlements(derived, "ABCDE12345", pkg.build.appId, { rpId: "rakazo.example.org" }),
+      passkeyEntitlements(derived, "ABCDE12345", pkg.build.appId, { rpId: "zeyluna.example.org" }),
     ).toThrow();
   });
 });
@@ -88,7 +88,7 @@ describe("self-hosted passkey domain", () => {
   });
 
   async function load(rpId: string) {
-    vi.stubEnv("RAKAZO_PASSKEY_RP_ID", rpId);
+    vi.stubEnv("ZEYLUNA_PASSKEY_RP_ID", rpId);
     vi.resetModules();
     return import("./passkeys.js");
   }
@@ -100,26 +100,26 @@ describe("self-hosted passkey domain", () => {
       passkeys.associatedPasskeyRpIds({
         platform: "darwin",
         packaged: true,
-        resourcesPath: "/Applications/Rakazo.app/Contents/Resources",
+        resourcesPath: "/Applications/Zeyluna.app/Contents/Resources",
         exists: () => true,
       }),
     ).toEqual([]);
   });
 
-  it("associates the build with RAKAZO_PASSKEY_RP_ID", async () => {
-    const passkeys = await load(" Rakazo.Example.org ");
-    expect(passkeys.PASSKEY_RP_ID).toBe("rakazo.example.org");
+  it("associates the build with ZEYLUNA_PASSKEY_RP_ID", async () => {
+    const passkeys = await load(" Zeyluna.Example.org ");
+    expect(passkeys.PASSKEY_RP_ID).toBe("zeyluna.example.org");
     expect(passkeys.passkeyEntitlements(base, "ABCDE12345", pkg.build.appId)).toContain(
-      "<string>webcredentials:rakazo.example.org</string>",
+      "<string>webcredentials:zeyluna.example.org</string>",
     );
   });
 
-  it.each(["https://rakazo.example.org", "localhost", "192.168.1.20", "rakazo.example.org:8443"])(
+  it.each(["https://zeyluna.example.org", "localhost", "192.168.1.20", "zeyluna.example.org:8443"])(
     "refuses to sign entitlements for %s",
     async (rpId) => {
       const passkeys = await load(rpId);
       expect(() => passkeys.passkeyEntitlements(base, "ABCDE12345", pkg.build.appId)).toThrow(
-        "RAKAZO_PASSKEY_RP_ID",
+        "ZEYLUNA_PASSKEY_RP_ID",
       );
     },
   );

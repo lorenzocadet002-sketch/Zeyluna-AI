@@ -1,12 +1,12 @@
 import { t } from "@lingui/core/macro";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { bestEffort } from "@zeyluna/logging/best-effort";
 import * as SecureStore from "expo-secure-store";
 import { Alert } from "react-native";
 import { currentApiBase } from "../api/api";
 import { usesCustomApiBase } from "../api/endpoint";
 import { openExternalUrl } from "../platform/open-url";
 
-const ASKED_KEY = "rakazo.self-hosted-support-asked";
+const ASKED_KEY = "zeyluna.self-hosted-support-asked";
 // Support lives in the project repository: no paid hosted service is required.
 const SUPPORTER_URL = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI";
 const PRIORITY_SUPPORT_URL = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/issues";
@@ -19,7 +19,7 @@ export function selfHosted(): boolean {
 
 export function showSelfHostedSupport(): void {
   Alert.alert(
-    t`Support Rakazo`,
+    t`Support Zeyluna`,
     t`This app is free to self-host. Support and feedback live in the project repository.`,
     [
       { text: t`View the project`, onPress: () => void openExternalUrl(SUPPORTER_URL) },

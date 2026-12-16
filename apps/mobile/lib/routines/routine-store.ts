@@ -1,6 +1,6 @@
-import type { Routine, RpcInput } from "@rakazo/contracts";
-import { errorCode } from "@rakazo/core";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
+import type { Routine, RpcInput } from "@zeyluna/contracts";
+import { errorCode } from "@zeyluna/core";
+import { fetchFresh, writeSaved } from "@zeyluna/core/query";
 import type { QueryFunction } from "@tanstack/react-query";
 import { hashKey, useQuery } from "@tanstack/react-query";
 import { useFocusEffect, useIsFocused } from "expo-router";

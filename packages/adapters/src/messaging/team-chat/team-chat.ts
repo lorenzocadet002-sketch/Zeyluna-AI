@@ -1,19 +1,19 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
+import type { JobPublisher } from "@zeyluna/adapter-kit";
 import {
   messagingReplyJob,
   teamChatAmbientJob,
   teamChatEngageJob,
   teamChatEngageJobKey,
-} from "@rakazo/adapter-kit";
-import type { AutomatedSenderPolicies } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_COUNT, AutomatedSenderPoliciesSchema } from "@rakazo/contracts";
+} from "@zeyluna/adapter-kit";
+import type { AutomatedSenderPolicies } from "@zeyluna/contracts";
+import { ATTACHMENT_MAX_COUNT, AutomatedSenderPoliciesSchema } from "@zeyluna/contracts";
 import {
   messageBlockForArtifact,
   promptTextForAttachments,
   teamChatAmbientPrompt,
   teamChatPrompt,
-} from "@rakazo/core";
-import type { HeldLease, Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@zeyluna/core";
+import type { HeldLease, Prisma, PrismaClient, ThreadEvents } from "@zeyluna/db";
 import {
   assertLeaseHeld,
   heldLeases,
@@ -23,8 +23,8 @@ import {
   SpaceDeletionInProgressError,
   storedMessageBlocks,
   teamChatRunClientNonce,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@zeyluna/db";
+import { getLogger } from "@zeyluna/logging";
 import { z } from "zod";
 import { wakeRun } from "../../runs/wakeups/wake-run.js";
 import {
@@ -250,7 +250,7 @@ export class TeamChat {
   constructor(private readonly deps: TeamChatDeps) {}
 
   /**
-   * Copies a message into the bot's Rakazo thread before anything answers it. With `files`, the
+   * Copies a message into the bot's Zeyluna thread before anything answers it. With `files`, the
    * receiving process stored its attachments; without, uploads an earlier attempt finished are
    * reused, since attachment fetchers do not survive a restart.
    */
@@ -266,7 +266,7 @@ export class TeamChat {
   ): Promise<void> {
     if (message.threadMessageId) return;
     const conversation = message.externalConversation;
-    if (!conversation.thread) throw new Error("Team chat conversation has no Rakazo thread");
+    if (!conversation.thread) throw new Error("Team chat conversation has no Zeyluna thread");
     const stored = files ?? (await this.storedFiles(message));
     const text =
       [message.content.trim(), ...stored.unavailable].filter(Boolean).join("\n") ||
@@ -357,7 +357,7 @@ export class TeamChat {
     if (!message || !from.includes(message.status)) return;
     const conversation = message.externalConversation;
     const thread = conversation.thread;
-    if (!thread) throw new Error("Team chat conversation has no Rakazo thread");
+    if (!thread) throw new Error("Team chat conversation has no Zeyluna thread");
     // A routine the previous release woke without claiming the message already answers it. Rows
     // it left stay in the database, so this goes only with a migration that settles them.
     if (await this.routineWoken(message)) {

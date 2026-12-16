@@ -16,12 +16,12 @@
     },
     {
       "source": "/x",
-      "destination": "https://x.com/rakazobot",
+      "destination": "https://x.com/zeylunabot",
       "permanent": false
     },
     {
       "source": "/twitter",
-      "destination": "https://x.com/rakazobot",
+      "destination": "https://x.com/zeylunabot",
       "permanent": false
     },
     {
@@ -31,7 +31,7 @@
     },
     {
       "source": "/affiliates",
-      "destination": "https://partners.dub.co/inboxzero/rakazo",
+      "destination": "https://partners.dub.co/inboxzero/zeyluna",
       "permanent": false
     },
     {

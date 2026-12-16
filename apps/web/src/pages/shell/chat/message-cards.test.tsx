@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@zeyluna/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -133,7 +133,7 @@ it("cancels once the popup is closed and the app has focus again", async () => {
   await vi.advanceTimersByTimeAsync(500);
   expect(window.open).toHaveBeenCalledWith(
     "https://identity.example.test/authorize",
-    "rakazo-mcp-oauth:session",
+    "zeyluna-mcp-oauth:session",
     "popup,width=560,height=720",
   );
   await expect(flow).resolves.toBe("cancelled");
@@ -331,7 +331,7 @@ it("opens inline OAuth client setup on a preset card when the server requires a 
       oauthStatus: "disconnected",
       oauthClientId: null,
       oauthAuthorizationServer: "https://accounts.google.com",
-      oauthRedirectUri: "https://rakazo.example.test/settings/mcp/oauth/callback",
+      oauthRedirectUri: "https://zeyluna.example.test/settings/mcp/oauth/callback",
       accountOfId: null,
       enabled: true,
       verbatimResults: false,

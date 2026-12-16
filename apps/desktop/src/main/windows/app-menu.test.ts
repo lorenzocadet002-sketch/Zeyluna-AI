@@ -1,4 +1,4 @@
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@zeyluna/core/test-async";
 import type { BrowserWindow, MenuItemConstructorOptions } from "electron";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { desktop } from "../desktop-state.js";
@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
   pendingServerOpen: vi.fn<() => Promise<void> | null>(() => null),
 }));
 vi.mock("electron", () => ({
-  app: { name: "Rakazo", getPath: () => "unused" },
+  app: { name: "Zeyluna", getPath: () => "unused" },
   dialog: { showMessageBox: mocks.showMessageBox },
   Menu: {
     buildFromTemplate: (template: MenuItemConstructorOptions[]) => {
@@ -77,7 +77,7 @@ afterEach(() => {
 
 describe("the server menu", () => {
   const cloud = { mode: "existing" as const, serverUrl: "https://cloud.example.test" };
-  const selfHosted = { mode: "existing" as const, serverUrl: "https://rakazo.example.test" };
+  const selfHosted = { mode: "existing" as const, serverUrl: "https://zeyluna.example.test" };
 
   it("switches straight to a saved server and rebuilds to show the outcome", async () => {
     desktop.localStack = { managedStackRunning: () => false } as typeof desktop.localStack;
@@ -93,9 +93,9 @@ describe("the server menu", () => {
       updaterEnvironment: {} as never,
     })();
     expect(item("cloud.example.test")?.checked).toBe(true);
-    item("rakazo.example.test")!.click!(undefined as never, undefined, {} as never);
+    item("zeyluna.example.test")!.click!(undefined as never, undefined, {} as never);
     expect(mocks.switchToSavedServer).toHaveBeenCalledExactlyOnceWith(selfHosted, false);
-    await vi.waitFor(() => expect(item("rakazo.example.test")?.checked).toBe(true));
+    await vi.waitFor(() => expect(item("zeyluna.example.test")?.checked).toBe(true));
     expect(item("cloud.example.test")?.checked).toBe(false);
   });
 
@@ -112,12 +112,12 @@ describe("the server menu", () => {
       revokeLocalComputerAccess: async () => {},
       updaterEnvironment: {} as never,
     })();
-    item("rakazo.example.test")!.click!(undefined as never, undefined, {} as never);
+    item("zeyluna.example.test")!.click!(undefined as never, undefined, {} as never);
     desktop.setupWindow = windowStub() as unknown as BrowserWindow;
     await vi.waitFor(() =>
       expect(mocks.showMessageBox).toHaveBeenCalledWith(
         expect.objectContaining({
-          message: "rakazo.example.test",
+          message: "zeyluna.example.test",
           detail: "Could not reach that address.",
         }),
       ),
@@ -233,7 +233,7 @@ describe("the Check for Updates menu item", () => {
     desktop.mainWindow = windowStub({ visible: false }) as unknown as BrowserWindow;
     await checkForUpdates();
     expect(mocks.showMessageBox).toHaveBeenCalledExactlyOnceWith(
-      expect.objectContaining({ message: "Rakazo is up to date." }),
+      expect.objectContaining({ message: "Zeyluna is up to date." }),
     );
   });
 
@@ -244,7 +244,7 @@ describe("the Check for Updates menu item", () => {
     await checkForUpdates();
     expect(mocks.showMessageBox).toHaveBeenCalledExactlyOnceWith(
       setup,
-      expect.objectContaining({ message: "Rakazo is up to date." }),
+      expect.objectContaining({ message: "Zeyluna is up to date." }),
     );
   });
 
@@ -255,7 +255,7 @@ describe("the Check for Updates menu item", () => {
     }) as unknown as BrowserWindow;
     await checkForUpdates();
     expect(mocks.showMessageBox).toHaveBeenCalledExactlyOnceWith(
-      expect.objectContaining({ message: "Rakazo is up to date." }),
+      expect.objectContaining({ message: "Zeyluna is up to date." }),
     );
   });
 
@@ -265,7 +265,7 @@ describe("the Check for Updates menu item", () => {
     await checkForUpdates();
     expect(mocks.showMessageBox).toHaveBeenCalledExactlyOnceWith(
       main,
-      expect.objectContaining({ message: "Rakazo is up to date." }),
+      expect.objectContaining({ message: "Zeyluna is up to date." }),
     );
   });
 });

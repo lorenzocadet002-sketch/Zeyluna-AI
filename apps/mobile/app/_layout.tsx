@@ -1,15 +1,15 @@
 import { I18nProvider } from "@lingui/react";
 import { useLingui } from "@lingui/react/macro";
-import type { LinkFavicons } from "@rakazo/chat-ui/native";
+import type { LinkFavicons } from "@zeyluna/chat-ui/native";
 import {
   CodeCopyButtonContext,
   LinkFaviconsContext,
   MarkdownLinkPromptProvider,
   MermaidDiagramContext,
   RemoteImagesContext,
-} from "@rakazo/chat-ui/native";
-import { analyticsScreen } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@zeyluna/chat-ui/native";
+import { analyticsScreen } from "@zeyluna/core";
+import { bestEffort } from "@zeyluna/logging/best-effort";
 import { QueryClientProvider } from "@tanstack/react-query";
 import {
   DarkTheme,
@@ -509,7 +509,7 @@ function LayoutContent() {
                     >
                       <Stack.Screen
                         name="index"
-                        options={{ headerShown: false, title: "Rakazo" }}
+                        options={{ headerShown: false, title: "Zeyluna" }}
                       />
                       <Stack.Screen
                         name="search"

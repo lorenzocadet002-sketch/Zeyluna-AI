@@ -28,8 +28,8 @@ export type EmulatedGithubRelease = {
   htmlUrl: string;
 };
 
-/** Seeded rakazo releases so evals succeed without the public internet. */
-export const DEFAULT_RAKAZO_EMULATED_RELEASES: readonly EmulatedGithubRelease[] = [
+/** Seeded zeyluna releases so evals succeed without the public internet. */
+export const DEFAULT_ZEYLUNA_EMULATED_RELEASES: readonly EmulatedGithubRelease[] = [
   {
     owner: "lorenzocadet002-sketch",
     repo: "Zeyluna-AI",

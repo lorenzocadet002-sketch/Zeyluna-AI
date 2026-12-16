@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
-import { ANDROID_APP_STORE_URL, IOS_APP_STORE_URL } from "@rakazo/contracts";
+import type { TransactionalEmail } from "@zeyluna/adapter-kit";
+import { ANDROID_APP_STORE_URL, IOS_APP_STORE_URL } from "@zeyluna/contracts";
 import { Link, Text } from "react-email";
 import { emailText, greeting, linkStyle, message, withNodes } from "./email.js";
 import { emailCopy } from "./email-copy/deployment-copy.js";
@@ -76,6 +76,6 @@ export function welcomeEmail(
       <Text>{copy("signature")}</Text>
     </>,
     unsubscribeUrl,
-    { src: "https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/docs/screenshots/readme/computer.png", alt: "Rakazo" },
+    { src: "https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/docs/screenshots/readme/computer.png", alt: "Zeyluna" },
   );
 }

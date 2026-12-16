@@ -1,5 +1,5 @@
-import type { AgentUsage, ModelUsageLookup } from "@rakazo/adapter-kit";
-import { cancelResponseBody, readBoundedJsonResponse } from "@rakazo/core";
+import type { AgentUsage, ModelUsageLookup } from "@zeyluna/adapter-kit";
+import { cancelResponseBody, readBoundedJsonResponse } from "@zeyluna/core";
 import { z } from "zod";
 import { readBoundedText } from "../../integrations/connector-http.js";
 
@@ -20,7 +20,7 @@ export function openRouterInferenceFetch(fetcher: typeof fetch, userId?: string)
           : undefined,
     );
     headers.set("HTTP-Referer", "https://github.com/lorenzocadet002-sketch/Zeyluna-AI");
-    headers.set("X-OpenRouter-Title", "Rakazo");
+    headers.set("X-OpenRouter-Title", "Zeyluna");
     const body = init?.body ?? (input instanceof Request ? await input.clone().text() : undefined);
     if (typeof body !== "string") throw new Error("OpenRouter inference requires a JSON body");
     const payload = JSON.parse(body);

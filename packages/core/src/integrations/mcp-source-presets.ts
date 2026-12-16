@@ -1,4 +1,4 @@
-import type { McpSourcePreset } from "@rakazo/contracts";
+import type { McpSourcePreset } from "@zeyluna/contracts";
 import { mcpAppLogo } from "./mcp-app-logos.js";
 
 type SourcePreset = McpSourcePreset & {
@@ -400,7 +400,7 @@ export const MCP_SOURCE_PRESETS: SourcePreset[] = [
     url: "https://api.githubcopilot.com/mcp/",
     featured: true,
     credentialHelpUrl:
-      "https://github.com/settings/personal-access-tokens/new?name=Rakazo&description=Manage+repositories%2C+issues%2C+and+pull+requests&expires_in=90&contents=write&issues=write&pull_requests=write",
+      "https://github.com/settings/personal-access-tokens/new?name=Zeyluna&description=Manage+repositories%2C+issues%2C+and+pull+requests&expires_in=90&contents=write&issues=write&pull_requests=write",
     deviceFlow: {
       authorizationEndpoint: "https://github.com/login/device/code",
       tokenEndpoint: "https://github.com/login/oauth/access_token",

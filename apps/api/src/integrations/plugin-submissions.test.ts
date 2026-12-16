@@ -3,21 +3,21 @@ import {
   fetchAnonymousGitHubRepo,
   parsePluginDirectory,
   parsePluginSource,
-} from "@rakazo/adapters";
-import { writeEmailCopyDir } from "@rakazo/auth/test-email-copy";
+} from "@zeyluna/adapters";
+import { writeEmailCopyDir } from "@zeyluna/auth/test-email-copy";
 import {
   APPROVED_PLUGINS_PATH,
   INTEGRATION_CLAIMS_PATH,
   PLUGIN_SUBMISSION_PREVIEW_PATH,
   PLUGIN_SUBMISSIONS_PATH,
   PluginSubmissionSchema,
-} from "@rakazo/contracts";
+} from "@zeyluna/contracts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const preview = vi.hoisted(() => vi.fn());
 const remoteDetails = vi.hoisted(() => vi.fn());
-vi.mock("@rakazo/adapters", async (original) => ({
-  ...(await original<typeof import("@rakazo/adapters")>()),
+vi.mock("@zeyluna/adapters", async (original) => ({
+  ...(await original<typeof import("@zeyluna/adapters")>()),
   previewPluginInstall: preview,
   readRemoteMcpDetails: remoteDetails,
 }));
@@ -472,7 +472,7 @@ describe("reviewing submissions", () => {
       expect.objectContaining({
         name: "acme-tickets",
         displayName: "Acme Tickets",
-        registry: "Rakazo",
+        registry: "Zeyluna",
         source: `https://github.com/acme/plugins@${SHA}#tickets`,
         installedSource: "https://github.com/acme/plugins#tickets",
         hasConnector: false,

@@ -1,23 +1,23 @@
-import type { AgentHomeStore } from "@rakazo/adapter-kit";
-import { resolveBotWorkspacePath } from "@rakazo/adapters";
-import type { Auth } from "@rakazo/auth";
-import type { Actor, ExportManifest } from "@rakazo/contracts";
+import type { AgentHomeStore } from "@zeyluna/adapter-kit";
+import { resolveBotWorkspacePath } from "@zeyluna/adapters";
+import type { Auth } from "@zeyluna/auth";
+import type { Actor, ExportManifest } from "@zeyluna/contracts";
 import {
   GROK_BOT_EXPORT_MAX_LENGTH,
   Id,
-  RAKAZO_EXPORT_MAX_BYTES,
+  ZEYLUNA_EXPORT_MAX_BYTES,
   resolveBotAvatarSet,
-} from "@rakazo/contracts";
+} from "@zeyluna/contracts";
 import {
   AGENT_IMPORT_ARCHIVE_LIMITS,
   ClientError,
   GrokBotExportError,
-  RAKAZO_BOTS_EXPORT_MAX,
-  rakazoBotExportPaths,
-  readRakazoBotExport,
-} from "@rakazo/core";
-import { restoredAvatarColor } from "@rakazo/core/illustrated-avatar";
-import type { PrismaClient } from "@rakazo/db";
+  ZEYLUNA_BOTS_EXPORT_MAX,
+  zeylunaBotExportPaths,
+  readZeylunaBotExport,
+} from "@zeyluna/core";
+import { restoredAvatarColor } from "@zeyluna/core/illustrated-avatar";
+import type { PrismaClient } from "@zeyluna/db";
 import {
   accountDeactivated,
   createRepos,
@@ -28,7 +28,7 @@ import {
   routineActorVisibleWhere,
   runAsTenant,
   runGeneratorAsTenant,
-} from "@rakazo/db";
+} from "@zeyluna/db";
 import type { Hono } from "hono";
 import * as z from "zod";
 import { zipStream } from "../account/account-export.js";
@@ -133,7 +133,7 @@ function exportFile(path: string, content: Uint8Array): ExportManifest["files"][
 const encoder = new TextEncoder();
 const BOT_ID_MAX_LENGTH = 64;
 const ExportBotsInput = z.object({
-  botIds: z.array(Id.max(BOT_ID_MAX_LENGTH)).min(1).max(RAKAZO_BOTS_EXPORT_MAX),
+  botIds: z.array(Id.max(BOT_ID_MAX_LENGTH)).min(1).max(ZEYLUNA_BOTS_EXPORT_MAX),
 });
 const ExportGrant = ExportBotsInput.extend({ userId: Id, spaceId: Id });
 /** A zip's own headers and directory, per entry, besides its name. */
@@ -145,9 +145,9 @@ function exportJson(manifest: ExportManifest): Uint8Array {
 
 /** Whether Import an agent takes this export as a bot rather than refusing it as too large. */
 function importable(json: Uint8Array): boolean {
-  if (json.length > RAKAZO_EXPORT_MAX_BYTES) return false;
+  if (json.length > ZEYLUNA_EXPORT_MAX_BYTES) return false;
   try {
-    const sent = JSON.stringify(readRakazoBotExport(new TextDecoder().decode(json)));
+    const sent = JSON.stringify(readZeylunaBotExport(new TextDecoder().decode(json)));
     return sent.length <= GROK_BOT_EXPORT_MAX_LENGTH;
   } catch (error) {
     if (error instanceof GrokBotExportError) return false;
@@ -186,7 +186,7 @@ async function* botExports(
   bots: readonly ExportedBot[],
   signal: AbortSignal,
 ): AsyncGenerator<{ bot: ExportedBot; path: string; data: Uint8Array | BotExportTooLargeError }> {
-  const paths = rakazoBotExportPaths(bots.map((bot) => bot.name));
+  const paths = zeylunaBotExportPaths(bots.map((bot) => bot.name));
   let room = AGENT_IMPORT_ARCHIVE_LIMITS.archiveBytes;
   for (const [index, bot] of bots.entries()) {
     const path = paths[index]!;
@@ -195,7 +195,7 @@ async function* botExports(
     try {
       const manifest = await exportBotManifest(deps, actor, bot, {
         signal,
-        maxFileBytes: RAKAZO_EXPORT_MAX_BYTES,
+        maxFileBytes: ZEYLUNA_EXPORT_MAX_BYTES,
       });
       data = exportJson(manifest);
       // Checked by the import's own rules, so it never refuses what was exported.
@@ -239,7 +239,7 @@ export function mountBotsExportRoute(
   },
 ): void {
   const headers = { "cache-control": "no-store" };
-  const bodyLimit = requestBodyLimit(RAKAZO_BOTS_EXPORT_MAX * (BOT_ID_MAX_LENGTH + 3) + 64);
+  const bodyLimit = requestBodyLimit(ZEYLUNA_BOTS_EXPORT_MAX * (BOT_ID_MAX_LENGTH + 3) + 64);
   app.post("/api/bots/export", bodyLimit, async (c) => {
     const actor = await deps.sessionActor(c.req.raw);
     if (!actor) return c.json({ error: "Unauthorized" }, 401, headers);
@@ -308,7 +308,7 @@ export function mountBotsExportRoute(
       headers: {
         ...headers,
         "content-type": "application/zip",
-        "content-disposition": `attachment; filename="rakazo-bots-${new Date().toISOString().slice(0, 10)}.zip"`,
+        "content-disposition": `attachment; filename="zeyluna-bots-${new Date().toISOString().slice(0, 10)}.zip"`,
       },
     });
   });

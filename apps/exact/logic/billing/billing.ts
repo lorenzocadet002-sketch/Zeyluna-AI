@@ -1,4 +1,4 @@
-import type { BillingStatus } from "@rakazo/contracts";
+import type { BillingStatus } from "@zeyluna/contracts";
 import {
   ByokIntervalSchema,
   ByokPlanQuoteSchema,
@@ -11,14 +11,14 @@ import {
   MODEL_CREDIT_AMOUNTS,
   ModelCreditAmountSchema,
   paymentOverdue,
-} from "@rakazo/contracts/billing";
+} from "@zeyluna/contracts/billing";
 import {
   billingDate,
   ownKeySubscriptionCents,
   subscribedTier,
   subscriptionLive,
   tierPriceCents,
-} from "@rakazo/core/subscription";
+} from "@zeyluna/core/subscription";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { KEPT, Refusal, reply, rpc, serverBase } from "../api/client.ts";
 import { referralRewardLabel } from "./referral.ts";
@@ -183,7 +183,7 @@ function formatSummary(spaceId: string, status: BillingStatus): Result<"billingO
     state: STATE[status.state],
     plan:
       status.funding === "credits"
-        ? "Rakazo credits"
+        ? "Zeyluna credits"
         : status.funding === "byok"
           ? (subscribedTier(status)?.name ?? "Own API key")
           : "",

@@ -1,4 +1,4 @@
-import { cancelResponseBody, ResponseBodyTooLargeError } from "@rakazo/core";
+import { cancelResponseBody, ResponseBodyTooLargeError } from "@zeyluna/core";
 import { ParseError } from "eventsource-parser/stream";
 import * as z from "zod";
 import {
@@ -83,7 +83,7 @@ export class EventProtocol {
       {
         method,
         name: typeof params.name === "string" ? params.name : undefined,
-        clientInfo: { name: "Rakazo", version: "1.0.0" },
+        clientInfo: { name: "Zeyluna", version: "1.0.0" },
       },
     );
     const response = await this.request(

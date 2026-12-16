@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/native";
-import type { PeerConversation } from "@rakazo/core";
+import { ChatMarkdown } from "@zeyluna/chat-ui/native";
+import type { PeerConversation } from "@zeyluna/core";
 import {
   botNameColor,
   displayName,
@@ -8,8 +8,8 @@ import {
   newestPageCards,
   peerConversations,
   productTextLines,
-} from "@rakazo/core";
-import { typeScale } from "@rakazo/ui-tokens";
+} from "@zeyluna/core";
+import { typeScale } from "@zeyluna/ui-tokens";
 import type { DataTag, QueryKey } from "@tanstack/react-query";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useRef } from "react";

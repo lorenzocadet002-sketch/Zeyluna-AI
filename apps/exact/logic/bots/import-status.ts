@@ -1,5 +1,5 @@
-import type { AgentImportNeed, AgentImportStatus } from "@rakazo/contracts";
-import { englishImportNeed, importNeedMessage } from "@rakazo/i18n/import-need";
+import type { AgentImportNeed, AgentImportStatus } from "@zeyluna/contracts";
+import { englishImportNeed, importNeedMessage } from "@zeyluna/i18n/import-need";
 
 export function need(item: AgentImportNeed): string {
   return englishImportNeed(importNeedMessage(item));
@@ -15,7 +15,7 @@ export function importStatusText(status: AgentImportStatus): string {
       return "Contains code to run";
     case "unsupported":
       return status.reason === "not_in_catalog"
-        ? "Not in Rakazo's catalog"
-        : "Not supported in Rakazo";
+        ? "Not in Zeyluna's catalog"
+        : "Not supported in Zeyluna";
   }
 }

@@ -3,8 +3,8 @@ import {
   isSignInRetryRequest,
   isTransientModelError,
   SecretStoreUnavailableError,
-} from "@rakazo/adapter-kit";
-import type { CatalogReads, PiOAuthPersist } from "@rakazo/adapters";
+} from "@zeyluna/adapter-kit";
+import type { CatalogReads, PiOAuthPersist } from "@zeyluna/adapters";
 import {
   assertModelProviderAllowed,
   assertPersonalCliAvailable,
@@ -28,17 +28,17 @@ import {
   storedOpenAiCompatibleProbeKey,
   subscriptionSignInChoice,
   UNAVAILABLE_MODEL_FOR_AUTH_MESSAGE,
-} from "@rakazo/adapters";
-import type { Actor, ModelCredential, ThinkingLevel } from "@rakazo/contracts";
+} from "@zeyluna/adapters";
+import type { Actor, ModelCredential, ThinkingLevel } from "@zeyluna/contracts";
 import {
   backupChoiceKey,
   ConnectionSetupError,
   canonicalPiProviderId,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   usableModelId,
-} from "@rakazo/contracts";
-import { ClientError, clampCatalogThinkingLevel } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@zeyluna/contracts";
+import { ClientError, clampCatalogThinkingLevel } from "@zeyluna/core";
+import type { PrismaClient } from "@zeyluna/db";
 import {
   accountPreferencesChangesScope,
   appliedModelRole,
@@ -55,9 +55,9 @@ import {
   updateModelRole,
   withTransactionRetry,
   writeModelRole,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+} from "@zeyluna/db";
+import { bestEffort, getLogger } from "@zeyluna/logging";
+import { markExpectedFailure } from "@zeyluna/logging/hono";
 import {
   assertCompatibleDefaultChange,
   disconnectedModelChoices,

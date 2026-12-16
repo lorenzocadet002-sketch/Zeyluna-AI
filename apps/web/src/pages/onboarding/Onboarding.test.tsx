@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@zeyluna/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act } from "react";
@@ -111,7 +111,7 @@ it("marks onboarding as usable for the desktop only once a step shows", async ()
       </MemoryRouter>,
     ),
   );
-  const marked = () => host.querySelector('[data-rakazo-surface="onboarding"]');
+  const marked = () => host.querySelector('[data-zeyluna-surface="onboarding"]');
   expect(marked()).toBeNull();
 
   await act(async () =>
@@ -238,7 +238,7 @@ it("offers the plans when included AI is chosen with no credits on the account",
   );
   await act(async () =>
     [...document.querySelectorAll("button")]
-      .find((button) => button.textContent === "AI included with Rakazo")!
+      .find((button) => button.textContent === "AI included with Zeyluna")!
       .click(),
   );
   await act(async () =>

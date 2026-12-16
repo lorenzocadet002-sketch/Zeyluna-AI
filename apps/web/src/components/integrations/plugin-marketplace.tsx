@@ -5,13 +5,13 @@ import type {
   PluginMarketplaceEntry,
   PluginPart,
   PluginPreview,
-} from "@rakazo/contracts";
+} from "@zeyluna/contracts";
 import {
   MCP_OAUTH_CLIENT_REQUIRED,
   mcpServerConnection,
   mcpServerNeedsSignIn,
   PluginPreviewSchema,
-} from "@rakazo/contracts";
+} from "@zeyluna/contracts";
 import {
   activeOrganizationForSpace,
   canShareWithOrganization,
@@ -21,8 +21,8 @@ import {
   pluginInstallScope,
   pluginSite,
   selectPluginInstall,
-} from "@rakazo/core";
-import { Button, Checkbox, Field, FieldLabel, SectionHeading, Spinner } from "@rakazo/ui-web";
+} from "@zeyluna/core";
+import { Button, Checkbox, Field, FieldLabel, SectionHeading, Spinner } from "@zeyluna/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowLeft,

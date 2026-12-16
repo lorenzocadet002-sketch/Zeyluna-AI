@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ORPCError } from "@orpc/client";
-import type { BillingStatus, ByokInterval, ByokTier, HeldCreditAmount } from "@rakazo/contracts";
+import type { BillingStatus, ByokInterval, ByokTier, HeldCreditAmount } from "@zeyluna/contracts";
 import {
   byokTierChangeOffered,
   byokTrialRenewalOffered,
@@ -10,15 +10,15 @@ import {
   isCancelledTrial,
   MODEL_CREDIT_AMOUNTS,
   ModelCreditAmountSchema,
-} from "@rakazo/contracts";
-import { ownKeySubscriptionCents, subscribedTier, tierPriceCents } from "@rakazo/core";
+} from "@zeyluna/contracts";
+import { ownKeySubscriptionCents, subscribedTier, tierPriceCents } from "@zeyluna/core";
 import {
   billingDateLabel,
   formatBillingAmount,
   formatBillingDate,
   formatBillingPrice,
-} from "@rakazo/i18n/billing";
-import { tierComputerDescription } from "@rakazo/i18n/computer-usage";
+} from "@zeyluna/i18n/billing";
+import { tierComputerDescription } from "@zeyluna/i18n/computer-usage";
 import {
   Button,
   Dialog,
@@ -28,7 +28,7 @@ import {
   DialogTitle,
   SectionHeading,
   toast,
-} from "@rakazo/ui-web";
+} from "@zeyluna/ui-web";
 import { RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { analyticsSurface } from "../../lib/platform/desktop";
@@ -553,7 +553,7 @@ export function ModelCreditsSettings({
             })
           }
         >
-          <Trans>Use Rakazo credits</Trans>
+          <Trans>Use Zeyluna credits</Trans>
         </Button>
       ) : null}
       {status.canManage && status.funding !== "byok" && (!recurring || status.cancelAtPeriodEnd) ? (

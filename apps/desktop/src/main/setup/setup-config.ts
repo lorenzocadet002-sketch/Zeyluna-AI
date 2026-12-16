@@ -1,15 +1,15 @@
 import { createHash } from "node:crypto";
-import type { DesktopSetup, DesktopStackProbeResponse } from "@rakazo/contracts";
-import { parseServerHeaders } from "@rakazo/contracts";
-import { isLoopbackHost, normalizeServerUrl } from "@rakazo/contracts/network-host";
-import { isAbortError, isTimeoutError } from "@rakazo/core";
+import type { DesktopSetup, DesktopStackProbeResponse } from "@zeyluna/contracts";
+import { parseServerHeaders } from "@zeyluna/contracts";
+import { isLoopbackHost, normalizeServerUrl } from "@zeyluna/contracts/network-host";
+import { isAbortError, isTimeoutError } from "@zeyluna/core";
 import { t } from "../i18n.js";
 
 /** Managed desktop origin; development keeps its usual web/API ports. */
 export const DEFAULT_LOCAL_WEB_URL = "http://127.0.0.1:45173";
 export const PROBE_RESPONSE_LIMIT_BYTES = 64 * 1024;
 
-export { normalizeServerUrl } from "@rakazo/contracts/network-host";
+export { normalizeServerUrl } from "@zeyluna/contracts/network-host";
 
 export const SETUP_FILE_NAME = "setup.json";
 
@@ -160,7 +160,7 @@ export function serializeSetup(setup: DesktopSetup, servers: readonly DesktopSet
  * Decides between the setup window and the app window. A first launch opens
  * setup, where running on this computer is the default: no hosted or prepaid
  * service is imposed. An explicit
- * `RAKAZO_WEB_URL` still wins over saved configuration so test and performance
+ * `ZEYLUNA_WEB_URL` still wins over saved configuration so test and performance
  * harnesses can point the shell anywhere without touching a user's real setup.
  */
 export function resolveStartupTarget(input: {
@@ -215,13 +215,13 @@ export function servesBundledRenderer(targetUrl: string, managedLocalStack: bool
   }
 }
 
-/** Each Rakazo origin gets its own persistent cookie and storage partition. */
+/** Each Zeyluna origin gets its own persistent cookie and storage partition. */
 export function sessionPartitionForServerUrl(targetUrl: string): string | null {
   try {
     const url = new URL(targetUrl);
     if (url.protocol !== "http:" && url.protocol !== "https:") return null;
     const digest = createHash("sha256").update(url.origin).digest("hex").slice(0, 24);
-    return `persist:rakazo-${digest}`;
+    return `persist:zeyluna-${digest}`;
   } catch {
     return null;
   }
@@ -241,7 +241,7 @@ export function safeExternalUrl(targetUrl: string): string | null {
   }
 }
 
-export function isRakazoHealth(value: unknown): boolean {
+export function isZeylunaHealth(value: unknown): boolean {
   if (typeof value !== "object" || value === null) return false;
   const json = (value as { json?: unknown }).json;
   return (

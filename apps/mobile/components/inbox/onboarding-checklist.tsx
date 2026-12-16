@@ -2,10 +2,10 @@ import { useLingui } from "@lingui/react/macro";
 import type {
   OnboardingChecklist as OnboardingChecklistData,
   OnboardingChecklistStepId,
-} from "@rakazo/contracts";
-import { summarizeOnboardingChecklist } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
-import { typeScale } from "@rakazo/ui-tokens";
+} from "@zeyluna/contracts";
+import { summarizeOnboardingChecklist } from "@zeyluna/contracts";
+import { bestEffort } from "@zeyluna/logging/best-effort";
+import { typeScale } from "@zeyluna/ui-tokens";
 import { useQuery } from "@tanstack/react-query";
 import { useFocusEffect, useGlobalSearchParams, usePathname } from "expo-router";
 import * as SecureStore from "expo-secure-store";
@@ -19,7 +19,7 @@ import { native, useThemedStyles } from "../../lib/native/native";
 import { queryClient, rpcQuery } from "../../lib/query/query";
 import { NativeSymbol } from "../native/native-symbol";
 
-const STORAGE_KEY = "rakazo.onboarding-checklist";
+const STORAGE_KEY = "zeyluna.onboarding-checklist";
 const RING_SIZE = 22;
 const RING_STROKE = 2.4;
 const RING_RADIUS = (RING_SIZE - RING_STROKE) / 2;

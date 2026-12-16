@@ -3,8 +3,8 @@ import type {
   ConnectionCatalogItem,
   PluginMarketplaceEntry,
   PluginPart,
-} from "@rakazo/contracts";
-import { PluginPartSchema, PluginPreviewSchema } from "@rakazo/contracts";
+} from "@zeyluna/contracts";
+import { PluginPartSchema, PluginPreviewSchema } from "@zeyluna/contracts";
 import { catalogItemKey } from "./connection-catalog.js";
 
 export const PLUGIN_CATEGORIES = [
@@ -370,7 +370,7 @@ export function filterPluginBrands(
 /** Curated skill packs recommended by default in Skills. */
 export const CURATED_SKILL_PACKS: readonly PluginMarketplaceEntry[] = [
   {
-    id: "rakazo:find-skills",
+    id: "zeyluna:find-skills",
     name: "find-skills",
     displayName: "Find Skills",
     description: "Search skills.sh to find reusable skills for a task, or create a custom one.",
@@ -379,14 +379,14 @@ export const CURATED_SKILL_PACKS: readonly PluginMarketplaceEntry[] = [
     logo: null,
     homepage: "https://skills.sh",
     domains: ["skills.sh"],
-    registry: "Rakazo",
-    source: "rakazo://skills/find-skills",
-    installedSource: "rakazo://skills/find-skills",
+    registry: "Zeyluna",
+    source: "zeyluna://skills/find-skills",
+    installedSource: "zeyluna://skills/find-skills",
     hasConnector: false,
     skillCount: 1,
   },
   {
-    id: "rakazo:find-a-domain",
+    id: "zeyluna:find-a-domain",
     name: "find-a-domain",
     displayName: "Find a Domain",
     description: "Search available domains and compare registration and renewal prices.",
@@ -395,14 +395,14 @@ export const CURATED_SKILL_PACKS: readonly PluginMarketplaceEntry[] = [
     logo: null,
     homepage: "https://vercel.com/domains",
     domains: ["vercel.com"],
-    registry: "Rakazo",
-    source: "rakazo://skills/find-a-domain",
-    installedSource: "rakazo://skills/find-a-domain",
+    registry: "Zeyluna",
+    source: "zeyluna://skills/find-a-domain",
+    installedSource: "zeyluna://skills/find-a-domain",
     hasConnector: false,
     skillCount: 1,
   },
   {
-    id: "rakazo:last30days",
+    id: "zeyluna:last30days",
     name: "last30days",
     displayName: "last30days",
     description:
@@ -412,7 +412,7 @@ export const CURATED_SKILL_PACKS: readonly PluginMarketplaceEntry[] = [
     logo: null,
     homepage: "https://github.com/mvanhorn/last30days-skill",
     domains: [],
-    registry: "Rakazo",
+    registry: "Zeyluna",
     source: "https://github.com/mvanhorn/last30days-skill@7b4eb89f74979945734c6c8601ef25f78e5ce476",
     installedSource: "https://github.com/mvanhorn/last30days-skill",
     hasConnector: false,
