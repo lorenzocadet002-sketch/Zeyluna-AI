@@ -1,0 +1,34 @@
+/*
+ * Zeyluna dosing for glassy-liquid: the refraction layer is invisible
+ * at rest and only carries the bubble on the active / open / hovered /
+ * focused / pressed control. Phase 6 CSS stays underneath as fallback.
+ * Removal: delete this whole folder (see README.md).
+ */
+@property --gl-o {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+[data-zeyluna-glassy-liquid="true"] {
+  --gl-o: 0;
+  transition: --gl-o 180ms ease;
+}
+.sand-agent-item[data-active],
+.sand-settings-nav__item[data-active],
+.sand-agents-sidebar__account > button[aria-expanded="true"],
+.sand-chat-header__controls [data-info-row="channels"][aria-expanded="true"],
+[data-zeyluna-glassy-liquid="true"]:hover,
+[data-zeyluna-glassy-liquid="true"]:focus-visible,
+[data-zeyluna-glassy-liquid="true"]:active {
+  --gl-o: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-zeyluna-glassy-liquid="true"] {
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-zeyluna-glassy-liquid="true"] {
+    --gl-o: 0 !important;
+  }
+}

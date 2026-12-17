@@ -126,16 +126,16 @@ try {
   console.log(`active agent glass: ${glass}`);
   if (!String(glass).includes("blur"))
     throw new Error(`active agent glass bubble missing: ${glass}`);
-  const amazing = await evaluate(`(() => {
+  const glassy = await evaluate(`(() => {
     const active = document.querySelector('.sand-agent-item[data-active]');
-    const layer = active?.querySelector(':scope > .ag-refract');
-    if (!layer) return 'missing-amazing-glass-layer';
+    const layer = active?.querySelector(':scope > gl-fx > .b');
+    if (!layer) return 'missing-glassy-liquid-layer';
     const style = getComputedStyle(layer);
-    return [active.dataset.zeylunaAmazingGlass, style.opacity, style.backdropFilter].join('|');
+    return [active.dataset.zeylunaGlassyLiquid, style.opacity, style.backdropFilter].join('|');
   })()`);
-  console.log(`active agent amazing-glass: ${amazing}`);
-  if (!String(amazing).startsWith("true|1|"))
-    throw new Error(`amazing-glass refraction layer missing: ${amazing}`);
+  console.log(`active agent glassy-liquid: ${glassy}`);
+  if (!String(glassy).startsWith("true|1|"))
+    throw new Error(`glassy-liquid refraction layer missing: ${glassy}`);
   const hoverRect = await evaluate(`(() => {
     const item = document.querySelector('.sand-agent-item[aria-label="Code"]');
     if (!item) return null;
