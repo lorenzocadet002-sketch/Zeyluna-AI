@@ -183,7 +183,7 @@ export function resolveStartupTarget(input: {
   }
   // An earlier choice that cannot be read must be made again, never replaced by Cloud.
   if (input.hasSetupFile === true) return { kind: "setup" };
-  return { kind: "app", url: RAKAZO_CLOUD_URL, source: "cloud" };
+  return { kind: "setup" };
 }
 
 /** Turns a network failure into something a person can act on. */
