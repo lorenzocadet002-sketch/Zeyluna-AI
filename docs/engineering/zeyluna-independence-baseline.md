@@ -84,3 +84,39 @@ L'origine du code et les obligations de licence restent explicitement documenté
 Cet inventaire est un relevé initial ciblé à partir de l'arbre Git et des fichiers cités. Il ne constitue pas encore une recherche exhaustive de toutes les occurrences dans les 8 710 fichiers, une analyse complète du graphe des dépendances, une exécution de tests, ni une preuve que chaque option cloud est facultative à l'exécution.
 
 Depuis ce relevé initial, une première tranche de code a été modifiée sur la branche de travail : identité du dépôt officiel d'updates, espace de noms GHCR, valeurs par défaut de l'installateur et fichiers Compose, User-Agent des fournisseurs web, et sélection du fournisseur web keyless dans l'exemple d'installation. Ces modifications sont proposées dans la PR brouillon #1 et ne sont pas encore validées par CI.
+
+
+## Audit complémentaire — fournisseurs et services
+
+Contrôles supplémentaires effectués sur les implémentations de production :
+
+| Domaine | Comportement observé | Conséquence |
+| --- | --- | --- |
+| Ordinateurs des agents | `resolveSandboxProvider()` choisit Docker lorsque `SANDBOX_PROVIDER` est absent. Un fournisseur distant dont les clés requises manquent devient `none`. | Le code applicatif ne force pas E2B ou Daytona. |
+| Installation par images | `docker-compose.images.yml` et `.env.images.example` sélectionnent Docker et lancent le superviseur local. | Parcours local disponible sans compte E2B, sous réserve d'un Docker Engine et du jeton superviseur local. |
+| Production HTTPS | `docker-compose.prod.yml` est la topologie distante E2B ; `docker-compose.prod.docker.yml` est l'overlay qui active le superviseur et définit Docker. | Il faut documenter et sélectionner explicitement le profil local ; ne pas changer le profil distant sans migration des opérateurs. |
+| Stockage de clés | `MASTER_KEY_PROVIDER` absent signifie `local`. `SECRET_STORE` absent signifie `encrypted`. | Pas de KMS ou coffre externe obligatoire pour le parcours standard. |
+| Stockage des fichiers | `DATA_DIR` est la base locale ; le stockage objet est activé par configuration. | S3/Azure sont des extensions, pas des prérequis du stockage local. |
+| Disques distants / agents cloud | `REMOTE_DISK_PROVIDER` et `CLOUD_AGENT_PROVIDER` sont désactivés dans l'exemple d'environnement. | Ces capacités restent optionnelles dans le profil standard. |
+| Analytics | `createProductAnalytics()` ne crée aucun client lorsque `ANALYTICS_PROVIDER` est absent ou vaut `none`. | Pas de PostHog obligatoire. |
+| Monitoring | Les DSN Sentry sont des variables de configuration ; les exemples d'installation ne les renseignent pas. | Pas de collecte Sentry activée par défaut dans le profil standard. |
+| Recherche web | Le code choisit `keyless-http` par défaut. L'exemple d'installation sélectionnait explicitement Parallel ; il a été ramené à `keyless-http`. | Recherche via DuckDuckGo HTML + Readability sans clé API ni abonnement ; l'accès au Web reste naturellement externe. |
+
+### Dépendances d'adaptateurs à auditer plus finement
+
+`packages/adapters` déclare dans son manifeste des SDK pour Alibaba Cloud, AWS, Azure, Boat, Boxd, Daytona, E2B et Railway, entre autres. Ils servent des adaptateurs distincts. Leur présence dans le graphe d'installation ne signifie pas qu'un compte ou un service correspondant est requis au démarrage, mais elle signifie qu'ils restent des dépendances installées du paquet monolithique d'adaptateurs.
+
+À vérifier avant toute suppression ou extraction :
+- imports statiques ou dynamiques de chaque SDK ;
+- inclusion effective dans les bundles API/worker/desktop ;
+- licences exactes des paquets et de leurs dépendances transitives ;
+- possibilité de séparer les adaptateurs optionnels en paquets/workspaces indépendants sans casser le registre ni le contrat `SandboxProvider` ;
+- comportement lorsque le module optionnel n'est pas installé.
+
+Ne pas supprimer ces adaptateurs : la cible est de rendre leur installation et leur utilisation optionnelles, pas de retirer leurs capacités.
+
+## État de validation
+
+- La PR brouillon #1 contient les changements initiaux de redirection et de configuration.
+- À la dernière vérification, GitHub Actions n'avait enregistré aucun run ni check pour le commit de tête ; le résultat des tests reste donc `NON TESTÉ`, et non réussi.
+- Les images GHCR Zeyluna ne sont pas encore confirmées comme publiées. Le parcours de téléchargement par images ne doit pas être considéré comme prêt à distribuer tant que le workflow de publication n'a pas construit et publié les images et qu'un pull réel n'a pas été vérifié.
