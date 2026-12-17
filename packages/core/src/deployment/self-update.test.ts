@@ -14,7 +14,7 @@ import {
 describe("normalizeRepoUrl", () => {
   it("accepts the official repository and https forks", () => {
     expect(normalizeRepoUrl(OFFICIAL_REPO_URL)).toEqual({
-      url: "https://github.com/elie222/rakazo",
+      url: "https://github.com/lorenzocadet002-sketch/Zeyluna-AI",
     });
     expect(normalizeRepoUrl("  https://github.com/me/rakazo.git/  ")).toEqual({
       url: "https://github.com/me/rakazo.git",
@@ -73,13 +73,13 @@ describe("repoIdentity", () => {
     expect(repoIdentity("not a url")).toBeNull();
   });
 
-  it("only calls the real upstream official", () => {
-    expect(isOfficialRepoUrl("git@github.com:elie222/rakazo.git")).toBe(true);
-    expect(isOfficialRepoUrl("https://github.com/rakazobot/rakazo.git")).toBe(true);
-    expect(isOfficialRepoUrl("git@github.com:rakazobot/rakazo.git")).toBe(true);
-    expect(isOfficialRepoUrl("https://github.com/attacker/rakazo")).toBe(false);
-    expect(isOfficialRepoUrl("https://github.com/rakazobot/rakazo-fork")).toBe(false);
-    expect(isOfficialRepoUrl("https://githubb.com/elie222/rakazo")).toBe(false);
+  it("recognizes only the Zeyluna distribution as official", () => {
+    expect(isOfficialRepoUrl("https://github.com/lorenzocadet002-sketch/Zeyluna-AI")).toBe(true);
+    expect(isOfficialRepoUrl("git@github.com:lorenzocadet002-sketch/Zeyluna-AI.git")).toBe(true);
+    expect(isOfficialRepoUrl("https://github.com/elie222/rakazo")).toBe(false);
+    expect(isOfficialRepoUrl("https://github.com/rakazobot/rakazo.git")).toBe(false);
+    expect(isOfficialRepoUrl("https://github.com/attacker/Zeyluna-AI")).toBe(false);
+    expect(isOfficialRepoUrl("https://githubb.com/lorenzocadet002-sketch/Zeyluna-AI")).toBe(false);
   });
 });
 
