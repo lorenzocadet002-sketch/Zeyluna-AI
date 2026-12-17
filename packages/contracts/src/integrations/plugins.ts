@@ -122,8 +122,8 @@ export const pluginShareImagePath = (id: string) => `${pluginSharePath(id)}.jpg`
 export const INTEGRATION_CLAIMS_PATH = "/api/v1/integration-claims";
 /** Opened from the email that proves a claimant reads mail at the app's domain. */
 export const INTEGRATION_CLAIM_CONFIRM_PATH = "/api/v1/integration-claims/confirm";
-export const SUBMIT_PLUGIN_URL = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/issues";
-export const INTEGRATIONS_DIRECTORY_URL = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI";
+export const SUBMIT_PLUGIN_URL = "https://rakazo.com/plugins/submit/";
+export const INTEGRATIONS_DIRECTORY_URL = "https://rakazo.com/integrations/";
 export const integrationPageUrl = (slug: string) => `${INTEGRATIONS_DIRECTORY_URL}${slug}/`;
 
 /** People type a bare domain like `acme.com`, so a URL without a scheme gets `https://`. */
@@ -241,6 +241,12 @@ export type PluginSubmission = z.infer<typeof PluginSubmissionSchema>;
 
 export const PluginSubmissionReviewSchema = z.discriminatedUnion("decision", [
   z.object({ id: Id, decision: z.literal("approve") }),
-  z.object({ id: Id, decision: z.literal("reject"), reason: z.string().trim().min(1).max(1000) }),
+  z.object({
+    id: Id,
+    decision: z.literal("reject"),
+    reason: z.string().trim().min(1).max(1000),
+    /** When false, records the rejection without emailing the submitter (e.g. duplicates or spam). */
+    notify: z.boolean().optional(),
+  }),
 ]);
 export type PluginSubmissionReview = z.infer<typeof PluginSubmissionReviewSchema>;

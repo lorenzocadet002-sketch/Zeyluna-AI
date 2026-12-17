@@ -3,21 +3,21 @@ import {
   fetchAnonymousGitHubRepo,
   parsePluginDirectory,
   parsePluginSource,
-} from "@zeyluna/adapters";
-import { writeEmailCopyDir } from "@zeyluna/auth/test-email-copy";
+} from "@rakazo/adapters";
+import { writeEmailCopyDir } from "@rakazo/auth/test-email-copy";
 import {
   APPROVED_PLUGINS_PATH,
   INTEGRATION_CLAIMS_PATH,
   PLUGIN_SUBMISSION_PREVIEW_PATH,
   PLUGIN_SUBMISSIONS_PATH,
   PluginSubmissionSchema,
-} from "@zeyluna/contracts";
+} from "@rakazo/contracts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const preview = vi.hoisted(() => vi.fn());
 const remoteDetails = vi.hoisted(() => vi.fn());
-vi.mock("@zeyluna/adapters", async (original) => ({
-  ...(await original<typeof import("@zeyluna/adapters")>()),
+vi.mock("@rakazo/adapters", async (original) => ({
+  ...(await original<typeof import("@rakazo/adapters")>()),
   previewPluginInstall: preview,
   readRemoteMcpDetails: remoteDetails,
 }));
@@ -320,7 +320,7 @@ describe("public plugin submissions", () => {
     };
     const prisma = { pluginSubmission: { findFirst: async () => listing } };
     const fetch = withListedServers(prisma as never, fetchAnonymousGitHubRepo);
-    const repo = await fetch(parsePluginSource("https://github.com/lorenzocadet002-sketch/sub-1"));
+    const repo = await fetch(parsePluginSource("https://rakazo.com/mcp/sub-1"));
     const plugin = parsePluginDirectory({ ...repo, fallbackName: "sub-1" });
     expect(plugin.skills).toEqual([]);
     expect(plugin.mcpServers).toEqual([
@@ -458,6 +458,21 @@ describe("reviewing submissions", () => {
     expect(preview).not.toHaveBeenCalled();
   });
 
+  it("rejects silently without emailing the submitter when notify is false", async () => {
+    const { deps, email } = await submitted();
+    const result = await reviewPluginSubmission(deps, {
+      id: "sub-1",
+      decision: "reject",
+      reason: "Duplicate of approved submission",
+      notify: false,
+    });
+    expect(result).toMatchObject({
+      status: "rejected",
+      reason: "Duplicate of approved submission",
+    });
+    expect(email.sent).toHaveLength(0);
+  });
+
   it("approves the previewed commit and lists it in the marketplace", async () => {
     const { deps, prisma } = await submitted();
     preview.mockResolvedValue({
@@ -472,7 +487,7 @@ describe("reviewing submissions", () => {
       expect.objectContaining({
         name: "acme-tickets",
         displayName: "Acme Tickets",
-        registry: "Zeyluna",
+        registry: "Rakazo",
         source: `https://github.com/acme/plugins@${SHA}#tickets`,
         installedSource: "https://github.com/acme/plugins#tickets",
         hasConnector: false,
@@ -524,8 +539,8 @@ describe("reviewing submissions", () => {
   });
 
   it.each([
-    ["approved", "https://github.com/lorenzocadet002-sketch/Zeyluna-AIacme-tickets/"],
-    ["pending", "https://github.com/lorenzocadet002-sketch/Zeyluna-AI"],
+    ["approved", "https://rakazo.com/integrations/acme-tickets/"],
+    ["pending", "https://rakazo.com/integrations/"],
   ])(
     "links to the right integration destination when the linked claim is %s",
     async (status, url) => {
@@ -798,7 +813,7 @@ describe("integration page claims", () => {
     const opened = await open(confirmLink(confirm!));
     expect(opened.status).toBe(303);
     expect(opened.headers.get("location")).toBe(
-      "https://github.com/lorenzocadet002-sketch/Zeyluna-AIacme-tickets/claim/?confirmed",
+      "https://rakazo.com/integrations/acme-tickets/claim/?confirmed",
     );
     expect(rows[0]).toMatchObject({ status: "pending", confirmToken: null });
     await vi.waitFor(() => expect(email.sent).toHaveLength(2));
@@ -821,7 +836,7 @@ describe("integration page claims", () => {
     rows[0]!.confirmExpiresAt = new Date(Date.now() - 1);
     const opened = await open(confirmLink(email.sent[0]!));
     expect(opened.headers.get("location")).toBe(
-      "https://github.com/lorenzocadet002-sketch/Zeyluna-AIacme-tickets/claim/?expired",
+      "https://rakazo.com/integrations/acme-tickets/claim/?expired",
     );
     expect(rows[0]!.status).toBe("unconfirmed");
   });

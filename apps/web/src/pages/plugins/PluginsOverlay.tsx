@@ -5,9 +5,9 @@ import type {
   IntegrationCatalogResult,
   IntegrationCatalogSurface,
   McpSourcePreset,
-} from "@zeyluna/contracts";
-import { MCP_OAUTH_CLIENT_REQUIRED, mcpServerConnection } from "@zeyluna/contracts";
-import type { connectedAppMarks } from "@zeyluna/core";
+} from "@rakazo/contracts";
+import { MCP_OAUTH_CLIENT_REQUIRED, mcpServerConnection } from "@rakazo/contracts";
+import type { connectedAppMarks } from "@rakazo/core";
 import {
   addedMcpEndpoints,
   CONNECTION_CATALOG_PAGE_SIZE,
@@ -19,7 +19,7 @@ import {
   managedAppFor,
   organizationOfSpace,
   presetsOutsideCatalog,
-} from "@zeyluna/core";
+} from "@rakazo/core";
 import {
   Button,
   Dialog,
@@ -33,7 +33,7 @@ import {
   DropdownMenuTrigger,
   Input,
   Spinner,
-} from "@zeyluna/ui-web";
+} from "@rakazo/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronRight, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";

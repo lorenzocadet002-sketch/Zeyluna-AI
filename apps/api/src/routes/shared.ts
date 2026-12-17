@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import type { SavedDeploymentModel } from "@zeyluna/adapters";
+import type { SavedDeploymentModel } from "@rakazo/adapters";
 import {
   adminDeploymentModel,
   deploymentModelRole,
@@ -11,8 +11,8 @@ import {
   resolveMemberMainModel,
   sandboxKindCapabilities,
   selectConfiguredModel,
-} from "@zeyluna/adapters";
-import type { Actor, Me } from "@zeyluna/contracts";
+} from "@rakazo/adapters";
+import type { Actor, Me } from "@rakazo/contracts";
 import {
   AccountChatPreferencesSchema,
   attachmentMaxBytes,
@@ -22,13 +22,15 @@ import {
   modelCreditsUsd,
   resolveBotAvatarSet,
   resolveLabs,
-} from "@zeyluna/contracts";
-import { chatPreferencesSelect } from "@zeyluna/db";
+} from "@rakazo/contracts";
+import { abortableDelay, HIDDEN_PRODUCT_CHANGELOG_IDS } from "@rakazo/core";
+import type { ThreadEvents } from "@rakazo/db";
+import { chatPreferencesSelect } from "@rakazo/db";
 import { isAdmin } from "../auth/admins.js";
 import { effectiveSandboxProvider } from "../computers/computer-provider-config.js";
 import type { RouterDeps } from "../router.js";
 
-export { createAdapterContext as computerContext } from "@zeyluna/adapter-kit";
+export { createAdapterContext as computerContext } from "@rakazo/adapter-kit";
 
 function hostCredentials(active: boolean, provider: string) {
   return active
@@ -48,7 +50,10 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
         botAvatarSet: true,
         ...chatPreferencesSelect,
         notificationSounds: true,
+        unifiedInbox: true,
         labs: true,
+        createdAt: true,
+        dismissedChangelogIds: true,
         signupSurvey: { select: { userId: true } },
         signupSurface: true,
         billingTrialUsedAt: true,
@@ -125,6 +130,10 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
     paymentWalletProvider: deps.paymentWallet
       ? { id: deps.paymentWallet.describe().id, name: deps.paymentWallet.displayName }
       : null,
+    accountCreatedAt: user.createdAt ? user.createdAt.toISOString() : undefined,
+    dismissedChangelogIds: [
+      ...new Set([...(user.dismissedChangelogIds ?? []), ...HIDDEN_PRODUCT_CHANGELOG_IDS]),
+    ],
   };
 }
 
@@ -363,5 +372,21 @@ export async function* mergeStreams<T extends unknown[]>(
     remaining = 0;
     ready.length = 0;
     for (const stream of streams) void stream.return(undefined).catch(() => {});
+  }
+}
+
+export const SIGNAL_FAILURE_HOLD_MS = 30_000;
+export async function* userChanges(
+  userId: string,
+  follow: ThreadEvents["followRosterChanges"],
+  change: "roster" | "organizations",
+  signal: AbortSignal,
+) {
+  if (!follow) return;
+  try {
+    for await (const source of follow(userId, signal)) yield source ?? change;
+  } catch (error) {
+    await abortableDelay(SIGNAL_FAILURE_HOLD_MS, signal);
+    throw error;
   }
 }

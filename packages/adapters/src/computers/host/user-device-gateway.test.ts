@@ -3,10 +3,10 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { connect } from "node:net";
 import type { Duplex } from "node:stream";
-import { USER_DEVICE_CONNECT_PATH } from "@zeyluna/contracts";
-import { deferred } from "@zeyluna/core/test-async";
-import type { PrismaClient } from "@zeyluna/db";
-import { getLogger } from "@zeyluna/logging";
+import { USER_DEVICE_CONNECT_PATH } from "@rakazo/contracts";
+import { deferred } from "@rakazo/core/test-async";
+import type { PrismaClient } from "@rakazo/db";
+import { getLogger } from "@rakazo/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import WebSocket from "ws";
 import { routeSourceAddress } from "../../devices/transport/desktop-forwarding.js";
@@ -98,11 +98,12 @@ function fakePrisma() {
         where,
         orderBy,
       }: {
-        where: { userId: string; revokedAt: null; kind: string };
+        where: { id?: string; userId: string; revokedAt: null; kind: string };
         orderBy?: { createdAt: "asc" | "desc" };
       }) => {
         const matches = [...devices.values()].filter(
           (row) =>
+            (where.id === undefined || row.id === where.id) &&
             row.userId === where.userId &&
             !row.revokedAt &&
             (row.kind ?? "computer") === where.kind,
@@ -277,7 +278,7 @@ describe("device tokens", () => {
   });
 
   it("advertises a bound host as is and a wildcard host by its network address", async () => {
-    const databaseUrl = "postgres://zeyluna@127.0.0.1:5432/zeyluna";
+    const databaseUrl = "postgres://rakazo@127.0.0.1:5432/rakazo";
     await expect(
       userDeviceInternalAddress({ apiHost: "127.0.0.1", port: 3100, databaseUrl }),
     ).resolves.toBe("http://127.0.0.1:3100");
@@ -299,7 +300,7 @@ describe("device tokens", () => {
       cidr: `${address}/16`,
     });
     const address = await userDeviceInternalAddress(
-      { apiHost: "0.0.0.0", port: 3100, databaseUrl: "postgres://zeyluna@postgres:5432/zeyluna" },
+      { apiHost: "0.0.0.0", port: 3100, databaseUrl: "postgres://rakazo@postgres:5432/rakazo" },
       {
         interfaces: () => ({ eth0: [nic("172.20.0.2")], eth1: [nic("172.18.0.3")] }),
         sourceAddress: async (host) => (host === "postgres" ? "172.18.0.3" : undefined),
@@ -336,6 +337,8 @@ describe("user device gateway in the holding process", () => {
       });
     }
     await expect(devices.pairedSince(userId)).resolves.toEqual(earlier);
+    await expect(devices.pairedSince(userId, "Later")).resolves.toEqual(later);
+    await expect(devices.pairedSince(userId, "missing")).resolves.toBeNull();
   });
 
   it("streams values, skipping heartbeats, until done", async () => {
@@ -518,7 +521,7 @@ describe("user device gateway in the holding process", () => {
     const result = collect(devices.request("user-1", environment, new AbortController().signal));
     await socket.nextRequest();
     await devices.disconnect(device.id);
-    await expect(result).rejects.toThrow("disconnected from Zeyluna");
+    await expect(result).rejects.toThrow("disconnected from Rakazo");
     expect(socket.sent).toContainEqual({ type: "revoked" });
     expect(socket.closed?.code).toBe(4001);
   });
@@ -704,7 +707,7 @@ describe("user device gateway from another process", () => {
     });
     const signal = new AbortController().signal;
     await expect(collect(unreachable.request("user-1", environment, signal))).rejects.toThrow(
-      "Zeyluna could not reach your computer. Check the result before retrying.",
+      "Rakazo could not reach your computer. Check the result before retrying.",
     );
   });
 
@@ -790,7 +793,7 @@ describe("device socket upgrade", () => {
           headers: { authorization: `Bearer ${"a".repeat(64)}` },
         });
         ws.on("unexpected-response", (_request, response) =>
-          resolve(String(response.headers["x-zeyluna-device-revoked"] ?? "none")),
+          resolve(String(response.headers["x-rakazo-device-revoked"] ?? "none")),
         );
         ws.on("open", () => {
           ws.close();

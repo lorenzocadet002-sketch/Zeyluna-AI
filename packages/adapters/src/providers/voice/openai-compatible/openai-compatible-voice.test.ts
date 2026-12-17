@@ -1,4 +1,4 @@
-import { ConnectionSetupError } from "@zeyluna/contracts";
+import { ConnectionSetupError } from "@rakazo/contracts";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PRIVATE_MODEL_ENDPOINT_MESSAGE } from "../../../models/endpoints/openai-compatible-url.js";
 import {
@@ -112,12 +112,12 @@ describe("serializeOpenAiCompatibleVoiceSecret", () => {
   });
 
   it("blocks public hosts, metadata hosts, and cleartext keys to public servers", () => {
-    vi.stubEnv("ZEYLUNA_OPENAI_COMPAT_ALLOW_PUBLIC", "0");
+    vi.stubEnv("RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC", "0");
     expect(() => serializeAsOwner({ baseUrl: "https://speech.example.com" })).toThrow(
       /Public model endpoints are disabled/,
     );
     expect(() => serializeAsOwner({ baseUrl: "http://169.254.169.254" })).toThrow(/blocked/);
-    vi.stubEnv("ZEYLUNA_OPENAI_COMPAT_ALLOW_PUBLIC", "1");
+    vi.stubEnv("RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC", "1");
     expect(() =>
       serializeAsOwner({
         baseUrl: "http://speech.example.com",
@@ -283,7 +283,7 @@ describe("serializeOpenAiCompatibleVoiceSecret", () => {
     expect(() =>
       serializeAsOwner({ baseUrl: "http://127.0.0.1:8810", sttBaseUrl: "http://169.254.169.254" }),
     ).toThrow(/blocked/);
-    vi.stubEnv("ZEYLUNA_OPENAI_COMPAT_ALLOW_PUBLIC", "1");
+    vi.stubEnv("RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC", "1");
     expect(() =>
       serializeAsOwner({
         baseUrl: "http://127.0.0.1:8810",
@@ -455,6 +455,7 @@ describe("OpenAiCompatibleVoiceProvider", () => {
     );
     const missing = vi.fn().mockResolvedValue(new Response("Not Found", { status: 404 }));
     const fallback = await provider(missing).listVoices(keyless, ctx);
+    expect(await provider(missing).listVoices(keyless, ctx, { confirmedOnly: true })).toEqual([]);
     expect(fallback[0]).toEqual({
       id: "af_heart",
       label: "Heart",

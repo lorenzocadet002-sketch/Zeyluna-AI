@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { BOT_COLOR_LIST, signInProviders } from "@zeyluna/contracts";
-import type { AuthMode } from "@zeyluna/core";
+import { BOT_COLOR_LIST, signInProviders } from "@rakazo/contracts";
+import type { AuthMode } from "@rakazo/core";
 import {
   authCapabilities,
   authFlow,
@@ -10,8 +10,8 @@ import {
   MIN_PASSWORD_LENGTH,
   signupRequiresEmailVerification,
   suggestEmailCorrection,
-} from "@zeyluna/core";
-import { Button, Field, FieldGroup, FieldLabel, Input, Label, LogoAvatar } from "@zeyluna/ui-web";
+} from "@rakazo/core";
+import { Button, Field, FieldGroup, FieldLabel, Input, Label, LogoAvatar } from "@rakazo/ui-web";
 import { ChevronLeft } from "lucide-react";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -23,13 +23,14 @@ import { cancelAddingAccount } from "../../lib/auth/account-switching";
 import { authClient } from "../../lib/auth/auth";
 import type { AuthCapabilities } from "../../lib/auth/auth-capabilities";
 import { fetchAuthCapabilities } from "../../lib/auth/auth-capabilities";
+import { beforeEmailSignIn, runSsoFlow } from "../../lib/auth/browser-sign-in";
 import {
   readFirstAccountSetupToken,
   storeFirstAccountSetupToken,
 } from "../../lib/auth/first-account-token";
 import { newAccountDestination, signInNext } from "../../lib/auth/sign-in-next";
 import { holdSsoAutoStart, ssoAutoStartAllowed } from "../../lib/auth/sso-auto-start";
-import { runSsoFlow } from "../../lib/auth/sso-flow";
+import { cancelSsoFlow } from "../../lib/auth/sso-flow";
 import { clearComposerDrafts } from "../../lib/composer/composer-draft";
 import { desktopBridge, windowChromeKind } from "../../lib/platform/desktop";
 import { clearSpaceSelection } from "../../lib/query/rpc";
@@ -54,6 +55,8 @@ export function AuthPage({
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
+  // In-app navigation can replace this step without unloading the document.
+  useEffect(() => cancelSsoFlow, [location.key]);
   const chooserPath = at ?? (mode === "up" ? "/sign-up" : "/sign-in");
   const emailStep = location.pathname === `${chooserPath}/email`;
   const next = signInNext(searchParams.get("next"));
@@ -144,7 +147,7 @@ export function AuthPage({
     ) : presented && mode === "in" ? (
       <Trans>Welcome back</Trans>
     ) : mode === "in" ? (
-      <Trans>Sign in to Zeyluna</Trans>
+      <Trans>Sign in to Rakazo</Trans>
     ) : mode === "up" ? (
       <Trans>Create your account</Trans>
     ) : (
@@ -233,6 +236,7 @@ export function AuthPage({
     setError(null);
     let setupAccountCreated = false;
     try {
+      await beforeEmailSignIn();
       if (firstAccountSetup) {
         if (!setupToken) return;
         const response = await fetch("/api/auth/first-account", {
@@ -340,6 +344,7 @@ export function AuthPage({
     setPending(true);
     setError(null);
     try {
+      await beforeEmailSignIn();
       const trimmedEmail = email.trim();
       const result = await authClient.signIn.emailOtp({
         email: trimmedEmail,
@@ -374,6 +379,7 @@ export function AuthPage({
     setPending(true);
     setError(null);
     try {
+      await beforeEmailSignIn();
       const result = await authClient.signIn.email(account);
       if (result.error) {
         setError(authErrorText(result.error, t`Could not continue`));
@@ -442,7 +448,7 @@ export function AuthPage({
       </p>
     ) : null;
     return (
-      <AuthFrame title={<Trans>Set up Zeyluna</Trans>} onSubmit={submit}>
+      <AuthFrame title={<Trans>Set up Rakazo</Trans>} onSubmit={submit}>
         {setupToken ? (
           <>
             <FieldGroup>
@@ -491,7 +497,7 @@ export function AuthPage({
             )}
             <a
               className="text-body text-muted-foreground underline"
-              href="https://github.com/lorenzocadet002-sketch/Zeyluna-AI/blob/main/docs/self-host-accounts.md#first-account-setup-link"
+              href="https://github.com/elie222/rakazo/blob/main/docs/self-host-accounts.md#first-account-setup-link"
             >
               <Trans>Get a setup link</Trans>
             </a>
@@ -901,7 +907,7 @@ export function AuthFrame({
   return (
     <div
       className="flex min-h-full flex-col bg-background text-foreground"
-      data-zeyluna-surface="auth"
+      data-rakazo-surface="auth"
     >
       {hasWindowChrome ? (
         <div className="app-drag flex items-center gap-2 px-5 py-[18px]">

@@ -2,8 +2,8 @@ import type { MenuAction } from "@expo/ui/community/menu";
 import { MenuView } from "@expo/ui/community/menu";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@zeyluna/chat-ui/hooks";
-import type { AgentSkillCatalogEntry } from "@zeyluna/contracts";
+import { useTimeout } from "@rakazo/chat-ui/hooks";
+import type { AgentSkillCatalogEntry } from "@rakazo/contracts";
 import type {
   buildComposerMentionOptions,
   ComposerMention,
@@ -11,7 +11,7 @@ import type {
   ComposerMentionQuery,
   ComposerMentionRange,
   SlashActionId,
-} from "@zeyluna/core";
+} from "@rakazo/core";
 import {
   bindComposerMention,
   clampMentionHighlightIndex,
@@ -28,8 +28,8 @@ import {
   resolveMentionPickerKey,
   serializeComposerPrompt,
   truncateSlashDescription,
-} from "@zeyluna/core";
-import { MAX_FONT_SCALE } from "@zeyluna/ui-tokens";
+} from "@rakazo/core";
+import { MAX_FONT_SCALE } from "@rakazo/ui-tokens";
 import type { Ref } from "react";
 import { useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import type { ScrollViewInstance, TextInputInstance, ViewStyle } from "react-native";
@@ -74,7 +74,6 @@ export type ThreadComposerHandle = {
 };
 
 const DRAFT_SAVE_DELAY_MS = 500;
-const MENTION_PICKER_MAX_ROWS = 5;
 
 function samePickerQuery(first: ComposerMentionQuery | null, second: ComposerMentionQuery | null) {
   return (
@@ -296,10 +295,7 @@ export function ThreadComposer({
   }));
   const mentionOptions = useMemo(() => {
     if (mentionQuery === null || composerMentionTargets.length === 0) return [];
-    return filterComposerMentionTargets(composerMentionTargets, mentionQuery.query).slice(
-      0,
-      MENTION_PICKER_MAX_ROWS,
-    );
+    return filterComposerMentionTargets(composerMentionTargets, mentionQuery.query);
   }, [composerMentionTargets, mentionQuery]);
   function slashActionLabel(id: SlashActionId) {
     switch (id) {

@@ -1,12 +1,12 @@
 name: Self-host setup
-description: Cannot start Zeyluna, run compose, migrate, or build the sandbox
+description: Cannot start Rakazo, run compose, migrate, or build the sandbox
 labels:
   - self-host
 body:
   - type: markdown
     attributes:
       value: |
-        For **security vulnerabilities**, email [security.zeylunaai@gmail.com](mailto:security.zeylunaai@gmail.com). See [SECURITY.md](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/blob/main/SECURITY.md).
+        For **security vulnerabilities**, email [security@rakazo.com](mailto:security@rakazo.com). See [SECURITY.md](https://github.com/elie222/rakazo/blob/main/SECURITY.md).
 
         Setup steps are in [README.md](https://github.com/elie222/rakazo/blob/main/README.md). Do not paste `.env` contents or API keys.
 
@@ -52,7 +52,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Zeyluna version or commit
+      label: Rakazo version or commit
       placeholder: main @ abc1234
     validations:
       required: true

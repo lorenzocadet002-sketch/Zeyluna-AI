@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { IntegrationCatalogSurface, McpSourcePreset } from "@zeyluna/contracts";
-import { presetAuth } from "@zeyluna/core";
+import type { IntegrationCatalogSurface, McpSourcePreset } from "@rakazo/contracts";
+import { presetAuth } from "@rakazo/core";
 import {
   Button,
   Field,
@@ -9,8 +9,8 @@ import {
   Input,
   OptionSelect,
   SectionHeading,
-} from "@zeyluna/ui-web";
-import { Disclosure } from "@zeyluna/ui-web/components/ui/disclosure";
+} from "@rakazo/ui-web";
+import { Disclosure } from "@rakazo/ui-web/components/ui/disclosure";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { McpRedirectUriField } from "../../components/integrations/McpOAuthClientSetup";
@@ -255,7 +255,7 @@ export function SourceFormView({
             ) : null}
             {unreviewed ? (
               <FieldDescription>
-                <Trans>Not reviewed by Zeyluna. Only add it if you trust this address.</Trans>
+                <Trans>Not reviewed by Rakazo. Only add it if you trust this address.</Trans>
               </FieldDescription>
             ) : null}
           </Field>

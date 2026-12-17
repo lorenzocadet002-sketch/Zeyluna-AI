@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ProviderSettingsField } from "@zeyluna/contracts";
-import type { SettingsFieldProblem } from "@zeyluna/core";
+import type { ProviderSettingsField } from "@rakazo/contracts";
+import type { SettingsFieldProblem } from "@rakazo/core";
 import {
   initialSettingsValues,
   keepsSavedSecrets,
@@ -8,7 +8,7 @@ import {
   settingsFormReady,
   settingsSubmission,
   visibleSettingsFields,
-} from "@zeyluna/core";
+} from "@rakazo/core";
 import {
   Button,
   Collapsible,
@@ -23,7 +23,7 @@ import {
   Switch,
   ToggleGroup,
   ToggleGroupItem,
-} from "@zeyluna/ui-web";
+} from "@rakazo/ui-web";
 import { ChevronDownIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
@@ -51,12 +51,12 @@ function useFieldText() {
     "MCP endpoint": t`MCP endpoint`,
     Medium: t`Medium`,
     "Organization API key": t`Organization API key`,
-    "zeyluna-shared and IDs starting with bot- are reserved for Zeyluna.": t`zeyluna-shared and IDs starting with bot- are reserved for Zeyluna.`,
+    "rakazo-shared and IDs starting with bot- are reserved for Rakazo.": t`rakazo-shared and IDs starting with bot- are reserved for Rakazo.`,
     "Recall and write": t`Recall and write`,
     "Recall automatically": t`Recall automatically`,
     "Recall depth": t`Recall depth`,
     "Recall from banks": t`Recall from banks`,
-    "Recall from this peer; save to Zeyluna’s own peers.": t`Recall from this peer; save to Zeyluna’s own peers.`,
+    "Recall from this peer; save to Rakazo’s own peers.": t`Recall from this peer; save to Rakazo’s own peers.`,
     "Recall only": t`Recall only`,
     "Self-hosted": t`Self-hosted`,
     "Skip unrelated memories": t`Skip unrelated memories`,

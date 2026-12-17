@@ -1,5 +1,5 @@
-import type { VoiceProvider, VoiceUsage } from "@zeyluna/adapter-kit";
-import type { VoiceCatalogEntry } from "@zeyluna/contracts";
+import type { VoiceProvider, VoiceUsage } from "@rakazo/adapter-kit";
+import type { VoiceCatalogEntry } from "@rakazo/contracts";
 import type { VoiceConnectionFields, VoiceProviderOptions } from "./voice-provider-descriptor.js";
 import type { VoiceProviderId } from "./voice-providers.js";
 import { knownVoiceProvider, voiceProviders } from "./voice-providers.js";
@@ -15,6 +15,10 @@ export function listVoiceCatalog(options: VoiceProviderOptions = {}): VoiceCatal
 export function voiceCatalogEntry(id: string): VoiceCatalogEntry | undefined {
   const provider = knownVoiceProvider(id);
   return provider && { id, ...provider.catalog };
+}
+
+export function voiceProviderHasModelScopedVoices(id: string): boolean {
+  return Boolean(knownVoiceProvider(id)?.modelScopedVoices);
 }
 
 export function isVoiceProviderId(value: string): value is VoiceProviderId {
@@ -38,7 +42,7 @@ export class NoVoiceConfigured extends Error {
   constructor(reason: "key" | "voice") {
     super(
       reason === "key"
-        ? "Add a voice provider key in Voice settings to turn on speaking."
+        ? "Connect a voice provider in Voice settings."
         : "Pick a voice in Voice settings.",
     );
     this.reason = reason;

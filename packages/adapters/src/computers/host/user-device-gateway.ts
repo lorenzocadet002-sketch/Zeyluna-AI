@@ -1,11 +1,11 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage } from "node:http";
 import type { Duplex } from "node:stream";
-import type { UserDeviceSummary } from "@zeyluna/contracts";
-import { PAIRED_DEVICE_KIND, USER_DEVICE_CONNECT_PATH } from "@zeyluna/contracts";
-import type { PrismaClient } from "@zeyluna/db";
-import { runAsSystem } from "@zeyluna/db";
-import { bestEffort, getLogger } from "@zeyluna/logging";
+import type { UserDeviceSummary } from "@rakazo/contracts";
+import { PAIRED_DEVICE_KIND, USER_DEVICE_CONNECT_PATH } from "@rakazo/contracts";
+import type { PrismaClient } from "@rakazo/db";
+import { runAsSystem } from "@rakazo/db";
+import { bestEffort, getLogger } from "@rakazo/logging";
 import { WebSocketServer } from "ws";
 import { revokeSignedOut } from "../../devices/registry/paired-device-session-revocation.js";
 import {
@@ -45,7 +45,7 @@ export {
   validUserDeviceForwardSecret,
 } from "../../devices/transport/desktop-forwarding.js";
 
-const REVOKED_MESSAGE = "This computer was disconnected from Zeyluna.";
+const REVOKED_MESSAGE = "This computer was disconnected from Rakazo.";
 export const USER_DEVICE_LIMIT = 10;
 const PING_INTERVAL_MS = 25_000;
 /** Command routing treats a connection past this cutoff as offline. */
@@ -479,10 +479,15 @@ export class UserDevices implements UserDeviceGateway {
     }));
   }
 
-  async pairedSince(userId: string): Promise<Date | null> {
+  async pairedSince(userId: string, deviceId?: string): Promise<Date | null> {
     const device = await runAsSystem("find a user's paired device", () =>
       this.deps.prisma.userDevice.findFirst({
-        where: { userId, revokedAt: null, kind: PAIRED_DEVICE_KIND.computer },
+        where: {
+          userId,
+          ...(deviceId !== undefined ? { id: deviceId } : {}),
+          revokedAt: null,
+          kind: PAIRED_DEVICE_KIND.computer,
+        },
         orderBy: { createdAt: "asc" },
         select: { createdAt: true },
       }),

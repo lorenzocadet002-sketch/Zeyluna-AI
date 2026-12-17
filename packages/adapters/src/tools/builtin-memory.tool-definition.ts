@@ -1,10 +1,10 @@
-import type { ConnectorTool } from "@zeyluna/adapter-kit";
+import type { ConnectorTool } from "@rakazo/adapter-kit";
 import {
   HISTORY_QUERIES_MAX_BYTES,
   HISTORY_SEARCH_COMPACT_PAGE_SIZE,
   HISTORY_SEARCH_KINDS,
   HISTORY_SEARCH_MAX_RESULTS,
-} from "@zeyluna/contracts";
+} from "@rakazo/contracts";
 import { z } from "zod";
 
 export const ReadMemoryArchiveInputSchema = z.object({

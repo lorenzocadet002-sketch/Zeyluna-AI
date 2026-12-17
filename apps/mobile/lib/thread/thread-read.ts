@@ -1,12 +1,14 @@
 import { useLingui } from "@lingui/react/macro";
-import type { ReadBoundary } from "@zeyluna/core";
-import { createChatQueues, settleReadBoundary } from "@zeyluna/core";
+import type { ReadBoundary } from "@rakazo/core";
+import { createChatQueues, settleReadBoundary } from "@rakazo/core";
 import { useNavigation } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, AppState } from "react-native";
-import { rpc } from "../api/api";
+import { rpc, selectedSpaceId } from "../api/api";
 import type { MobileMessage } from "../api/mobile-types";
+import { currentSessionGeneration } from "../api/session";
 import { errorText } from "../api/user-error";
+import { notifyInboxChanged } from "../inbox/inbox-changes";
 import { dismissThreadNotifications } from "../notifications/live-notifications";
 
 /**
@@ -109,7 +111,7 @@ export function useThreadRead({
     // readiness effect below retries once the snapshot (and its cap) is available.
     if (!snapshotReadyRef.current) return;
     // Cap the ack at the frontier actually rendered. A cached snapshot behind the
-    // server must not acknowledge unseen messages (zeyluna#8449).
+    // server must not acknowledge unseen messages (rakazo#8449).
     const cap = displayedSeqRef.current;
     // The same visit re-acks only when the rendered frontier advanced.
     if (readVisibleTarget.current === target && readAckedSeq.current === cap) return;
@@ -119,13 +121,17 @@ export function useThreadRead({
     if (activeThreadId.current) {
       void dismissThreadNotifications({ threadId: activeThreadId.current }).catch(() => undefined);
     }
-    // A read that waited in the queue skips once the user has left the chat, or marked it
-    // unread meanwhile.
+    // A rendered cap is safe to send after navigation. Never read to latest off screen.
+    const session = currentSessionGeneration();
+    const space = selectedSpaceId();
     void readInOrder(target, () =>
-      readVisit.current.visit === visit &&
+      session === currentSessionGeneration() &&
+      space === selectedSpaceId() &&
       heldUnread.current !== visit &&
-      AppState.currentState === "active" &&
-      navigation.isFocused()
+      (cap !== undefined ||
+        (readVisit.current.visit === visit &&
+          AppState.currentState === "active" &&
+          navigation.isFocused()))
         ? rpc("threads/markRead", {
             ...(groupId ? { groupId } : { botId: botId! }),
             ...(cap !== undefined ? { displayedSeq: cap } : {}),
@@ -138,6 +144,8 @@ export function useThreadRead({
           if (readAckedSeq.current === cap) readAckedSeq.current = undefined;
           return;
         }
+        if (session !== currentSessionGeneration() || space !== selectedSpaceId()) return;
+        if (readVisit.current.visit !== visit || !navigation.isFocused()) notifyInboxChanged();
         setReadBoundary((current) =>
           settleReadBoundary(current, readVisit.current.visit, {
             visit,

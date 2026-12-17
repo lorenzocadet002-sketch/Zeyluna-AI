@@ -5,13 +5,13 @@ import type {
   AuditEventMetadata,
   AuditEventPage,
   AuditOutcome,
-} from "@zeyluna/contracts";
+} from "@rakazo/contracts";
 import {
   AuditActorTypeSchema,
   AuditEventMetadataSchema,
   AuditOutcomeSchema,
-} from "@zeyluna/contracts";
-import { getLogger } from "@zeyluna/logging";
+} from "@rakazo/contracts";
+import { getLogger } from "@rakazo/logging";
 import { GUEST_ROLE, ownedOrganizationId } from "../billing/billing.js";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { JsonObject, readJsonColumn, warnJsonColumnOnce } from "../database/json-column.js";

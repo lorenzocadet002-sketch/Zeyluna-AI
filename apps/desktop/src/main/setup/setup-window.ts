@@ -1,7 +1,7 @@
 import path from "node:path";
-import type { DesktopReachability, DesktopSetup } from "@zeyluna/contracts";
-import { parseServerHeaders } from "@zeyluna/contracts";
-import { bestEffort } from "@zeyluna/logging";
+import type { DesktopReachability, DesktopSetup } from "@rakazo/contracts";
+import { parseServerHeaders } from "@rakazo/contracts";
+import { bestEffort } from "@rakazo/logging";
 import { app, BrowserWindow, screen, shell } from "electron";
 import { desktop } from "../desktop-state.js";
 import { desktopDirection, desktopLocale, desktopMessages, t } from "../i18n.js";
@@ -11,6 +11,7 @@ import { dockerDownloadUrl, isDesktopSetupLink } from "../this-computer/docker-c
 import type { LeftBehindStop } from "../this-computer/stop-local-stack.js";
 import type { createAppOpener } from "../windows/app-opener.js";
 import { markOnce, refreshAppWindowBackground, windowIcon } from "../windows/app-window.js";
+import { isOfflineRecovering } from "../windows/offline-recovery.js";
 import { revealSecondInstanceWindow } from "../windows/second-instance.js";
 import {
   hasOtherServerWindow,
@@ -22,6 +23,7 @@ import {
   isLoopbackAliasOfManagedStack,
   managedLocalOpenUrl,
   parseSetupInput,
+  RAKAZO_CLOUD_URL,
   serversAfterSwitch,
 } from "./setup-config.js";
 import { clearSetup, readSavedSetup, writeSetup } from "./setup-store.js";
@@ -243,7 +245,7 @@ type SetupIpcDeps = {
   applyPendingLinks: () => void;
 };
 
-/** The setup window's IPC. The channel map keeps a connected Zeyluna server from calling any of it. */
+/** The setup window's IPC. The channel map keeps a connected Rakazo server from calling any of it. */
 export function registerSetupIpc({
   userDataDir,
   appOpener,
@@ -277,6 +279,7 @@ export function registerSetupIpc({
     const resuming = context?.owner && localStarts.has(context.owner);
     return {
       defaultLocalUrl: desktop.localStack.webUrl(),
+      cloudUrl: RAKAZO_CLOUD_URL,
       saved: resuming ? null : (context?.saved ?? null),
       error: desktop.setupError ?? undefined,
     };
@@ -362,7 +365,7 @@ export function registerSetupIpc({
         if (managedUrl === null || !ready || desktop.quitting) {
           return {
             ok: false,
-            error: t("The app-managed Zeyluna services are not ready. Retry setup."),
+            error: t("The app-managed Rakazo services are not ready. Retry setup."),
           };
         }
         openSetup = { mode: "new", serverUrl: managedUrl };
@@ -378,7 +381,12 @@ export function registerSetupIpc({
       };
       const existing = windowForServer(openSetup.serverUrl);
       const background = existing && existing !== desktop.mainWindow;
-      if (background && matchingServerWindow(openSetup) && !existing.webContents.isCrashed()) {
+      if (
+        background &&
+        matchingServerWindow(openSetup) &&
+        !existing.webContents.isCrashed() &&
+        !isOfflineRecovering(existing)
+      ) {
         const watch = watchRendererUntilCommitted(existing);
         try {
           if (saved)

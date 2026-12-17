@@ -3,8 +3,8 @@ import type {
   DesktopPhoneAccessConfig,
   DesktopPhoneAccessMode,
   PairedPhoneSession,
-} from "@zeyluna/contracts";
-import { buildPhonePairingUrl, normalizeHttpsOrigin } from "@zeyluna/contracts";
+} from "@rakazo/contracts";
+import { buildPhonePairingUrl, normalizeHttpsOrigin } from "@rakazo/contracts";
 import {
   Button,
   Dialog,
@@ -18,7 +18,7 @@ import {
   ToggleGroupItem,
   toast,
   useCopyText,
-} from "@zeyluna/ui-web";
+} from "@rakazo/ui-web";
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, QrCode as QrCodeIcon, Smartphone, Trash2 } from "lucide-react";
 import { useState } from "react";

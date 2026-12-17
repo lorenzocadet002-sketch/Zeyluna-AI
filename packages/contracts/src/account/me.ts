@@ -33,7 +33,7 @@ export const MeSchema = z.object({
   spaceId: Id,
   /** Deprecated: app accounts never have server administrator privileges. Always false. */
   isDeploymentOwner: z.boolean(),
-  /** Listed in ZEYLUNA_ADMIN_EMAILS with a verified email: reviews plugins, adds stdio MCP servers, grants access. */
+  /** Listed in RAKAZO_ADMIN_EMAILS with a verified email: reviews plugins, adds stdio MCP servers, grants access. */
   isAdmin: z.boolean().default(false),
   needsModel: z.boolean(),
   defaultProvider: z.string().nullable(),
@@ -76,6 +76,10 @@ export const MeSchema = z.object({
   onboardingWalkthrough: z.boolean().optional(),
   /** The wallet bots can spend from, when this deployment offers one. Absent from older servers. */
   paymentWalletProvider: z.object({ id: z.string(), name: z.string() }).nullable().optional(),
+  /** When this account was created; used to skip product changelog items older than signup. */
+  accountCreatedAt: z.string().optional(),
+  /** Product changelog entry ids this user has dismissed. Absent from older servers. */
+  dismissedChangelogIds: z.array(z.string()).optional(),
 });
 export type Me = z.infer<typeof MeSchema>;
 

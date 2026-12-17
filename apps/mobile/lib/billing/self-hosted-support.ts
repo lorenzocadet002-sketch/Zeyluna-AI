@@ -1,15 +1,15 @@
 import { t } from "@lingui/core/macro";
-import { bestEffort } from "@zeyluna/logging/best-effort";
+import { bestEffort } from "@rakazo/logging/best-effort";
 import * as SecureStore from "expo-secure-store";
 import { Alert } from "react-native";
 import { currentApiBase } from "../api/api";
 import { usesCustomApiBase } from "../api/endpoint";
 import { openExternalUrl } from "../platform/open-url";
 
-const ASKED_KEY = "zeyluna.self-hosted-support-asked";
-// Support lives in the project repository: no paid hosted service is required.
-const SUPPORTER_URL = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI";
-const PRIORITY_SUPPORT_URL = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/issues";
+const ASKED_KEY = "rakazo.self-hosted-support-asked";
+// Redirects on the website, so the payment pages can change without an app release.
+const SUPPORTER_URL = "https://rakazo.com/supporter";
+const PRIORITY_SUPPORT_URL = "https://rakazo.com/priority-support";
 
 let asked = false;
 
@@ -19,12 +19,12 @@ export function selfHosted(): boolean {
 
 export function showSelfHostedSupport(): void {
   Alert.alert(
-    t`Support Zeyluna`,
-    t`This app is free to self-host. Support and feedback live in the project repository.`,
+    t`Support Rakazo`,
+    t`Rakazo is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help.`,
     [
-      { text: t`View the project`, onPress: () => void openExternalUrl(SUPPORTER_URL) },
+      { text: t`Support for $25 / month`, onPress: () => void openExternalUrl(SUPPORTER_URL) },
       {
-        text: t`Get support`,
+        text: t`Priority support for $100 / month`,
         onPress: () => void openExternalUrl(PRIORITY_SUPPORT_URL),
       },
       { text: t`Not now`, style: "cancel" },

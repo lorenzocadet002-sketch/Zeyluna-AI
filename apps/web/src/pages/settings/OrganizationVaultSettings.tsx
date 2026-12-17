@@ -8,7 +8,7 @@ import {
   FormActions,
   Input,
   Spinner,
-} from "@zeyluna/ui-web";
+} from "@rakazo/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { useId, useRef, useState } from "react";
 import { Notice } from "../../components/Notice";

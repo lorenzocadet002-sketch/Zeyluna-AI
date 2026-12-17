@@ -1,12 +1,12 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@zeyluna/chat-ui/hooks";
-import type { CatalogMcpServer, SignInMcpServer } from "@zeyluna/core";
+import { useTimeout } from "@rakazo/chat-ui/hooks";
+import type { CatalogMcpServer, SignInMcpServer } from "@rakazo/core";
 import {
   catalogMcpServers,
   PUBLIC_MCP_SEARCH_DEBOUNCE_MS,
   publicMcpCatalogQuery,
-} from "@zeyluna/core";
+} from "@rakazo/core";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";

@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import type { TransactionalEmail } from "@zeyluna/adapter-kit";
-import type { PluginRepoFetcher } from "@zeyluna/adapters";
+import type { TransactionalEmail } from "@rakazo/adapter-kit";
+import type { PluginRepoFetcher } from "@rakazo/adapters";
 import {
   assertNoMcpEndpointCredential,
   fetchAnonymousGitHubRepo,
@@ -10,14 +10,14 @@ import {
   pluginDisplayName,
   previewPluginInstall,
   readRemoteMcpDetails,
-} from "@zeyluna/adapters";
+} from "@rakazo/adapters";
 import {
   emailLocale,
   integrationClaimConfirmEmail,
   pluginSubmissionAdminEmail,
   pluginSubmissionReceivedEmail,
   pluginSubmissionReviewedEmail,
-} from "@zeyluna/auth";
+} from "@rakazo/auth";
 import type {
   ApprovedPluginAction,
   ApprovedPluginListing,
@@ -27,7 +27,7 @@ import type {
   PluginSubmissionCounts,
   PluginSubmissionReview,
   PluginSubmissionStatus,
-} from "@zeyluna/contracts";
+} from "@rakazo/contracts";
 import {
   APPROVED_PLUGINS_PATH,
   ApprovedPluginActionSchema,
@@ -44,11 +44,11 @@ import {
   PluginSubmissionPreviewSchema,
   pluginShareImagePath,
   pluginSharePath,
-} from "@zeyluna/contracts";
-import { ClientError, deadlineSignal, pluginCategory } from "@zeyluna/core";
-import type { PluginSubmission as PluginSubmissionRow, Prisma, PrismaClient } from "@zeyluna/db";
-import { readJsonColumn } from "@zeyluna/db";
-import { bestEffort, getLogger } from "@zeyluna/logging";
+} from "@rakazo/contracts";
+import { ClientError, deadlineSignal, pluginCategory } from "@rakazo/core";
+import type { PluginSubmission as PluginSubmissionRow, Prisma, PrismaClient } from "@rakazo/db";
+import { readJsonColumn } from "@rakazo/db";
+import { bestEffort, getLogger } from "@rakazo/logging";
 import type { Context } from "hono";
 import { Hono } from "hono";
 import { readBoundedBody } from "../http/http-body.js";
@@ -58,7 +58,7 @@ import { assertMcpRemoteEndpoint } from "./mcp-servers.js";
 import { rethrowUnlessPluginSourceFailed } from "./plugin-installs.js";
 import { pluginShareBadges, renderPluginShareImage } from "./plugin-share-image.js";
 
-const PLUGIN_REGISTRY = "Zeyluna";
+const PLUGIN_REGISTRY = "Rakazo";
 const MAX_BODY_BYTES = 32 * 1024;
 const HOUR_MS = 60 * 60_000;
 const EMAIL_WINDOW_MS = 24 * HOUR_MS;
@@ -125,7 +125,7 @@ function parseSubmissionEndpoint(source: string): string {
  * An approved MCP server has no repository, so it installs as a plugin made from its listing,
  * under a source of its own that pins the listing's content like a commit pins a repository's.
  */
-const LISTED_SERVER_SOURCE = "https://github.com/lorenzocadet002-sketch/";
+const LISTED_SERVER_SOURCE = "https://rakazo.com/mcp/";
 
 function listedServerPlugin(
   row: Pick<PluginSubmissionRow, "name" | "description" | "website">,
@@ -596,7 +596,7 @@ export function pluginSubmissionRoutes(
   app.get(pluginSharePath(":id"), async (c) => {
     const plugin = await sharedPlugin(c.req.param("id"));
     if (!plugin) return c.notFound();
-    const title = escapeHtml(`${plugin.name} is now on Zeyluna`);
+    const title = escapeHtml(`${plugin.name} is now on Rakazo`);
     const url = escapeHtml(new URL(pluginSharePath(plugin.id), deps.env.webOrigin).href);
     const image = escapeHtml(new URL(pluginShareImagePath(plugin.id), deps.env.webOrigin).href);
     const directory = escapeHtml(INTEGRATIONS_DIRECTORY_URL);
@@ -730,7 +730,8 @@ export async function reviewPluginSubmission(
     where: { id: row.id },
     include: { integrationClaim: submissionRelations.integrationClaim },
   });
-  if (deps.email) {
+  const shouldNotify = input.decision === "approve" || input.notify !== false;
+  if (deps.email && shouldNotify) {
     try {
       const built = await decisionEmail(deps, reviewed);
       void deps.email.send(built).catch((e) => deps.onEmailError?.(e));

@@ -1,5 +1,5 @@
-import type { ThreadItem } from "@zeyluna/core";
-import { threadWindowMessages } from "@zeyluna/core";
+import type { ThreadItem } from "@rakazo/core";
+import { threadWindowMessages } from "@rakazo/core";
 import type { ReactElement, ReactNode } from "react";
 import { useMemo } from "react";
 import type { ListRenderItem } from "react-native";
@@ -186,6 +186,9 @@ export function ThreadMessageList({
               // batches, so opening a chat neither waits on rows off screen nor stalls behind them.
               initialNumToRender={6}
               maxToRenderPerBatch={4}
+              // Keyboard animation resizes the iOS list on every frame. Keep three screens
+              // buffered on either side instead of laying out up to ten in each direction.
+              windowSize={Platform.OS === "ios" ? 7 : undefined}
             />
           </ThreadScrollSurface>
         )}

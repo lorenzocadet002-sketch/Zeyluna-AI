@@ -14,9 +14,9 @@ import type {
   PurchaseRequest,
   PurchaseSnapshot,
   PurchaseStatus,
-} from "@zeyluna/adapter-kit";
-import { PaymentWalletDisconnected, PaymentWalletRequestRejected } from "@zeyluna/adapter-kit";
-import { abortableDelay, readJsonObjectWithin } from "@zeyluna/core";
+} from "@rakazo/adapter-kit";
+import { PaymentWalletDisconnected, PaymentWalletRequestRejected } from "@rakazo/adapter-kit";
+import { abortableDelay, readJsonObjectWithin } from "@rakazo/core";
 import Link, { getDuplicateSpendRequest, LinkApiError } from "@stripe/link-sdk";
 import {
   readStripeChargeChallenge,

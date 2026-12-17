@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { PluginSubmission } from "@zeyluna/contracts";
-import { deferred } from "@zeyluna/core/test-async";
+import type { PluginSubmission } from "@rakazo/contracts";
+import { deferred } from "@rakazo/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
@@ -45,7 +45,7 @@ vi.mock("../../lib/query/user-error", () => ({
     error instanceof Error ? error.message : fallback,
 }));
 vi.mock("../../components/integrations/plugin-marketplace", () => ({ PluginLogo: () => null }));
-vi.mock("@zeyluna/ui-web", () => {
+vi.mock("@rakazo/ui-web", () => {
   const Pass = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
   return {
     Button: ({
@@ -54,6 +54,20 @@ vi.mock("@zeyluna/ui-web", () => {
       ...props
     }: ComponentProps<"button"> & { variant?: string; size?: string }) => (
       <button type="button" {...props} />
+    ),
+    Checkbox: ({
+      checked,
+      onCheckedChange,
+      ...props
+    }: Omit<ComponentProps<"input">, "type" | "onChange"> & {
+      onCheckedChange?: (checked: boolean) => void;
+    }) => (
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(event) => onCheckedChange?.(event.target.checked)}
+        {...props}
+      />
     ),
     Dialog: ({ open, children }: { open: boolean; children?: ReactNode }) =>
       open ? <div role="dialog">{children}</div> : null,
@@ -66,6 +80,10 @@ vi.mock("@zeyluna/ui-web", () => {
         {summary}
         {children}
       </div>
+    ),
+    Field: Pass,
+    FieldLabel: ({ htmlFor, children }: ComponentProps<"label">) => (
+      <label htmlFor={htmlFor}>{children}</label>
     ),
     SectionHeading: ({
       as: Tag = "h3",
@@ -168,13 +186,13 @@ it("shows the page a claim is for", async () => {
     );
   });
   await vi.waitFor(() => {
-    if (!container.querySelector('a[href="https://github.com/lorenzocadet002-sketch/Zeyluna-AInotes/"]'))
+    if (!container.querySelector('a[href="https://rakazo.com/integrations/notes/"]'))
       throw new Error("Loading");
   });
   const row = container.querySelector('[data-testid="plugin-submission"]');
   const links = [...(row?.querySelectorAll("a") ?? [])].map((link) => link.getAttribute("href"));
   expect(links).toEqual([
-    "https://github.com/lorenzocadet002-sketch/Zeyluna-AInotes/",
+    "https://rakazo.com/integrations/notes/",
     submission.website,
     "mailto:owner@notes.example.test",
   ]);
@@ -258,4 +276,30 @@ it("rejects only with a reason and sends it", async () => {
     reason: "The repository has no plugin manifest.",
   });
   expect(container.querySelector('[role="dialog"]')).toBeNull();
+});
+
+it("passes notify: false when Email submitter is unchecked", async () => {
+  await act(async () => button("Reject").click());
+  const dialog = container.querySelector('[role="dialog"]');
+  if (!dialog) throw new Error("Missing reject dialog");
+  const field = dialog.querySelector("textarea");
+  const checkbox = dialog.querySelector('input[type="checkbox"]') as HTMLInputElement | null;
+  if (!field || !checkbox) throw new Error("Missing reject controls");
+  expect(checkbox.checked).toBe(true);
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(
+      field,
+      "Duplicate of approved submission",
+    );
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    checkbox.click();
+  });
+  expect(checkbox.checked).toBe(false);
+  await act(async () => button("Reject", dialog).click());
+  expect(api.review).toHaveBeenCalledWith({
+    id: submission.id,
+    decision: "reject",
+    reason: "Duplicate of approved submission",
+    notify: false,
+  });
 });

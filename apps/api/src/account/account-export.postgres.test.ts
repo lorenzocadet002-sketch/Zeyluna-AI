@@ -2,15 +2,15 @@ import { randomBytes } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { JobPublisher, SandboxProvider } from "@zeyluna/adapter-kit";
-import { LocalAgentHomeStore } from "@zeyluna/adapters";
-import type { AccountExportRecord, Actor } from "@zeyluna/contracts";
+import type { JobPublisher, SandboxProvider } from "@rakazo/adapter-kit";
+import { LocalAgentHomeStore } from "@rakazo/adapters";
+import type { AccountExportRecord, Actor } from "@rakazo/contracts";
 import {
   AccountExportManifestSchema,
   AccountExportRecordSchema,
   accountExportPaths,
-} from "@zeyluna/contracts";
-import type { PrismaClient } from "@zeyluna/db";
+} from "@rakazo/contracts";
+import type { PrismaClient } from "@rakazo/db";
 import {
   createDb,
   createThreadMessage,
@@ -18,10 +18,11 @@ import {
   masterKeysFromEnv,
   readAccountExport,
   runAsSystem,
-} from "@zeyluna/db";
+} from "@rakazo/db";
 import { unzipSync, zipSync } from "fflate";
 import { Hono } from "hono";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { exportBotManifest } from "../bots/bot-export.js";
 import { mountAccountExportRoute } from "./account-export.js";
 import { importAccount } from "./account-import.js";
 
@@ -56,7 +57,7 @@ describePostgres("account export (PostgreSQL)", () => {
         data: [exporter, other, importer].map((id) => ({
           id,
           name: id,
-          email: `${id}@zeyluna.test`,
+          email: `${id}@rakazo.test`,
           emailVerified: false,
         })),
       });
@@ -295,6 +296,65 @@ describePostgres("account export (PostgreSQL)", () => {
     await db.pool.end();
   });
 
+  it("keeps later encrypted bot documents if the last row of a page disappears", async () => {
+    await runAsSystem("test fixture", async () => {
+      const botId = `mine-${suffix}`;
+      const thread = await prisma.thread.findFirstOrThrow({ where: { botId } });
+      const docs = Array.from({ length: 257 }, (_, i) => ({
+        id: `doc-${suffix}-${String(i).padStart(3, "0")}`,
+        spaceId: ownedSpace,
+        userId: exporter,
+        botId,
+        scope: "bot",
+        path: `note-${i}.md`,
+        content: `Note ${i}`,
+      }));
+      await prisma.memoryDocument.createMany({ data: docs });
+      try {
+        const reader = prisma.$extends({
+          query: {
+            memoryDocument: {
+              async findMany({ args, query }) {
+                const rows = await query(args);
+                await prisma.memoryDocument.deleteMany({ where: { id: docs[255]!.id } });
+                return rows;
+              },
+            },
+          },
+        });
+        const manifest = await exportBotManifest(
+          {
+            prisma: reader as unknown as PrismaClient,
+            home: { exportHome: async function* () {} },
+          },
+          {
+            userId: exporter,
+            spaceId: ownedSpace,
+            email: "export@example.test",
+            isDeploymentOwner: false,
+          },
+          {
+            id: botId,
+            name: "Writer",
+            description: "",
+            instructions: "",
+            color: "#22C55E",
+            avatarSet: "graphic",
+            thread,
+            computer: { homeKey: "home", scope: "team" },
+          } as Parameters<typeof exportBotManifest>[2],
+        );
+        expect(await prisma.memoryDocument.count({ where: { botId } })).toBe(256);
+        expect(manifest.memory.at(-1)?.content).toBe("Note 256");
+        expect(manifest.history[0]?.blocks).toEqual([
+          { kind: "text", text: "The codeword is MARIGOLD" },
+        ]);
+      } finally {
+        await prisma.memoryDocument.deleteMany({ where: { botId } });
+      }
+    });
+  });
+
   it("refuses a link once the account is deactivated", async () => {
     const app = new Hono();
     mountAccountExportRoute(app, {
@@ -333,7 +393,7 @@ describePostgres("account export (PostgreSQL)", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toBe("application/zip");
     expect(response.headers.get("content-disposition")).toMatch(
-      /^attachment; filename="zeyluna-export-\d{4}-\d{2}-\d{2}\.zip"$/,
+      /^attachment; filename="rakazo-export-\d{4}-\d{2}-\d{2}\.zip"$/,
     );
     const entries = unzipSync(new Uint8Array(await response.arrayBuffer()));
     const decode = (path: string) => new TextDecoder().decode(entries[path]);
@@ -542,12 +602,12 @@ describePostgres("account export (PostgreSQL)", () => {
       );
     const archive = await download(exporter);
 
-    const root = await mkdtemp(path.join(tmpdir(), "zeyluna-account-roundtrip-"));
+    const root = await mkdtemp(path.join(tmpdir(), "rakazo-account-roundtrip-"));
     const noop = new Proxy({}, { get: () => async () => undefined });
     const actor: Actor = {
       userId: importer,
       spaceId: importerSpace,
-      email: `${importer}@zeyluna.test`,
+      email: `${importer}@rakazo.test`,
       isDeploymentOwner: false,
     };
     try {
@@ -696,7 +756,7 @@ describePostgres("account export (PostgreSQL)", () => {
         data: [member, teammate].map((id) => ({
           id,
           name: id,
-          email: `${id}@zeyluna.test`,
+          email: `${id}@rakazo.test`,
           emailVerified: false,
         })),
       });
@@ -796,7 +856,7 @@ describePostgres("account export (PostgreSQL)", () => {
       records.find((record) => record.type === "member_memory_revision" && record.sourceThreadId),
     ).toMatchObject({ sourceThreadId: seeded.ownChat });
 
-    const root = await mkdtemp(path.join(tmpdir(), "zeyluna-account-private-"));
+    const root = await mkdtemp(path.join(tmpdir(), "rakazo-account-private-"));
     const noop = new Proxy({}, { get: () => async () => undefined });
     const importArchive = (bytes: Uint8Array) =>
       importAccount(
@@ -813,7 +873,7 @@ describePostgres("account export (PostgreSQL)", () => {
         {
           userId: importer,
           spaceId: importerSpace,
-          email: `${importer}@zeyluna.test`,
+          email: `${importer}@rakazo.test`,
           isDeploymentOwner: false,
         },
         (async function* () {

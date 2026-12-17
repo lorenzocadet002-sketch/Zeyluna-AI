@@ -3,18 +3,19 @@ import type {
   AgentRunRequest,
   AgentRuntime,
   AgentRuntimeEvent,
-} from "@zeyluna/adapter-kit";
+} from "@rakazo/adapter-kit";
 import {
   APPROVED_ACTION_NOT_RUN_ERROR,
   abortableDelay,
   BOT_MESSAGE_WAKE_CUE,
+  containsMeetingTranscript,
   inferHandoffTargetName,
   MODEL_CONTEXT_TOO_SMALL_ERROR,
   MODEL_OUTPUT_CUT_ERROR,
   MODEL_REQUEST_LIMIT_ERROR,
   modelFallbackFailure,
   STEERING_CONTINUATION_PROMPT,
-} from "@zeyluna/core";
+} from "@rakazo/core";
 
 import { BACKGROUND_HELPER_TASK_CUE } from "../tasks/background-helpers.prompt.js";
 
@@ -42,27 +43,27 @@ export class ScriptedAgentRuntime implements AgentRuntime {
     running.set(request.runId, controller);
     const signal = context?.signal ?? controller.signal;
     try {
-      const relaysOutcome = helperOutcome(request.prompt) !== undefined;
-      if (!relaysOutcome && shouldFail(request.prompt)) {
+      const referenceOnly =
+        containsMeetingTranscript(request.prompt) || helperOutcome(request.prompt) !== undefined;
+      if (!referenceOnly && request.prompt.toLowerCase().includes("fail this run")) {
         throw new Error(scriptedFailure(request.prompt));
       }
-      // Like Pi, a run first takes the messages waiting for it. A continuation exists only to
-      // answer them, so their text is its prompt; any other run keeps its own task. A resumed
-      // attempt claims the same rows again, so it rebuilds the script it was running.
-      const steering = (await request.claimSteering?.([])) ?? [];
+      // Only a continuation takes steering as its task. Resumed attempts reclaim the same rows.
+      const steering = ((await request.claimSteering?.([])) ?? []).map(
+        (item) => item.historyText ?? item.text,
+      );
       const steeredPrompt =
         request.prompt.includes(STEERING_CONTINUATION_PROMPT) && steering.length
-          ? steering.map((item) => item.historyText ?? item.text).join("\n")
+          ? steering.filter((text) => !containsMeetingTranscript(text)).join("\n") || steering[0]
           : undefined;
       const prompt = steeredPrompt ?? request.prompt;
-      // A run hangs on its own words: a peer's wake on the peer's text, a reply without the
-      // message it quotes.
-      const hangMs = relaysOutcome
-        ? undefined
-        : hangDuration(peerMessage(prompt)?.text ?? prompt.replace(REPLY_CONTEXT, ""));
+      // Timed work uses the peer’s own words and excludes quoted replies.
+      const hangMs =
+        referenceOnly || containsMeetingTranscript(prompt)
+          ? undefined
+          : hangDuration(peerMessage(prompt)?.text ?? prompt.replace(REPLY_CONTEXT, ""));
       if (hangMs !== undefined) {
-        // Long-running work happens on the computer, which starts it like any real run would;
-        // a background helper has none and works with what it was given.
+        // Background helpers have no computer to start for long-running work.
         if (!prompt.startsWith(BACKGROUND_HELPER_TASK_CUE)) {
           yield {
             type: "tool",
@@ -158,6 +159,8 @@ export function inferScript(
   prompt: string,
   resumeFromCheckpoint?: string,
 ): NonNullable<AgentRunRequest["script"]> {
+  if (containsMeetingTranscript(prompt))
+    return [{ assistant: "Meeting transcript received.", complete: true }];
   // A helper's brief and the result it sends back are generated prompts that quote other words,
   // so they are recognized before any phrase inside them can pick another action.
   if (prompt.toLowerCase().startsWith(BACKGROUND_HELPER_TASK_CUE.toLowerCase())) {
@@ -751,7 +754,7 @@ code-b
         toolCalls: [
           {
             name: "destination.write",
-            args: { collection: "notes", title: "Zeyluna result", body: prompt },
+            args: { collection: "notes", title: "Rakazo result", body: prompt },
           },
         ],
         complete: true,
@@ -851,10 +854,6 @@ function helperOutcome(
       prompt,
     );
   return match ? { status: match[1] as "completed" | "failed", text: match[2]! } : undefined;
-}
-
-function shouldFail(prompt: string): boolean {
-  return prompt.toLowerCase().includes("fail this run");
 }
 
 /**

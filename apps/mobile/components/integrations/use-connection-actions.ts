@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Connection, ConnectionCatalogItem } from "@zeyluna/contracts";
-import type { CatalogConnectionTarget } from "@zeyluna/core";
+import type { Connection, ConnectionCatalogItem } from "@rakazo/contracts";
+import type { CatalogConnectionTarget } from "@rakazo/core";
 import {
   catalogConnectionBegin,
   catalogItemAccounts,
   catalogItemKey,
   connectCatalogItem,
-} from "@zeyluna/core";
-import { bestEffort } from "@zeyluna/logging/best-effort";
+} from "@rakazo/core";
+import { bestEffort } from "@rakazo/logging/best-effort";
 import type { DataTag, QueryKey } from "@tanstack/react-query";
 import type { Dispatch, SetStateAction } from "react";
 import { useCallback, useRef } from "react";

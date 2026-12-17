@@ -7,8 +7,8 @@ vi.mock("electron", () => ({}));
 const input = {
   name: "Deals",
   win: { isAlwaysOnTop: () => false } as unknown as BrowserWindow,
-  canOpenInZeyluna: true,
-  openInZeyluna: () => undefined,
+  canOpenInRakazo: true,
+  openInRakazo: () => undefined,
   reload: () => undefined,
   uninstall: () => undefined,
 };
@@ -24,7 +24,7 @@ describe("pageAppMenu", () => {
     expect(appMenu).toEqual([
       "about",
       "separator",
-      "Open in Zeyluna",
+      "Open in Rakazo",
       "Uninstall…",
       "separator",
       "quit",

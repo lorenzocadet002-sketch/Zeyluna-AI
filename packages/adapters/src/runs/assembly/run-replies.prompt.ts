@@ -1,9 +1,9 @@
-import type { MessageBlock, ReplyMode } from "@zeyluna/contracts";
+import type { MessageBlock, ReplyMode } from "@rakazo/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   isBackgroundRunTrigger,
   isConversationalRun,
-} from "@zeyluna/core";
+} from "@rakazo/core";
 import { messageUserMaxLength } from "../lifecycle/user-progress.js";
 import { NO_RESPONSE } from "./silent-reply.js";
 

@@ -1,4 +1,4 @@
-import { MemoryRevisionConflictError } from "@zeyluna/adapter-kit";
+import { MemoryRevisionConflictError } from "@rakazo/adapter-kit";
 import {
   HistoryReadInputSchema,
   HistorySearchInputSchema,
@@ -6,8 +6,8 @@ import {
   MEMORY_ARCHIVE_PATH,
   MEMORY_INDEX_PATH,
   MEMORY_SUGGESTION_MAX_LENGTH,
-} from "@zeyluna/contracts";
-import { escapePromptData, REDACTED_MARKER, redactedRanges, redactSecrets } from "@zeyluna/core";
+} from "@rakazo/contracts";
+import { escapePromptData, REDACTED_MARKER, redactedRanges, redactSecrets } from "@rakazo/core";
 import {
   canManageBotConversationMode,
   createMemorySuggestion,
@@ -15,8 +15,8 @@ import {
   isSpaceOwner,
   readHistory,
   searchHistory,
-} from "@zeyluna/db";
-import { bestEffort } from "@zeyluna/logging";
+} from "@rakazo/db";
+import { bestEffort } from "@rakazo/logging";
 import { redactConnectorPayload } from "../../integrations/connector-safety.js";
 import { stampMemoryEntry, userMemoryDate } from "../../memory/memory-expiry.js";
 import { reportRecallFailure } from "../../memory/memory-failures.js";
@@ -237,6 +237,16 @@ export const memoryTools: ToolHandlers = {
       !(await canManageBotConversationMode(deps.prisma, run, bot))
     )
       return call.finish({ error: PRIVATE_BOT_MEMORY_REFUSAL });
+    if (
+      parsed.data.operations.some(
+        (operation) =>
+          operation.action !== "remove" &&
+          [operation.content, operation.until].some(
+            (value) => value && redactSecrets(value, ctx.secrets) !== value,
+          ),
+      )
+    )
+      return call.finish({ error: "Memory cannot store hidden values." });
     const owner = parsed.data.shared
       ? { scope: "user" as const }
       : member
@@ -451,10 +461,13 @@ export const memoryTools: ToolHandlers = {
   async save_memory(ctx, call) {
     const { bot, context } = ctx;
     const { args } = call;
+    const content = String(args.content ?? "");
+    if (redactSecrets(content, ctx.secrets) !== content)
+      return call.finish({ error: "Memory cannot store hidden values." });
     return call.finish(
       await ctx.memory.semantic!.save(
         {
-          content: String(args.content ?? ""),
+          content,
           scope: ctx.memory.scope!,
           botId: bot.id,
           source: { kind: "durable" },

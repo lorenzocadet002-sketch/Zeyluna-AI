@@ -1,4 +1,4 @@
-import { memberLimits } from "@zeyluna/contracts";
+import { memberLimits } from "@rakazo/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { spaceQueries, useQueryUserId, useSpaceQueries } from "../query/query";
 

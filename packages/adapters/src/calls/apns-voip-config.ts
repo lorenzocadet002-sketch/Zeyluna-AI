@@ -1,7 +1,7 @@
 import type { ApnsVoipConfig } from "./apns-voip.js";
 
 /** The published app's bundle id (apps/mobile/app.json); self-built apps set their own. */
-const DEFAULT_BUNDLE_ID = "com.zeyluna.app";
+const DEFAULT_BUNDLE_ID = "com.rakazo.app";
 
 export function apnsVoipConfig(
   source: Record<string, string | undefined>,
@@ -37,4 +37,11 @@ export async function createApnsActivityProvider(config: ApnsVoipConfig | undefi
   if (!config) return undefined;
   const { ApnsActivityProvider } = await import("../notifications/apns-activity.js");
   return new ApnsActivityProvider(config);
+}
+
+/** The desktop app shares the team key and environment but has its own signed topic. */
+export async function createApnsDesktopProvider(config: ApnsVoipConfig | undefined) {
+  if (!config) return undefined;
+  const { ApnsDesktopProvider } = await import("../providers/notifications/apns/apns-desktop.js");
+  return new ApnsDesktopProvider({ ...config, bundleId: "dev.rakazo.desktop" });
 }

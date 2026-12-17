@@ -1,10 +1,10 @@
 import { RPCHandler } from "@orpc/server/fetch";
-import { SecretStoreUnavailableError } from "@zeyluna/adapter-kit";
-import { listPiCatalog } from "@zeyluna/adapters";
-import type { Actor, BillingStatus } from "@zeyluna/contracts";
-import { MAX_MODEL_SETTINGS_PER_CONNECTION, REPLY_QUOTE_MAX_LENGTH } from "@zeyluna/contracts";
-import { MODEL_REQUIRED_SEND_ERROR } from "@zeyluna/core";
-import type { PrismaClient } from "@zeyluna/db";
+import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
+import { listPiCatalog } from "@rakazo/adapters";
+import type { Actor, BillingStatus } from "@rakazo/contracts";
+import { MAX_MODEL_SETTINGS_PER_CONNECTION, REPLY_QUOTE_MAX_LENGTH } from "@rakazo/contracts";
+import { MODEL_REQUIRED_SEND_ERROR } from "@rakazo/core";
+import type { PrismaClient } from "@rakazo/db";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import type { RouterHandler } from "../router-test-support.js";
@@ -28,7 +28,7 @@ describe("model setup gate", () => {
       spacePolicy: { findUnique: async () => null },
       user: {
         findUniqueOrThrow: vi.fn().mockResolvedValue({
-          email: "user@zeyluna.test",
+          email: "user@rakazo.test",
           name: "Test User",
           avatarStyle: "robot",
           secrets: [],
@@ -74,12 +74,12 @@ describe("model setup gate", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/zeyluna-router-test",
+      dataDir: "/tmp/rakazo-router-test",
     } as unknown as RouterDeps;
     const actor = {
       spaceId: "workspace-1",
       userId: "user-1",
-      email: "user@zeyluna.test",
+      email: "user@rakazo.test",
       isDeploymentOwner: true,
     } satisfies Actor;
     return { actor, handler: appHandler(deps) };
@@ -317,7 +317,7 @@ describe("model settings", () => {
   const actor = {
     spaceId: "space-1",
     userId: "user-1",
-    email: "user@zeyluna.test",
+    email: "user@rakazo.test",
     isDeploymentOwner: true,
   } satisfies Actor;
 
@@ -336,6 +336,9 @@ describe("model settings", () => {
       };
       const deps = {
         prisma: {
+          space: {
+            findUniqueOrThrow: async () => ({ organization: { allowPersonalModels: true } }),
+          },
           spacePolicy: { findUnique: async () => null },
           userModelCredential: { findFirst: vi.fn(async () => connection()) },
           secret: { findFirst: readSecret },
@@ -627,7 +630,7 @@ describe("model set default auth", () => {
   const actor = {
     spaceId: "workspace-1",
     userId: "user-1",
-    email: "user@zeyluna.test",
+    email: "user@rakazo.test",
     isDeploymentOwner: true,
   } satisfies Actor;
   const spark = "gpt-5.3-codex-spark";
@@ -1019,7 +1022,7 @@ describe("bot model auth on save", () => {
   const actor = {
     spaceId: "workspace-1",
     userId: "user-1",
-    email: "user@zeyluna.test",
+    email: "user@rakazo.test",
     isDeploymentOwner: true,
   } satisfies Actor;
   const spark = "gpt-5.3-codex-spark";

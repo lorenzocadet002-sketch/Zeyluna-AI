@@ -3,7 +3,7 @@ import type { RouterDeps } from "../router.js";
 
 type AdminDeps = Pick<RouterDeps, "prisma"> & { env: Pick<RouterDeps["env"], "adminEmails"> };
 
-/** Accounts listed in ZEYLUNA_ADMIN_EMAILS, once their email is verified. */
+/** Accounts listed in RAKAZO_ADMIN_EMAILS, once their email is verified. */
 export async function isAdmin(deps: AdminDeps, userId: string): Promise<boolean> {
   const admins = deps.env.adminEmails ?? [];
   if (admins.length === 0) return false;
@@ -11,6 +11,13 @@ export async function isAdmin(deps: AdminDeps, userId: string): Promise<boolean>
     where: { id: userId },
     select: { email: true, emailVerified: true },
   });
+  return isVerifiedAdmin(admins, user);
+}
+
+export function isVerifiedAdmin(
+  admins: readonly string[],
+  user: { email: string; emailVerified: boolean } | null,
+): boolean {
   return Boolean(user?.emailVerified && admins.includes(user.email.toLowerCase()));
 }
 

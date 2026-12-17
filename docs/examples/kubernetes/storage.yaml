@@ -2,10 +2,10 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: zeyluna-database
+  name: rakazo-database
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   accessModes:
     - ReadWriteOnce
@@ -17,10 +17,10 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: zeyluna-data
+  name: rakazo-data
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   accessModes:
     - ReadWriteOnce
@@ -32,10 +32,10 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: zeyluna-web-assets
+  name: rakazo-web-assets
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   accessModes:
     - ReadWriteOnce

@@ -1,13 +1,13 @@
-import type { SandboxProvider } from "@zeyluna/adapter-kit";
+import type { SandboxProvider } from "@rakazo/adapter-kit";
 import {
   cancelComputerRunWork,
   returnHelperOutcome,
   screenLeaseIdForRun,
   toComputerRef,
-} from "@zeyluna/adapters";
-import type { Actor, MessageBlock } from "@zeyluna/contracts";
-import { BACKGROUND_HELPER_TRIGGER, parseMessagingCommand, runStatusSources } from "@zeyluna/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@zeyluna/db";
+} from "@rakazo/adapters";
+import type { Actor, MessageBlock } from "@rakazo/contracts";
+import { BACKGROUND_HELPER_TRIGGER, parseMessagingCommand, runStatusSources } from "@rakazo/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
 import {
   appendEventInTransaction,
   cancelRunsInTransaction,
@@ -17,13 +17,21 @@ import {
   expireComputerExecutionLeases,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   transientRunEventsWhere,
-} from "@zeyluna/db";
-import { getLogger } from "@zeyluna/logging";
+} from "@rakazo/db";
+import { getLogger } from "@rakazo/logging";
 import type { ThreadTarget } from "./thread-target.js";
 
 /** A bare "stop" or "stop now" with nothing attached: the owner's Stop, sent as text. */
-export function isStopMessage(input: { text?: string; artifactIds?: string[] }) {
-  return !input.artifactIds?.length && parseMessagingCommand(input.text ?? "") === "stop";
+export function isStopMessage(input: {
+  text?: string;
+  artifactIds?: string[];
+  pointSources?: readonly unknown[];
+}) {
+  return (
+    !input.artifactIds?.length &&
+    !input.pointSources?.length &&
+    parseMessagingCommand(input.text ?? "") === "stop"
+  );
 }
 
 export const STOPPED_BY_MESSAGE_NOTE = "Stopped. Anything already done stays done.";

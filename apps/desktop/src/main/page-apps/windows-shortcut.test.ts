@@ -2,19 +2,19 @@ import { describe, expect, it } from "vitest";
 import { pageAppShortcut, windowsFileName } from "./windows-shortcut.js";
 
 describe("pageAppShortcut", () => {
-  it("starts Zeyluna as the app under the app's own identity and icon", () => {
+  it("starts Rakazo as the app under the app's own identity and icon", () => {
     expect(
       pageAppShortcut({
-        executable: "C:\\Programs\\zeyluna\\Zeyluna.exe",
+        executable: "C:\\Programs\\rakazo\\Rakazo.exe",
         appId: "App_1",
-        icon: "C:\\Data\\Zeyluna Apps\\App_1\\icon.ico",
+        icon: "C:\\Data\\Rakazo Apps\\App_1\\icon.ico",
         title: "Deal Tracker",
       }),
     ).toEqual({
-      target: "C:\\Programs\\zeyluna\\Zeyluna.exe",
+      target: "C:\\Programs\\rakazo\\Rakazo.exe",
       args: "--page-app=App_1",
-      appUserModelId: "dev.zeyluna.page-app.app-1",
-      icon: "C:\\Data\\Zeyluna Apps\\App_1\\icon.ico",
+      appUserModelId: "dev.rakazo.page-app.app-1",
+      icon: "C:\\Data\\Rakazo Apps\\App_1\\icon.ico",
       iconIndex: 0,
       description: "Deal Tracker",
     });

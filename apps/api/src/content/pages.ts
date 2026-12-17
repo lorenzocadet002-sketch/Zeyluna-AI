@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
-import type { AdapterContext, ArtifactStore, SecretStore } from "@zeyluna/adapter-kit";
-import { forgetPageShareSecrets } from "@zeyluna/adapters";
+import type { AdapterContext, ArtifactStore, SecretStore } from "@rakazo/adapter-kit";
+import { forgetPageShareSecrets } from "@rakazo/adapters";
 import type {
   Actor,
   PageDetail,
@@ -8,7 +8,7 @@ import type {
   PageSummary,
   PageVisibility,
   SharedPage,
-} from "@zeyluna/contracts";
+} from "@rakazo/contracts";
 import {
   knownPageAbilities,
   PageIconColorSchema,
@@ -17,15 +17,15 @@ import {
   pageShareTokenFromSlug,
   pageShareUrl,
   pageWebAppUrl,
-} from "@zeyluna/contracts";
-import { ClientError, escapeSearchWildcards } from "@zeyluna/core";
+} from "@rakazo/contracts";
+import { ClientError, escapeSearchWildcards } from "@rakazo/core";
 import type {
   PageShareSecret,
   Prisma,
   PrismaClient,
   StoredPageImage,
   ThreadEvents,
-} from "@zeyluna/db";
+} from "@rakazo/db";
 import {
   cancelPageGrantRequests,
   findPageVersionImage,
@@ -39,8 +39,8 @@ import {
   runAsSystem,
   signalPage,
   signalPageUsers,
-} from "@zeyluna/db";
-import { getLogger } from "@zeyluna/logging";
+} from "@rakazo/db";
+import { getLogger } from "@rakazo/logging";
 import { MAX_SIDEBAR_PINS, SidebarPinLimitError } from "./sidebar-pins.js";
 
 const PAGE_SHARE_SECRET_KIND = "page_share";
@@ -275,6 +275,7 @@ export async function getPage(
   if (!stored) throw new IsolationError();
   return {
     ...pageSummary(row),
+    viewerSpaceId: actor.spaceId,
     version,
     code: stored.code,
     images: pageVersionImages(stored),

@@ -1,6 +1,7 @@
 import type { SandboxTypeEnum } from "@boatdev/sdk";
-import type { ComputerSize, DevSandboxSize } from "@zeyluna/contracts";
+import type { ComputerSize, DevSandboxSize } from "@rakazo/contracts";
 import type { ComputerProviderDefinition } from "../../../computers/computer-provider-descriptor.js";
+import { linuxComputerBrowsers } from "../../../computers/computer-provider-descriptor.js";
 
 const BOAT_MACHINE_TYPES: Record<ComputerSize, SandboxTypeEnum> = {
   standard: "default",
@@ -43,6 +44,7 @@ export function boatComputerSize(
 
 export const boatComputer: ComputerProviderDefinition = {
   capabilities: {
+    browsers: linuxComputerBrowsers,
     terminal: true,
     inPlaceUpdate: true,
     nativeShell: false,
@@ -74,7 +76,7 @@ export const boatComputer: ComputerProviderDefinition = {
       authorizeUrl: "https://boat.dev/api/boat/oauth2/authorize",
       tokenUrl: "https://boat.dev/api/boat/oauth2/token",
       revokeUrl: "https://boat.dev/api/boat/oauth2/revoke",
-      // Deleting is limited to sandboxes Zeyluna created; nothing else in the account is touched.
+      // Deleting is limited to sandboxes Rakazo created; nothing else in the account is touched.
       scopes: [
         "sandbox.read",
         "sandbox.create",

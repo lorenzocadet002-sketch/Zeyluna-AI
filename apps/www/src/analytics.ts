@@ -1,7 +1,7 @@
 import {
   rememberAnalyticsVisitorId,
   rememberSignupAttribution,
-} from "@zeyluna/core/signup-attribution";
+} from "@rakazo/core/signup-attribution";
 import { rememberPartnerVisit } from "./partner-link";
 
 rememberSignupAttribution(window);

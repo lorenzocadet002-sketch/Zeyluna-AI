@@ -18,11 +18,13 @@ server integration credentials, or deployment updates, and cannot read deploymen
 The first account to sign up gets no special rights. Two kinds of admin exist, and neither can
 change server configuration:
 
-- **Server admins** are the accounts named in `ZEYLUNA_ADMIN_EMAILS`, comma-separated, once their
+- **Server admins** are the accounts named in `RAKAZO_ADMIN_EMAILS`, comma-separated, once their
   email is verified. They review plugin submissions, add stdio MCP servers
   ([integrations](self-host-integrations.md)), choose the model for everyone
   ([models](self-host-models.md#default-for-everyone)), and, on deployments that sell model
-  credits, give free access at `/admin/access`. Nothing else.
+  credits, give free access at `/admin/access`. They can also manage
+  [server chat apps](./self-host-integrations.md#messaging-apps). The operator can grant that
+  permission alone to a verified account through the admin CLI.
 - **Organization admins** manage the members of their own organization
   ([Set up a team](#set-up-a-team)). They have no rights over the server or other organizations.
 
@@ -52,9 +54,40 @@ they choose.
 The owner and admins invite people, change roles and remove members; the owner can't be removed. A
 removed member's spaces that nobody else uses pass to whoever removed them.
 
-SSO and SCIM create accounts but don't add anyone to an organization: invite them after their first
-sign-in. A self-hosted server has no seats or billing unless you
-[set it up](./self-host-billing.md).
+By default, SSO and SCIM create accounts and you invite people separately. A self-hosted
+server has no seats or billing unless you [set it up](./self-host-billing.md).
+
+### Enroll new accounts in one organization
+
+Only enable this if **everyone** admitted by your configured OIDC provider or SCIM directory
+should join the same team. Restrict access at the identity provider and set the organization's
+allowed domains before enabling it. With both sources configured, either can qualify.
+
+Find the existing team's ID with a read-only database query and check the name and slug.
+
+```sql
+SELECT id, name, slug FROM "organization" ORDER BY name;
+```
+
+Set `AUTH_ENROLLMENT_ORGANIZATION_ID` to that exact ID in the API environment and recreate the
+API container. Leave it empty to disable enrollment. This setting does not open registration.
+
+Enrollment runs once, when a person's first admitted session creates their personal workspace.
+It requires a verified email and either an OIDC sign-in or an active SCIM record matching that
+account and email. SCIM provisioning alone grants no membership. A missing or deleting team,
+an unverified address or a domain mismatch leaves the person out. Invite them manually later.
+
+A valid pending invitation takes precedence. The recipient accepts it to join with the invited role.
+Otherwise the person joins as a member with a private space and gets access to active spaces
+explicitly shared with the whole organization. The audit
+log records `organization.member.joined`. Existing accounts keep their roles. Subsequent
+sign-ins do not restore removed members. Disabling enrollment does not remove anyone.
+
+If an enrollment attempt skips a person, check the API log for `organization.enrollment.skipped`.
+The event records the sign-in source and reason without an email address or account ID.
+For `organization_unavailable`, check the configured team ID, whether deletion has started,
+and whether the account was deactivated during sign-in.
+For `directory_mismatch`, check that the active SCIM record matches the verified email.
 
 ## Email verification and sign-in codes
 
@@ -80,7 +113,7 @@ address) and set these values before starting the stack:
 
 ```dotenv
 SIGNUPS_ENABLED=false
-ZEYLUNA_FIRST_ACCOUNT_SETUP=true
+RAKAZO_FIRST_ACCOUNT_SETUP=true
 ```
 
 Open the application's address to see the setup screen. On the server, run this command privately
@@ -95,11 +128,11 @@ If you imported the standalone Docker Compose file, use the filename and project
 running stack. For the default file and project name:
 
 ```sh
-docker compose -f docker-compose.standalone.yml exec -T api sh /run/zeyluna-secrets/start node dist/cli/first-account-link.js
+docker compose -f docker-compose.standalone.yml exec -T api sh /run/rakazo-secrets/start node dist/cli/first-account-link.js
 ```
 
 If your hosting panel has a terminal for the `api` container, run
-`sh /run/zeyluna-secrets/start node dist/cli/first-account-link.js` there.
+`sh /run/rakazo-secrets/start node dist/cli/first-account-link.js` there.
 
 Open the link in your browser and set your email and password. The link grants permission to create
 the first account. Keep it private and out of shared logs. It expires after 15 minutes. Running the
@@ -141,12 +174,12 @@ printf '%s\n' "$NEW_PASSWORD" | docker compose --env-file .env -f docker-compose
   node dist/cli/admin.js account password-reset person@example.com --stdin
 ```
 
-Resetting a password revokes the account's active sessions, paired devices, and installed page apps, and records an `auth.password.changed` security and audit event with `by: operator`. On standalone or panel installations that use the secret wrapper, prefix the command with `sh /run/zeyluna-secrets/start`.
+Resetting a password revokes the account's active sessions, paired devices, and installed page apps, and records an `auth.password.changed` security and audit event with `by: operator`. On standalone or panel installations that use the secret wrapper, prefix the command with `sh /run/rakazo-secrets/start`.
 
 ## Verification and password recovery email
 
 Password changes for signed-in users require no email configuration. Forgotten-password recovery
-appears on sign-in only when a transactional email provider is available. Zeyluna uses a
+appears on sign-in only when a transactional email provider is available. Rakazo uses a
 provider-neutral contract with Resend API and SMTP adapters. Templates render locally with React
 Email into HTML and plain text, independent of the sending provider.
 
@@ -156,7 +189,7 @@ to that domain, then configure:
 ```env
 EMAIL_PROVIDER=resend
 EMAIL_API_KEY=replace-with-sending-api-key
-EMAIL_FROM=Zeyluna <hello@mail.example.com>
+EMAIL_FROM=Rakazo <hello@mail.example.com>
 ```
 
 Disable click and open tracking for account email in the provider's domain settings. Resend delivery
@@ -167,7 +200,7 @@ For Amazon SES or another SMTP server, use:
 
 ```env
 SMTP_URL=smtps://smtp-user:replace-with-password@smtp.example.com:465
-EMAIL_FROM=Zeyluna <no-reply@example.com>
+EMAIL_FROM=Rakazo <no-reply@example.com>
 ```
 
 Set `EMAIL_REPLY_TO` to send replies somewhere other than `EMAIL_FROM`.
@@ -180,7 +213,7 @@ Resend also supports SMTP: use `smtp.resend.com`, username `resend`, and an API 
 SES, use the regional SMTP endpoint and SES SMTP credentials; these are different from ordinary AWS
 access keys. Verify the sender/domain with the provider before testing delivery. Keep credentials in
 `.env`, never in tracked files. `smtps://` uses implicit TLS; `smtp://` is also supported but requires
-STARTTLS. Zeyluna rejects configuration that disables TLS or certificate verification.
+STARTTLS. Rakazo rejects configuration that disables TLS or certificate verification.
 
 Local source development can use the offline email emulator instead. It captures email without
 contacting a provider:
@@ -194,7 +227,7 @@ loopback host. In `NODE_ENV=development`, captured messages are available from
 `http://127.0.0.1:3100/api/dev/emails` with cache disabled; the API logs only delivery
 metadata, never reset tokens. The inbox route is not registered in test, staging, or production.
 
-Zeyluna can also send product emails, each with an unsubscribe link: a welcome email after a new
+Rakazo can also send product emails, each with an unsubscribe link: a welcome email after a new
 account first signs in, a referral email when billing referrals are on, and, with billing
 configured, mails after a plan starts (a one-time model credit when no model is connected yet,
 import an agent). This repository holds no wording for them, so each one goes out only when you
@@ -242,6 +275,7 @@ keep password authentication alone. Configure all three credentials together on 
 
 ```env
 OIDC_ISSUER=https://identity.example.com
+OIDC_DISCOVERY_URL=
 OIDC_CLIENT_ID=replace-with-client-id
 OIDC_CLIENT_SECRET=replace-with-client-secret
 OIDC_NAME=SSO
@@ -252,13 +286,17 @@ OIDC_EMAIL_VERIFIED_CLAIM=
 OIDC_AUTHORIZATION_PARAMS=
 ```
 
-The issuer must be HTTPS and exactly match the discovery document's issuer. Zeyluna loads
+The issuer must be HTTPS and exactly match the discovery document's issuer. Rakazo loads
 `<issuer>/.well-known/openid-configuration`, verifies ID tokens against discovery JWKS with
 issuer, audience and nonce checks, and uses authorization codes with PKCE. Additional scopes
 may be space- or comma-separated; `openid email profile` are always requested. `OIDC_NAME`
 is the button label, defaulting to “SSO”. Secrets remain on the API; Compose clears the worker's
 OIDC credentials. The capabilities endpoint exposes only the label, discovery availability,
 and enabled authentication methods.
+
+`OIDC_DISCOVERY_URL` overrides which discovery document Rakazo loads, for a provider that
+publishes client-scoped keys under a non-standard path. It must be HTTPS, and the document must
+still report `OIDC_ISSUER` as its issuer, so the ID token binding above is unchanged.
 
 Register this redirect URI at the provider (using your public `BETTER_AUTH_URL` origin):
 
@@ -268,8 +306,8 @@ https://app.example.com/api/auth/callback/oidc
 
 Web, Electron and mobile use the same provider redirect URI. Electron completes SSO in a
 sandboxed in-app popup sharing the app's session, then returns to the main window. Mobile completes the callback
-on the API, then returns to `zeyluna://sign-in` (or `zeyluna://account` for linking and reauthentication) through Better Auth's Expo authorization proxy
-and a native auth browser session. The `zeyluna` app scheme is trusted by the auth server;
+on the API, then returns to `rakazo://sign-in` (or `rakazo://account` for linking and reauthentication) through Better Auth's Expo authorization proxy
+and a native auth browser session. The `rakazo` app scheme is trusted by the auth server;
 never register a client secret in the mobile app. Mobile stores the resulting session with
 SecureStore, like password sign-in. Native builds need the Expo WebBrowser module.
 
@@ -354,6 +392,11 @@ email configured, **Send deletion code** sends a single-use code to the account 
 minutes. Enter it in account settings to confirm deletion. Email-code requests are rate-limited;
 invalid, expired or wrong-account codes fail. No password needs to be created for deletion.
 
+Once account teardown begins, signing in cannot recreate a workspace or enroll the same
+account again. If deletion stops after removing the last workspace, an operator can
+[resume account deletion](./self-host.md) with the admin CLI. The command requires the
+database job runner (`WAKEUP_DRIVER=graphile`).
+
 ## Google and Apple sign-in
 
 Google and Apple sign-in are off until you set their credentials on the API. With nothing set,
@@ -408,7 +451,7 @@ The exception is a mailbox the provider hosts (Gmail or the signed-in Workspace 
 Apple's own mailboxes and relay addresses for Apple): signing in there joins an existing account
 with the same address once that account's email is verified.
 
-Linking requires the provider's verified email to match the verified Zeyluna email. A different
+Linking requires the provider's verified email to match the verified Rakazo email. A different
 provider address, including Apple's Hide My Email relay address, cannot be linked to that account.
 
 Signup through Google or Apple follows the same closed registration and allowlist as email
@@ -426,7 +469,7 @@ method; the interface hides unavailable confirmation options.
 
 ## Directory provisioning (SCIM)
 
-Your identity provider can add people to Zeyluna and remove them over SCIM 2.0. Generate a token
+Your identity provider can add people to Rakazo and remove them over SCIM 2.0. Generate a token
 (`openssl rand -hex 32`) and set it on the API:
 
 ```env
@@ -438,7 +481,7 @@ In the identity provider, set the SCIM base URL to `https://app.example.com/api/
 group requests are refused. Rotating it means changing the value and restarting the API.
 
 - **Adding a person** creates an account with their email, unverified, and no password. It
-  joins Zeyluna even while signup is closed or the allowlist would refuse it, so
+  joins Rakazo even while signup is closed or the allowlist would refuse it, so
   `SIGNUPS_ENABLED=false` with SCIM admits exactly the people the directory assigns. They sign in
   through [SSO](#openid-connect-sso) (the first SSO sign-in with the same verified email claims the
   account) or with an emailed sign-in code.
@@ -488,21 +531,21 @@ associated with (`app.rakazo.com`), so it hides passkeys for other servers.
 
 Native apps can use a domain's passkeys only when the domain vouches for them and the app was
 built for that domain. The iOS app's associated domain comes from `EXPO_PUBLIC_API_URL` at build
-time. A macOS desktop build takes it from `ZEYLUNA_PASSKEY_RP_ID` (default `app.rakazo.com`): set
+time. A macOS desktop build takes it from `RAKAZO_PASSKEY_RP_ID` (default `app.rakazo.com`): set
 it to the same domain for `pnpm build` and for `apps/desktop/scripts/passkey-entitlements.ts`, then package with
 electron-builder's `-c.mac.entitlements` set to that script's output and `-c.mac.provisioningProfile`
 set to a profile for your App ID with the Associated Domains capability, as the release workflow
 does. Without both, macOS ignores the association and the app hides passkeys. When Apple's CDN
 cannot reach the server (a private network or a VPN such as Tailscale), also set
-`ZEYLUNA_PASSKEY_DEVELOPER_MODE=1` for either build: a development-signed app then fetches the
+`RAKAZO_PASSKEY_DEVELOPER_MODE=1` for either build: a development-signed app then fetches the
 association file itself, once associated-domains developer mode is on (Settings > Developer on
 iOS, `sudo swcutil developer-mode -e true` on macOS, where the app must also live in
 `/Applications`). To let a build use this server's passkeys, set:
 
 ```bash
-# iOS and the macOS desktop app (dev.zeyluna.desktop): <Apple Team ID>.<bundle id>, comma-separated.
+# iOS and the macOS desktop app (dev.rakazo.desktop): <Apple Team ID>.<bundle id>, comma-separated.
 # Served as /.well-known/apple-app-site-association.
-PASSKEY_APPLE_APP_IDS=ABCDE12345.com.zeyluna.app,ABCDE12345.dev.zeyluna.desktop
+PASSKEY_APPLE_APP_IDS=ABCDE12345.com.rakazo.app,ABCDE12345.dev.rakazo.desktop
 # Android: SHA-256 fingerprints of the app signing certificates, comma-separated.
 # Served as /.well-known/assetlinks.json and accepted as passkey origins.
 PASSKEY_ANDROID_CERT_SHA256=AA:BB:...:FF

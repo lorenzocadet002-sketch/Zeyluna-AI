@@ -1,8 +1,8 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { REPLY_QUOTE_COMMENT_MAX_LENGTH } from "@zeyluna/contracts";
-import { replyAttachment } from "@zeyluna/core";
-import { typeScale } from "@zeyluna/ui-tokens";
+import { REPLY_QUOTE_COMMENT_MAX_LENGTH } from "@rakazo/contracts";
+import { replyAttachment } from "@rakazo/core";
+import { typeScale } from "@rakazo/ui-tokens";
 import type { ReactNode } from "react";
 import { useContext, useEffect, useRef, useState } from "react";
 import { Image, Platform, Pressable, Text, TextInput, View } from "react-native";
@@ -269,6 +269,8 @@ function PendingAttachmentChip({
     );
   }
 
+  const isImage = attachment.mimeType.startsWith("image/");
+
   return (
     <View
       style={{
@@ -283,9 +285,14 @@ function PendingAttachmentChip({
         paddingVertical: 8,
       }}
     >
-      <NativeSymbol ios="paperclip" android="attach" size={16} color={tokens.mutedForeground} />
+      <NativeSymbol
+        ios={isImage ? "photo" : "paperclip"}
+        android={isImage ? "image-outline" : "attach"}
+        size={16}
+        color={tokens.mutedForeground}
+      />
       <Text style={{ color: tokens.foreground, maxWidth: 140 }} numberOfLines={1}>
-        {attachment.name}
+        {isImage ? t`Image` : attachment.name}
       </Text>
       <Pressable
         accessibilityRole="button"

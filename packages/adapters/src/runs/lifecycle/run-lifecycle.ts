@@ -3,8 +3,8 @@ import {
   SandboxRateLimitError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@zeyluna/adapter-kit";
-import type { RunStatus } from "@zeyluna/contracts";
+} from "@rakazo/adapter-kit";
+import type { RunStatus } from "@rakazo/contracts";
 import {
   assertTransition,
   BACKGROUND_HELPER_TRIGGER,
@@ -15,17 +15,17 @@ import {
   redactSecrets,
   truncatePlainText,
   userRunError,
-} from "@zeyluna/core";
-import type { Prisma, PrismaClient } from "@zeyluna/db";
+} from "@rakazo/core";
+import type { Prisma, PrismaClient } from "@rakazo/db";
 import {
   databaseOutage,
   retryWhileDatabaseUnavailable,
   spaceTakesWork,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   withTransactionRetry,
-} from "@zeyluna/db";
-import { bestEffort, getLogger } from "@zeyluna/logging";
-import { sanitizedError } from "@zeyluna/logging/monitoring";
+} from "@rakazo/db";
+import { bestEffort, getLogger } from "@rakazo/logging";
+import { sanitizedError } from "@rakazo/logging/monitoring";
 import {
   routineSleepNotAfter,
   scheduleComputerSleep,
@@ -38,6 +38,7 @@ import {
 } from "../../computers/computer-lifecycle.js";
 import { withComputerScreenAvailability } from "../../computers/screens/computer-screens.js";
 import { returnBotMessageOutcome } from "../../messaging/bot-messages.js";
+import { pauseRoutineAfterRepeatedFailures } from "../../routines/routine-failure-pause.js";
 import { VaultKeyUnavailableError } from "../../secrets/bot-secrets.js";
 import { returnHelperOutcome } from "../../tasks/background-helpers.js";
 import {
@@ -122,6 +123,7 @@ export async function failRunBeforeTurn(
   botName: string,
   lease: { attemptId: string; workerId: string; fence: number },
   message: string,
+  options?: { pauseRoutineOnRepeat?: boolean },
 ): Promise<boolean> {
   const failed = await deps.events.finalizeRun({
     spaceId: run.spaceId,
@@ -137,6 +139,14 @@ export async function failRunBeforeTurn(
   });
   if (!failed) return false;
   await enqueueSteeringContinuation(deps, failed.continuationRunId);
+  if (options?.pauseRoutineOnRepeat && run.trigger === "routine" && run.routineId) {
+    await pauseRoutineAfterRepeatedFailures(deps, {
+      routineId: run.routineId,
+      userId: run.userId,
+      spaceId: run.spaceId,
+      botId: run.botId,
+    });
+  }
   if (run.trigger === "bot_message") {
     await returnBotMessageOutcome(
       deps,
@@ -538,7 +548,7 @@ export async function retryRunSetup(
   );
   const reportedSetupError = sanitizedError(setupError, (text) => redactSecrets(text, runSecrets));
   // An outage at the computer provider or the key manager, or a paused turn's tool going
-  // offline, is retried like any setup failure, but is not a Zeyluna bug to report.
+  // offline, is retried like any setup failure, but is not a Rakazo bug to report.
   const providerOutage =
     setupError instanceof SandboxUnavailableError ||
     setupError instanceof SandboxRateLimitError ||
@@ -583,6 +593,7 @@ export async function retryRunSetup(
       bot?.name ?? "",
       { attemptId: attempt.id, workerId, fence },
       setupMessage,
+      { pauseRoutineOnRepeat: diskTooLarge || recoveryRequired },
     );
     return;
   }

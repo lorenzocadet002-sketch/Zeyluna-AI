@@ -1,4 +1,4 @@
-import type { SpaceChangeKind } from "@zeyluna/contracts";
+import type { SpaceChangeKind } from "@rakazo/contracts";
 
 /**
  * Procedures that change what a Space change kind covers in the actor's Space, signalled once they
@@ -23,6 +23,7 @@ const SPACE_CHANGE_PROCEDURES: Record<string, readonly SpaceChangeKind[]> = {
   "threads.followUp": ["runs"],
   "skills.testRun": ["runs"],
   // Activity leaves out archived bots.
+  "bots.distribute": ["runs", "routines", "artifacts", "memory"],
   "bots.setAccess": ["runs", "routines", "artifacts", "memory"],
   "bots.restore": ["runs", "routines"],
   "bots.remove": ["runs", "routines"],

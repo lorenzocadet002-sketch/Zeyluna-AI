@@ -1,12 +1,12 @@
-import type { SecretStore } from "@zeyluna/adapter-kit";
-import type { AiRecipient } from "@zeyluna/contracts";
+import type { SecretStore } from "@rakazo/adapter-kit";
+import type { AiRecipient } from "@rakazo/contracts";
 import {
   AI_DISCLOSURE_VERSION,
   creditOfferingFromConnectionId,
   modelRoleConnectionId,
-} from "@zeyluna/contracts";
-import type { PrismaClient } from "@zeyluna/db";
-import { findModelCredential, findModelCredentialById } from "@zeyluna/db";
+} from "@rakazo/contracts";
+import type { PrismaClient } from "@rakazo/db";
+import { findModelCredential, findModelCredentialById } from "@rakazo/db";
 import { aiRecipient } from "./ai-consent.js";
 import { readModelCredential } from "./model-credential-read.js";
 import {

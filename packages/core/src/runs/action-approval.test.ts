@@ -1,4 +1,4 @@
-import { connectionToolRuleValue } from "@zeyluna/contracts";
+import { connectionToolRuleValue } from "@rakazo/contracts";
 import { describe, expect, it } from "vitest";
 import type { ActionApprovalRule, ApprovalMode } from "./approval/action-approval.js";
 import {
@@ -562,6 +562,11 @@ describe("planActionGate", () => {
   it("in Never ask runs it for the owner's own run and refuses it when outside text could steer it", () => {
     expect(gate("never", { mandatory: true, steerable: false })).toBe("allow");
     expect(gate("never", { mandatory: true, steerable: true })).toBe("deny");
+  });
+
+  it("asks in Never ask for a call that speaks as the owner, and still refuses a block", () => {
+    expect(gate("never", { mandatory: true, everyMode: true, steerable: false })).toBe("ask");
+    expect(gate("never", { mandatory: true, everyMode: true, resolved: blocked })).toBe("deny");
   });
 
   it("only lets the approval model check a read outside content may have chosen", () => {

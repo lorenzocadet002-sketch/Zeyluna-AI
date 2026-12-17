@@ -1,5 +1,5 @@
-export const SKIP_WAITING = "zeyluna:skip-waiting";
-export const CACHE_PREFIX = "zeyluna-shell-";
+export const SKIP_WAITING = "rakazo:skip-waiting";
+export const CACHE_PREFIX = "rakazo-shell-";
 
 // Live data, auth callbacks and the screen proxy always go straight to the server.
 const BYPASS_PREFIXES = ["/api", "/rpc", "/novnc", "/.well-known", "/health"];

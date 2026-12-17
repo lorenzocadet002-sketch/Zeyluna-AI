@@ -1,17 +1,17 @@
 import { t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@zeyluna/chat-ui/web";
-import type { Artifact, Bot } from "@zeyluna/contracts";
-import { artifactPreviewKind } from "@zeyluna/contracts";
-import type { ArtifactDateFilter } from "@zeyluna/core";
+import { ChatMarkdown } from "@rakazo/chat-ui/web";
+import type { Artifact, Bot } from "@rakazo/contracts";
+import { artifactPreviewKind } from "@rakazo/contracts";
+import type { ArtifactDateFilter } from "@rakazo/core";
 import {
   artifactTypeLabel,
   firstDayOfWeek,
   localCalendarDay,
   matchesArtifactDateFilter,
   matchesArtifactQuery,
-} from "@zeyluna/core";
-import { writeSaved } from "@zeyluna/core/query";
+} from "@rakazo/core";
+import { writeSaved } from "@rakazo/core/query";
 import {
   BotAvatar,
   Button,
@@ -34,7 +34,7 @@ import {
   Spinner,
   ToggleGroup,
   ToggleGroupItem,
-} from "@zeyluna/ui-web";
+} from "@rakazo/ui-web";
 import { skipToken, useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Check,
@@ -84,7 +84,7 @@ import {
 
 type ViewMode = "grid" | "list";
 const viewModePreference = createStoredPreference<ViewMode>({
-  key: "zeyluna:artifacts-view-mode",
+  key: "rakazo:artifacts-view-mode",
   parse: (raw) => (raw === "list" ? "list" : "grid"),
   serialize: (mode) => mode,
 });

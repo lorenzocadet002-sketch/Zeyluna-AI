@@ -3,7 +3,7 @@ export const VI_MESSAGES: Record<string, string> = {
   "Check for Updates…": "Kiểm tra cập nhật…",
   "Computer Access…": "Quyền truy cập máy tính…",
   "Revoke Local Computer Access": "Thu hồi quyền truy cập máy tính cục bộ",
-  "Change Zeyluna Server…": "Đổi máy chủ Zeyluna…",
+  "Change Rakazo Server…": "Đổi máy chủ Rakazo…",
   "Switch Server": "Chuyển máy chủ",
   "Open Server in New Window": "Mở máy chủ trong cửa sổ mới",
   "Add Server…": "Thêm máy chủ…",
@@ -11,7 +11,7 @@ export const VI_MESSAGES: Record<string, string> = {
   "Hide Others": "Ẩn ứng dụng khác",
   "Show All": "Hiện tất cả",
   "Quick Ask": "Hỏi nhanh",
-  "Open Zeyluna": "Mở Zeyluna",
+  "Open Rakazo": "Mở Rakazo",
   "Recent Bots": "Trợ lý gần đây",
   "{name}, unread": "{name}, chưa đọc",
   "1 unread chat": "1 cuộc trò chuyện chưa đọc",
@@ -48,27 +48,32 @@ export const VI_MESSAGES: Record<string, string> = {
   "Checking for Updates…": "Đang kiểm tra cập nhật…",
   "Downloading Update…": "Đang tải bản cập nhật…",
   "Restart to Update…": "Khởi động lại để cập nhật…",
-  "Downloading Zeyluna {version}…": "Đang tải Zeyluna {version}…",
-  "Zeyluna {version} is ready to install.": "Zeyluna {version} đã sẵn sàng để cài.",
+  "Downloading Rakazo {version}…": "Đang tải Rakazo {version}…",
+  "Rakazo {version} is ready to install.": "Rakazo {version} đã sẵn sàng để cài.",
   Restart: "Khởi động lại",
   Later: "Để sau",
   "Could not install the update.": "Không cài được bản cập nhật.",
   "Could not check for updates.": "Không kiểm tra được cập nhật.",
-  "Zeyluna is up to date.": "Zeyluna đang là bản mới nhất.",
+  "Rakazo is up to date.": "Rakazo đang là bản mới nhất.",
   "Version {version}": "Phiên bản {version}",
   "Automatic updates are turned off for this install.": "Bản cài này đã tắt tự động cập nhật.",
   "Automatic updates only run in an installed build.":
     "Tự động cập nhật chỉ chạy ở bản đã cài đặt.",
   "No desktop releases are published for this build yet.":
     "Chưa có bản phát hành desktop nào cho bản build này.",
-  "Move Zeyluna to Applications to install updates.":
-    "Chuyển Zeyluna vào thư mục Applications để cài cập nhật.",
+  "Move Rakazo to Applications to install updates.":
+    "Chuyển Rakazo vào thư mục Applications để cài cập nhật.",
   "Free up disk space to install updates.": "Giải phóng dung lượng ổ đĩa để cài cập nhật.",
-  "This update could not be verified. Reinstall Zeyluna from a trusted download.":
-    "Không xác minh được bản cập nhật này. Hãy cài lại Zeyluna từ nguồn tải tin cậy.",
+  "This update could not be verified. Reinstall Rakazo from a trusted download.":
+    "Không xác minh được bản cập nhật này. Hãy cài lại Rakazo từ nguồn tải tin cậy.",
   "The update could not be completed. Try again later.":
     "Không hoàn tất được bản cập nhật. Thử lại sau.",
   "Could not reach the update server.": "Không kết nối được máy chủ cập nhật.",
+  "Let your voice provider read and control {app} while you talk?":
+    "Cho phép nhà cung cấp dịch vụ giọng nói đọc nội dung và điều khiển {app} trong khi bạn nói?",
+  "It will receive your audio and window text, and may see images of the whole app window.":
+    "Nhà cung cấp sẽ nhận âm thanh của bạn và văn bản trong cửa sổ, đồng thời có thể xem hình ảnh toàn bộ cửa sổ ứng dụng.",
+  "Start live control": "Bắt đầu điều khiển trực tiếp",
   "Allow local computer access?": "Cho phép truy cập máy tính cục bộ?",
   "Allow bots to use this computer?": "Cho phép trợ lý dùng máy tính này?",
   "Let a bot browse through this computer?": "Cho phép bot duyệt web qua máy tính này?",
@@ -86,13 +91,13 @@ export const VI_MESSAGES: Record<string, string> = {
     "Đang có một lượt đăng nhập. Huỷ lượt đó rồi thử lại.",
   "Could not open browser sign-in. Close other sign-in attempts and retry.":
     "Không mở được đăng nhập qua trình duyệt. Đóng các lượt đăng nhập khác rồi thử lại.",
-  "Sign-in callback rejected. Return to Zeyluna to retry.":
-    "Phản hồi đăng nhập bị từ chối. Quay lại Zeyluna để thử lại.",
-  "You can close this tab and return to Zeyluna.": "Bạn có thể đóng tab này và quay lại Zeyluna.",
-  "Set up Zeyluna": "Thiết lập Zeyluna",
-  "Quit Zeyluna": "Thoát Zeyluna",
-  "Welcome to Zeyluna": "Chào mừng đến với Zeyluna",
-  "Choose where Zeyluna runs.": "Chọn nơi chạy Zeyluna.",
+  "Sign-in callback rejected. Return to Rakazo to retry.":
+    "Phản hồi đăng nhập bị từ chối. Quay lại Rakazo để thử lại.",
+  "You can close this tab and return to Rakazo.": "Bạn có thể đóng tab này và quay lại Rakazo.",
+  "Set up Rakazo": "Thiết lập Rakazo",
+  "Quit Rakazo": "Thoát Rakazo",
+  "Welcome to Rakazo": "Chào mừng đến với Rakazo",
+  "Choose where Rakazo runs.": "Chọn nơi chạy Rakazo.",
   Instance: "Máy chủ",
   "This computer": "Máy tính này",
   "Existing instance": "Máy chủ có sẵn",
@@ -105,15 +110,15 @@ export const VI_MESSAGES: Record<string, string> = {
   Continue: "Tiếp tục",
   Retry: "Thử lại",
   "Getting ready…": "Đang chuẩn bị…",
-  "Downloading Zeyluna…": "Đang tải Zeyluna…",
-  "Starting Zeyluna…": "Đang khởi động Zeyluna…",
+  "Downloading Rakazo…": "Đang tải Rakazo…",
+  "Starting Rakazo…": "Đang khởi động Rakazo…",
   "Almost ready…": "Sắp xong…",
-  "Zeyluna is ready.": "Zeyluna đã sẵn sàng.",
+  "Rakazo is ready.": "Rakazo đã sẵn sàng.",
   "{size} downloaded": "Đã tải {size}",
   "{done} of {total}": "{done} / {total}",
   "Connecting…": "Đang kết nối…",
   "Checking…": "Đang kiểm tra…",
-  "Zeyluna answered at {url}.": "Zeyluna đã phản hồi tại {url}.",
+  "Rakazo answered at {url}.": "Rakazo đã phản hồi tại {url}.",
   "Enter a server address first.": "Nhập địa chỉ máy chủ trước.",
   "Could not save that address.": "Không lưu được địa chỉ đó.",
   "Could not save that address. Try again.": "Không lưu được địa chỉ đó. Thử lại.",
@@ -122,17 +127,17 @@ export const VI_MESSAGES: Record<string, string> = {
   "Could not run the connection check. Try again.":
     "Không chạy được bước kiểm tra kết nối. Thử lại.",
   "Setup bridge unavailable.": "Cầu nối thiết lập không khả dụng.",
-  "Setup could not start. Quit Zeyluna and try again.":
-    "Không bắt đầu được thiết lập. Thoát Zeyluna rồi thử lại.",
+  "Setup could not start. Quit Rakazo and try again.":
+    "Không bắt đầu được thiết lập. Thoát Rakazo rồi thử lại.",
   "Enter a server address.": "Nhập địa chỉ máy chủ.",
   "Enter a valid http:// or https:// address.": "Nhập địa chỉ http:// hoặc https:// hợp lệ.",
   "Enter a valid server address. Public servers require HTTPS; a new local instance must use localhost.":
     "Nhập địa chỉ máy chủ hợp lệ. Máy chủ công khai phải dùng HTTPS; máy chủ cục bộ mới phải dùng localhost.",
   "Invalid custom headers": "Header tuỳ chỉnh không hợp lệ",
-  "That address redirects elsewhere. Enter the final Zeyluna server address.":
-    "Địa chỉ đó chuyển hướng sang nơi khác. Nhập địa chỉ máy chủ Zeyluna cuối cùng.",
-  "That address did not respond like a Zeyluna server.":
-    "Địa chỉ đó không phản hồi như một máy chủ Zeyluna.",
+  "That address redirects elsewhere. Enter the final Rakazo server address.":
+    "Địa chỉ đó chuyển hướng sang nơi khác. Nhập địa chỉ máy chủ Rakazo cuối cùng.",
+  "That address did not respond like a Rakazo server.":
+    "Địa chỉ đó không phản hồi như một máy chủ Rakazo.",
   "The server answered with HTTP {status}.": "Máy chủ trả về HTTP {status}.",
   "Timed out reaching that address.": "Hết thời gian chờ khi kết nối tới địa chỉ đó.",
   "Nothing is listening at that address yet.": "Chưa có dịch vụ nào chạy ở địa chỉ đó.",
@@ -141,8 +146,6 @@ export const VI_MESSAGES: Record<string, string> = {
   "Could not reach that address.": "Không kết nối được địa chỉ đó.",
   "A connection attempt is already running.": "Đang có một lượt kết nối chạy.",
   "Could not open that server. {detail}": "Không mở được máy chủ đó. {detail}",
-  "Could not reconnect to the saved server. {detail}":
-    "Không kết nối lại được máy chủ đã lưu. {detail}",
   "The server page did not become ready.": "Trang của máy chủ chưa sẵn sàng.",
   "Page failed to load.": "Không tải được trang.",
   "Renderer stopped ({reason}).": "Trình hiển thị đã dừng ({reason}).",
@@ -157,8 +160,8 @@ export const VI_MESSAGES: Record<string, string> = {
     "Không lưu được thiết lập. Máy chủ trước đó đã được khôi phục.",
   "Connected, but could not save setup for the next launch. Try Continue again.":
     "Đã kết nối, nhưng không lưu được thiết lập cho lần mở sau. Bấm Tiếp tục lần nữa.",
-  "The app-managed Zeyluna services are not ready. Retry setup.":
-    "Các dịch vụ Zeyluna do ứng dụng quản lý chưa sẵn sàng. Thử thiết lập lại.",
+  "The app-managed Rakazo services are not ready. Retry setup.":
+    "Các dịch vụ Rakazo do ứng dụng quản lý chưa sẵn sàng. Thử thiết lập lại.",
   "Docker is installed, but Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin.":
     "Đã cài Docker nhưng thiếu Docker Compose. Hãy cài Docker Desktop hoặc docker-compose-plugin.",
   "Could not check Docker Compose. Check the output below, then retry.":
@@ -179,10 +182,10 @@ export const VI_MESSAGES: Record<string, string> = {
     "Docker không phản hồi. Khởi động Docker rồi thử lại.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Thiếu Docker Compose. Cài Docker Desktop hoặc docker-compose-plugin rồi thử lại.",
-  "Downloading Zeyluna images failed. Check the output below, then retry.":
-    "Tải image Zeyluna thất bại. Xem kết quả bên dưới rồi thử lại.",
-  "Zeyluna services did not start. Check the output below, then retry.":
-    "Các dịch vụ Zeyluna không khởi động. Xem kết quả bên dưới rồi thử lại.",
+  "Downloading Rakazo images failed. Check the output below, then retry.":
+    "Tải image Rakazo thất bại. Xem kết quả bên dưới rồi thử lại.",
+  "Rakazo services did not start. Check the output below, then retry.":
+    "Các dịch vụ Rakazo không khởi động. Xem kết quả bên dưới rồi thử lại.",
   "The stack started but the web app did not answer. Retry, and check the output below.":
     "Hệ thống đã khởi động nhưng ứng dụng web không phản hồi. Thử lại và xem kết quả bên dưới.",
   "Check that the desktop stack’s .env file is readable and no larger than 4 MiB, then retry.":
@@ -207,27 +210,28 @@ export const VI_MESSAGES: Record<string, string> = {
   "Chat Details": "Chi tiết hội thoại",
   Help: "Trợ giúp",
   "Keyboard Shortcuts": "Phím tắt",
-  "Downloading Zeyluna failed. Check the internet connection, then retry.":
-    "Tải Zeyluna thất bại. Kiểm tra kết nối Internet rồi thử lại.",
+  "Downloading Rakazo failed. Check the internet connection, then retry.":
+    "Tải Rakazo thất bại. Kiểm tra kết nối Internet rồi thử lại.",
   "Could not move your data from Docker. Check the output below, then retry.":
     "Không chuyển được dữ liệu của bạn khỏi Docker. Xem kết quả bên dưới rồi thử lại.",
   "The computer runtime already running is too old. Update or quit it, then retry.":
     "Môi trường chạy máy tính hiện tại đã quá cũ. Cập nhật hoặc tắt nó rồi thử lại.",
-  "Your Zeyluna data is in a different computer runtime. Quit the one running, then retry.":
-    "Dữ liệu Zeyluna của bạn nằm ở môi trường chạy khác. Tắt môi trường đang chạy rồi thử lại.",
-  "Run Zeyluna without Docker?": "Chạy Zeyluna không cần Docker?",
+  "Your Rakazo data is in a different computer runtime. Quit the one running, then retry.":
+    "Dữ liệu Rakazo của bạn nằm ở môi trường chạy khác. Tắt môi trường đang chạy rồi thử lại.",
+  "Run Rakazo without Docker?": "Chạy Rakazo không cần Docker?",
   "Your bots and data move over. Docker is stopped, not removed.":
     "Trợ lý và dữ liệu của bạn sẽ được chuyển sang. Docker chỉ bị dừng, không bị gỡ.",
   Move: "Chuyển",
   "Keep Docker": "Giữ Docker",
+  "Nothing to install.": "Không cần cài gì.",
   "Your data stays on this computer.": "Dữ liệu của bạn nằm trên máy tính này.",
   "Connect to a server you or your team already run.":
     "Kết nối tới máy chủ mà bạn hoặc nhóm bạn đang chạy.",
-  "Zeyluna needs Docker Desktop to run on this computer.":
-    "Zeyluna cần Docker Desktop để chạy trên máy tính này.",
-  "Zeyluna needs Docker to run on this computer.": "Zeyluna cần Docker để chạy trên máy tính này.",
-  "Docker Desktop is a free app that runs Zeyluna in the background. Install it and open it once.":
-    "Docker Desktop là ứng dụng miễn phí chạy Zeyluna ở chế độ nền. Hãy cài và mở nó một lần.",
+  "Rakazo needs Docker Desktop to run on this computer.":
+    "Rakazo cần Docker Desktop để chạy trên máy tính này.",
+  "Rakazo needs Docker to run on this computer.": "Rakazo cần Docker để chạy trên máy tính này.",
+  "Docker Desktop is a free app that runs Rakazo in the background. Install it and open it once.":
+    "Docker Desktop là ứng dụng miễn phí chạy Rakazo ở chế độ nền. Hãy cài và mở nó một lần.",
   "Install Docker Engine and start it.": "Cài Docker Engine và khởi động nó.",
   "Download Docker Desktop": "Tải Docker Desktop",
   "Install Docker": "Cài Docker",
@@ -236,18 +240,18 @@ export const VI_MESSAGES: Record<string, string> = {
   "Starting {app}…": "Đang khởi động {app}…",
   "Docker is installed but not running. Start the Docker service to continue.":
     "Đã cài Docker nhưng chưa chạy. Khởi động dịch vụ Docker để tiếp tục.",
-  "Zeyluna stopped unexpectedly.": "Zeyluna đã dừng đột ngột.",
+  "Rakazo stopped unexpectedly.": "Rakazo đã dừng đột ngột.",
   Reload: "Tải lại",
   "Mac app control": "Điều khiển ứng dụng Mac",
   "Set up Mac app control": "Thiết lập điều khiển ứng dụng Mac",
-  "Commands already work. To use apps, allow Accessibility and Screen Recording for Zeyluna in System Settings, then restart Zeyluna.":
-    "Các lệnh đã dùng được. Để dùng ứng dụng, hãy cấp quyền Trợ năng và Ghi màn hình cho Zeyluna trong Cài đặt hệ thống, rồi khởi động lại Zeyluna.",
+  "Commands already work. To use apps, allow Accessibility and Screen Recording for Rakazo in System Settings, then restart Rakazo.":
+    "Các lệnh đã dùng được. Để dùng ứng dụng, hãy cấp quyền Trợ năng và Ghi màn hình cho Rakazo trong Cài đặt hệ thống, rồi khởi động lại Rakazo.",
   "Open System Settings": "Mở Cài đặt hệ thống",
-  "Restart Zeyluna": "Khởi động lại Zeyluna",
+  "Restart Rakazo": "Khởi động lại Rakazo",
   "Not Now": "Để sau",
-  "Restart Zeyluna to finish setup": "Khởi động lại Zeyluna để hoàn tất thiết lập",
+  "Restart Rakazo to finish setup": "Khởi động lại Rakazo để hoàn tất thiết lập",
   "Keep on Top": "Luôn ở trên cùng",
-  "Open in Zeyluna": "Mở trong Zeyluna",
+  "Open in Rakazo": "Mở trong Rakazo",
   "Uninstall…": "Gỡ cài đặt…",
   "Uninstall {name}?": "Gỡ cài đặt {name}?",
   Uninstall: "Gỡ cài đặt",
@@ -255,4 +259,63 @@ export const VI_MESSAGES: Record<string, string> = {
   "Allow {name} to show notifications?": "Cho phép {name} hiện thông báo?",
   "{name} was removed.": "Đã gỡ {name}.",
   "Move to Trash": "Chuyển vào Thùng rác",
+  "Share calendar names?": "Chia sẻ tên lịch?",
+  "Share reminder list names?": "Chia sẻ tên danh sách lời nhắc?",
+  "Read calendar events?": "Đọc sự kiện lịch?",
+  "Add calendar event?": "Thêm sự kiện lịch?",
+  Add: "Thêm",
+  "All day": "Cả ngày",
+  "Repeats every {interval} day(s)": "Lặp lại mỗi {interval} ngày",
+  "Repeats every {interval} week(s)": "Lặp lại mỗi {interval} tuần",
+  "{count} occurrences": "{count} lần xuất hiện",
+  "Read reminders?": "Đọc lời nhắc?",
+  "Add reminder?": "Thêm lời nhắc?",
+  "Complete reminder?": "Hoàn tất lời nhắc?",
+  Complete: "Hoàn tất",
+  "Search notes?": "Tìm trong ghi chú?",
+  "Read note?": "Đọc ghi chú?",
+  "Add note?": "Thêm ghi chú?",
+  "Read your messages?": "Đọc tin nhắn của bạn?",
+  "All conversations": "Tất cả cuộc trò chuyện",
+  "Send this message?": "Gửi tin nhắn này?",
+  Send: "Gửi",
+  "Search contacts?": "Tìm trong danh bạ?",
+  "Search Mail?": "Tìm trong Mail?",
+  Inbox: "Hộp thư đến",
+  Sent: "Đã gửi",
+  "Read email?": "Đọc email?",
+  "To: {addresses}": "Đến: {addresses}",
+  "Cc: {addresses}": "Cc: {addresses}",
+  "Create email draft?": "Tạo bản nháp email?",
+  Create: "Tạo",
+  "Share your location?": "Chia sẻ vị trí của bạn?",
+  Share: "Chia sẻ",
+  "Can't read this part of the screen.": "Không thể đọc phần này của màn hình.",
+  "Click something to ask about it, or drag to select an area.":
+    "Nhấp vào một mục để hỏi về mục đó hoặc kéo để chọn một vùng.",
+  "Drag the app into the list and turn it on.": "Kéo ứng dụng vào danh sách rồi bật lên.",
+  "Return to Rakazo": "Quay lại Rakazo",
+  "Point and Ask works in other apps. Move Rakazo out of the way.":
+    "“Chỉ và hỏi” hoạt động trong các ứng dụng khác. Hãy di chuyển cửa sổ Rakazo sang một bên.",
+  "Can't tell which window is on top here.": "Không thể biết cửa sổ nào đang ở trên cùng tại đây.",
+  "Password fields can't be picked.": "Không thể chọn trường mật khẩu.",
+  "Picking isn't available on this desktop. Press Enter to ask without picking.":
+    "Không thể chọn trên màn hình nền này. Nhấn Enter để hỏi mà không chọn.",
+  "Point and Ask": "Chỉ và hỏi",
+  "Region of {app}": "Vùng của {app}",
+  Screen: "Màn hình",
+  "Screen region": "Vùng màn hình",
+  "This looks like a password or key, so it can't be picked.":
+    "Đây có vẻ là mật khẩu hoặc khóa nên không thể chọn.",
+  "This window is private, so it can't be picked.":
+    "Cửa sổ này ở chế độ riêng tư nên không thể chọn.",
+  "To pick a region, allow Rakazo in System Settings > Privacy & Security > Screen Recording.":
+    "Để chọn một vùng, hãy cho phép Rakazo trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Ghi màn hình.",
+  "To pick, allow Rakazo in System Settings > Privacy & Security > Accessibility.":
+    "Để chọn, hãy cho phép Rakazo trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Trợ năng.",
+  "Turn on accessibility support to pick.": "Bật hỗ trợ trợ năng để chọn.",
+  "Can’t reach Rakazo Cloud": "Không thể kết nối tới Rakazo Cloud",
+  "Can’t reach {host}": "Không thể kết nối tới {host}",
+  "Reconnecting…": "Đang kết nối lại…",
+  "Switch server": "Đổi máy chủ",
 };

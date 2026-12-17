@@ -14,7 +14,7 @@ const SOURCE = /^(?:apps|packages)\/[^/]+\/.+\.(?:ts|tsx|mts|mjs|js)$/;
 // Tests, declarations and config files; Expo Router screens, whose exports the router reads; and
 // the marketing site, whose modules also serve pages cloned in from a private repository at build.
 const SKIP =
-  /\.(?:test|spec)\.|\.d\.ts$|(?:^|\/)[^/]+\.config\.[a-z]+$|^apps\/mobile\/app\/|^apps\/www\/|^apps\/exact\/|^apps\/zeyluna-skin\//;
+  /\.(?:test|spec)\.|\.d\.ts$|(?:^|\/)[^/]+\.config\.[a-z]+$|^apps\/mobile\/app\/|^apps\/www\/|^apps\/exact\//;
 const EXPORT =
   /^export\s+(?:declare\s+)?(?:async\s+)?(?:abstract\s+)?(?:function\*?|const|let|var|class|type|interface|enum)\s+([A-Za-z_$][\w$]*)/gm;
 const IDENTIFIER = /[A-Za-z_$][\w$]*/g;
@@ -31,12 +31,7 @@ function trackedFiles(root) {
     maxBuffer: 1 << 28,
   })
     .split("\0")
-    .filter(
-      (file) =>
-        TEXT.test(file) &&
-        !file.startsWith("apps/zeyluna-skin/") &&
-        path.join(root, file) !== baselinePath,
-    );
+    .filter((file) => TEXT.test(file) && path.join(root, file) !== baselinePath);
 }
 
 function read(root, file) {

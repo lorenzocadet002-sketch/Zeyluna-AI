@@ -1,18 +1,18 @@
 import path from "node:path";
-import type { ComputerFile, MediaSourceImage } from "@zeyluna/adapter-kit";
+import type { ComputerFile, MediaSourceImage } from "@rakazo/adapter-kit";
 import {
   isSandboxProviderOutage,
   SandboxFileTooLargeError,
   SandboxProviderAccountError,
   SecretStoreUnavailableError,
-} from "@zeyluna/adapter-kit";
-import type { MessageBlock } from "@zeyluna/contracts";
+} from "@rakazo/adapter-kit";
+import type { MessageBlock } from "@rakazo/contracts";
 import {
   ATTACHMENT_MAX_BYTES,
   isAttachmentImageMimeType,
   ProductItemSchema,
   ProductsInputSchema,
-} from "@zeyluna/contracts";
+} from "@rakazo/contracts";
 import {
   attachmentComputerPath,
   BACKGROUND_HELPER_TRIGGER,
@@ -26,11 +26,11 @@ import {
   redactSecrets,
   selectableMessageText,
   stripDirectionalControls,
-} from "@zeyluna/core";
-import { messageReplyPreview } from "@zeyluna/core/message-quote";
-import type { Artifact, Prisma } from "@zeyluna/db";
-import { loadRunSourceAttachmentMessages, storedMessageBlocks } from "@zeyluna/db";
-import { bestEffort, getLogger } from "@zeyluna/logging";
+} from "@rakazo/core";
+import { messageReplyPreview } from "@rakazo/core/message-quote";
+import type { Artifact, Prisma } from "@rakazo/db";
+import { loadRunSourceAttachmentMessages, storedMessageBlocks } from "@rakazo/db";
+import { bestEffort, getLogger } from "@rakazo/logging";
 import { z } from "zod";
 import {
   resolveDuplicateEffectGate,
@@ -137,7 +137,7 @@ async function savedJobSource(
   if (!record) return null;
   const deps = { ...ctx.deps, mediaGeneration: ctx.providers.mediaGeneration };
   return async () => {
-    const provider = await mediaVideoProviderForSource(deps, run.userId, record);
+    const provider = await mediaVideoProviderForSource(deps, run, record);
     return provider && { record, provider };
   };
 }
@@ -353,7 +353,7 @@ async function mediaToolResult(ctx: RunContext, call: ToolCall, recoverOnly: boo
   try {
     source = await (
       saved ?? (name === "generate_image" ? ctx.providers.media.image : ctx.providers.media.video)
-    )?.();
+    )?.(context.signal);
   } catch (error) {
     if (!(error instanceof SecretStoreUnavailableError)) throw error;
     getLogger().warn("media.connection_secret_unavailable", { "run.id": run.id, error });

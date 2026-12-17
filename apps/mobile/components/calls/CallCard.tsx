@@ -1,7 +1,7 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { accountDisplay } from "@zeyluna/core";
-import { typeScale } from "@zeyluna/ui-tokens";
+import { accountDisplay } from "@rakazo/core";
+import { typeScale } from "@rakazo/ui-tokens";
 import { useQuery } from "@tanstack/react-query";
 import { AudioModule } from "expo-audio";
 import { useKeepAwake } from "expo-keep-awake";
@@ -32,7 +32,7 @@ const START_ATTEMPTS = 20;
 
 /** Fallback until the native call service owns the call. */
 function KeepCallAwake() {
-  useKeepAwake("zeyluna-call");
+  useKeepAwake("rakazo-call");
   return null;
 }
 

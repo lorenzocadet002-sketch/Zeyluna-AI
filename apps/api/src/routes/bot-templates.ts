@@ -1,4 +1,4 @@
-import { deploymentModelChangesScope } from "@zeyluna/db";
+import { deploymentModelChangesScope } from "@rakazo/db";
 import { managedAppCatalog } from "../account/onboarding.js";
 import { requireAdmin } from "../auth/admins.js";
 import {

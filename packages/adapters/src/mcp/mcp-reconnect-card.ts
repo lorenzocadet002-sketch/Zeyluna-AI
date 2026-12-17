@@ -1,15 +1,15 @@
-import type { MessageBlock } from "@zeyluna/contracts";
-import { McpTransportSchema } from "@zeyluna/contracts";
-import type { McpServer, PrismaClient, ThreadEvents } from "@zeyluna/db";
+import type { MessageBlock } from "@rakazo/contracts";
+import { McpTransportSchema } from "@rakazo/contracts";
+import type { McpServer, PrismaClient, ThreadEvents } from "@rakazo/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
   otherMembersRuns,
   readMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@zeyluna/db";
-import { bestEffort } from "@zeyluna/logging";
-import { McpReauthorizationRequiredError } from "./mcp-oauth-errors.js";
+} from "@rakazo/db";
+import { bestEffort } from "@rakazo/logging";
+import { McpReauthorizationRequiredError } from "./oauth/mcp-oauth-errors.js";
 
 const RECENT_MESSAGES = 50;
 

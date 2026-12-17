@@ -5,8 +5,8 @@ import type {
   ConnectorProvider,
   ConnectorTool,
   ManagedConnectorProvider,
-} from "@zeyluna/adapter-kit";
-import { getLogger } from "@zeyluna/logging";
+} from "@rakazo/adapter-kit";
+import { getLogger } from "@rakazo/logging";
 import type { ComposioProvider } from "../providers/integration/composio/composio-connector.js";
 import { sanitizeIntegrationError } from "../providers/integration/composio/composio-connector.js";
 
@@ -78,6 +78,7 @@ export class ConnectorRegistry implements ConnectorProvider {
         used.add(name);
         discovered.push({
           ...tool,
+          ...(name !== tool.name ? { providerName: tool.name } : {}),
           name,
           route: tool.route ?? { connectorId, toolName: tool.name },
         });

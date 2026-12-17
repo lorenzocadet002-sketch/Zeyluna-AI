@@ -3,8 +3,8 @@ import type {
   BotTemplateShare,
   BotTemplateShareStatus,
   ReviewBotTemplateShare,
-} from "@zeyluna/contracts";
-import { followStream } from "@zeyluna/core";
+} from "@rakazo/contracts";
+import { followStream } from "@rakazo/core";
 import {
   Button,
   Dialog,
@@ -20,7 +20,7 @@ import {
   TabsTrigger,
   Textarea,
   toast,
-} from "@zeyluna/ui-web";
+} from "@rakazo/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";

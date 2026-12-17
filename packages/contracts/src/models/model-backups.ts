@@ -183,7 +183,7 @@ export function connectedBackupOptions(
         ...option(entry),
         label: entry.offeringLabel ?? entry.label,
         creditOfferingId: entry.creditOfferingId,
-        connectionName: "Zeyluna credits",
+        connectionName: "Rakazo credits",
       });
     }
     if (owners.length === 0) {

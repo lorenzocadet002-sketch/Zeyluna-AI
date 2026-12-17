@@ -14,7 +14,7 @@ import {
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { AgentHomeStore } from "@zeyluna/adapter-kit";
+import type { AgentHomeStore } from "@rakazo/adapter-kit";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { LocalAgentHomeStore, removeAgentHome } from "./home.js";
 
@@ -71,7 +71,7 @@ afterEach(async () => {
 });
 
 async function fixture() {
-  const root = await mkdtemp(path.join(tmpdir(), "zeyluna-home-"));
+  const root = await mkdtemp(path.join(tmpdir(), "rakazo-home-"));
   dirs.push(root);
   const store = new LocalAgentHomeStore(root);
   const home = store.pathFor("bot-1");
@@ -291,6 +291,23 @@ describe("LocalAgentHomeStore path containment", () => {
       files.push(file.path);
     }
     expect(files.sort()).toEqual(["project/.gitignore", "project/ignore.txt"]);
+  });
+
+  it("checks the remaining allowance before each workspace file", async () => {
+    const { store, home } = await fixture();
+    await writeFile(path.join(home, "a.txt"), "1234");
+    await writeFile(path.join(home, "b.txt"), "1234");
+    let remaining = 6;
+    const onOversizedFile = vi.fn();
+    for await (const file of store.exportHome("bot-1", context, {
+      get maxFileBytes() {
+        return remaining;
+      },
+      onOversizedFile,
+    }))
+      remaining -= file.content.length;
+    expect(remaining).toBe(2);
+    expect(onOversizedFile).toHaveBeenCalledExactlyOnceWith(4);
   });
 
   it("exports only workspace files at or below the requested byte limit", async () => {

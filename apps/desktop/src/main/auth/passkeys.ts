@@ -1,11 +1,12 @@
 import path from "node:path";
+import { RAKAZO_CLOUD_URL } from "../setup/setup-config.js";
 
 /**
  * The only relying party a build is associated with (`webcredentials:` entitlement). The bundler
- * inlines `ZEYLUNA_PASSKEY_RP_ID`, so the app and its entitlements must be built with the same value.
- * No hosted domain is assumed: without the variable, the build has no passkey association.
+ * inlines `RAKAZO_PASSKEY_RP_ID`, so the app and its entitlements must be built with the same value.
  */
-export const PASSKEY_RP_ID = process.env.ZEYLUNA_PASSKEY_RP_ID?.trim().toLowerCase() || "";
+export const PASSKEY_RP_ID =
+  process.env.RAKAZO_PASSKEY_RP_ID?.trim().toLowerCase() || new URL(RAKAZO_CLOUD_URL).hostname;
 
 /**
  * Relying parties whose passkeys this build can use through the system passkey sheet. The
@@ -18,7 +19,7 @@ export function associatedPasskeyRpIds(input: {
   resourcesPath: string;
   exists: (file: string) => boolean;
 }): string[] {
-  if (input.platform !== "darwin" || !input.packaged || PASSKEY_RP_ID === "") return [];
+  if (input.platform !== "darwin" || !input.packaged) return [];
   const profile = path.join(input.resourcesPath, "..", "embedded.provisionprofile");
   return input.exists(profile) ? [PASSKEY_RP_ID] : [];
 }
@@ -36,13 +37,12 @@ export function passkeyEntitlements(
   base: string,
   teamId: string,
   bundleId: string,
-  options: { developerMode?: boolean; rpId?: string } = {},
+  options: { developerMode?: boolean; push?: "development" | "production" } = {},
 ): string {
-  const rpId = options.rpId ?? PASSKEY_RP_ID;
   if (!TEAM_ID.test(teamId))
     throw new Error("Apple Team ID must be 10 uppercase letters or digits");
   if (!BUNDLE_ID.test(bundleId)) throw new Error("Invalid bundle identifier");
-  if (!DOMAIN.test(rpId)) throw new Error("ZEYLUNA_PASSKEY_RP_ID must be a domain name");
+  if (!DOMAIN.test(PASSKEY_RP_ID)) throw new Error("RAKAZO_PASSKEY_RP_ID must be a domain name");
   const end = base.lastIndexOf("</dict>");
   if (end === -1 || base.includes("com.apple.developer.associated-domains")) {
     throw new Error("Unexpected base entitlements");
@@ -53,11 +53,19 @@ export function passkeyEntitlements(
     `    <string>${teamId}.${bundleId}</string>`,
     "    <key>com.apple.developer.associated-domains</key>",
     "    <array>",
-    `      <string>webcredentials:${rpId}${options.developerMode ? "?mode=developer" : ""}</string>`,
+    `      <string>webcredentials:${PASSKEY_RP_ID}${options.developerMode ? "?mode=developer" : ""}</string>`,
     "    </array>",
   ];
   if (options.developerMode) {
     entries.push("    <key>com.apple.security.get-task-allow</key>", "    <true/>");
+  }
+  if (options.push) {
+    // It must match the signing: development profiles grant only "development" (sandbox tokens).
+    entries.push(
+      "    <!-- Notifications while closed (RAKAZO_DESKTOP_PUSH); the profile must allow Push. -->",
+      "    <key>com.apple.developer.aps-environment</key>",
+      `    <string>${options.push}</string>`,
+    );
   }
   return `${base.slice(0, end).trimEnd()}\n${entries.join("\n")}\n  ${base.slice(end)}`;
 }

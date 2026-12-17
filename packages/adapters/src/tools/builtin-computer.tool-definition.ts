@@ -1,5 +1,5 @@
-import type { ConnectorTool } from "@zeyluna/adapter-kit";
-import { PURCHASE_CARD_FIELDS } from "@zeyluna/contracts";
+import type { ConnectorTool } from "@rakazo/adapter-kit";
+import { PURCHASE_CARD_FIELDS } from "@rakazo/contracts";
 import { BROWSER_ACT_KINDS } from "../browser/browser-tools.js";
 
 const attachFileTool = {
@@ -19,7 +19,7 @@ const attachFileTool = {
 
 export const attachFileWithScreenshot: ConnectorTool = {
   ...attachFileTool,
-  description: `${attachFileTool.description} To attach a fresh screenshot of this bot's full display to the current Zeyluna chat, set screenshot to true and omit path. Only do this if the user requests it or needs to see the screen to complete their task. Everyone with access to the attachment can see everything captured, so check that the screen is safe to share.`,
+  description: `${attachFileTool.description} To attach a fresh screenshot of this bot's full display to the current Rakazo chat, set screenshot to true and omit path. Only do this if the user requests it or needs to see the screen to complete their task. Everyone with access to the attachment can see everything captured, so check that the screen is safe to share.`,
   inputSchema: {
     ...attachFileTool.inputSchema,
     properties: {
@@ -399,7 +399,7 @@ export const computerTools: ConnectorTool[] = [
   {
     name: "connect_app",
     description:
-      "Show an inline card to connect an app in this chat when you need an unconnected app or the user asks to connect one. Then wait for the user instead of directing them elsewhere.",
+      "Show a card here to connect an app, retry sign-in or add another account, then wait for the user. A saved connection does not prove access.",
     inputSchema: {
       type: "object",
       properties: { app: { type: "string", minLength: 1, maxLength: 100 } },

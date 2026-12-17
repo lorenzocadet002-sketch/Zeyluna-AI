@@ -1,11 +1,11 @@
-import type { AgentSkillCatalogEntry } from "@zeyluna/contracts";
+import type { AgentSkillCatalogEntry } from "@rakazo/contracts";
 import type {
   ComposerMention,
   ComposerMentionBinding,
   ComposerMentionQuery,
   ComposerMentionRange,
   SlashActionId,
-} from "@zeyluna/core";
+} from "@rakazo/core";
 import {
   bindComposerMention,
   clampMentionHighlightIndex,
@@ -15,7 +15,7 @@ import {
   filterComposerMentionTargets,
   mentionChipKey,
   removeComposerSlashQuery,
-} from "@zeyluna/core";
+} from "@rakazo/core";
 import type { RefObject } from "react";
 import { useEffect, useId, useMemo, useState } from "react";
 import { slashActionLabel } from "./composer-mentions";
@@ -149,7 +149,7 @@ export function useComposerTriggers({
   const mentionOptions = useMemo(() => {
     if (mentionQuery === null || !mentionTargets?.length) return [];
     // Same matching as the mobile picker, so `everyone` also answers to @all and @所有人.
-    return filterComposerMentionTargets(mentionTargets, mentionQuery).slice(0, 10);
+    return filterComposerMentionTargets(mentionTargets, mentionQuery);
   }, [mentionQuery, mentionTargets]);
 
   useEffect(() => {

@@ -7,7 +7,7 @@ export interface MessagingCapabilities {
   /** Sends image and file attachments. Absent means replies go out as text only. */
   files?: boolean;
   /**
-   * Keeps unsolicited DMs (bot-to-bot notices, connection invites/confirmations) in Zeyluna,
+   * Keeps unsolicited DMs (bot-to-bot notices, connection invites/confirmations) in Rakazo,
    * sending only replies to customer-initiated turns.
    */
   replyOnly?: boolean;
@@ -122,6 +122,8 @@ export interface MessagingInboundMessage {
   installationId?: string;
   installationSpaceId?: string;
   installationBotId?: string;
+  /** Present on user-owned personal connections; limits linking and intake to that owner. */
+  installationUserId?: string;
   /** Stable conversation key within the workspace (channel id, DM key, …). */
   conversationKey?: string;
   /** How this message should engage the team-chat bot. */

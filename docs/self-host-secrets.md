@@ -13,12 +13,12 @@ overwrite an existing `.env` without an explicit backup and operator consent.**
 | Key                        | Installer fill         | Role                                                                          |
 | -------------------------- | ---------------------- | ----------------------------------------------------------------------------- |
 | `POSTGRES_PASSWORD`        | `openssl rand -hex 16` | Postgres owner password inside Compose (migrations)                           |
-| `POSTGRES_APP_PASSWORD`    | `openssl rand -hex 16` | Password of the app's `zeyluna_app` login, which row-level security applies to |
+| `POSTGRES_APP_PASSWORD`    | `openssl rand -hex 16` | Password of the app's `rakazo_app` login, which row-level security applies to |
 | `BETTER_AUTH_SECRET`       | `openssl rand -hex 32` | Auth/session signing                                                          |
 | `ENCRYPTION_KEY`           | `openssl rand -hex 32` | Encrypts stored credentials at rest                                           |
 | `SCREEN_PROXY_SECRET`      | `openssl rand -hex 32` | Signs short-lived `/novnc/*` screen capabilities                              |
 | `SANDBOX_SUPERVISOR_TOKEN` | `openssl rand -hex 32` | API ↔ sandbox supervisor auth                                                 |
-| `ZEYLUNA_UPDATER_TOKEN`     | `openssl rand -hex 32` | Dedicated updater credential; unused until the updater profile is enabled     |
+| `RAKAZO_UPDATER_TOKEN`     | `openssl rand -hex 32` | Dedicated updater credential; unused until the updater profile is enabled     |
 
 Re-runs **preserve** an existing `.env` (they do not rotate secrets); they only append
 `POSTGRES_APP_PASSWORD` when an older `.env` lacks it. Empty
@@ -40,7 +40,7 @@ interpolates it into `DATABASE_URL` the same way the images stack does. Hex from
 `openssl rand` is safe; characters such as `@ : / ? # %` are not.
 
 Existing source-checkout `pgdata` volumes keep the user, password, and database
-from first init (often the former hardcoded `zeyluna` / `zeyluna`). Keep those
+from first init (often the former hardcoded `rakazo` / `rakazo`). Keep those
 values in `.env`, or change them in place with `ALTER ROLE` / rename. Recreate
 the volume only after a backup (or when the data is disposable);
 `docker compose down -v` deletes all Postgres state.
@@ -59,7 +59,7 @@ secret into multiple keys):
 - `ENCRYPTION_KEY`
 - `SCREEN_PROXY_SECRET`
 - `SANDBOX_SUPERVISOR_TOKEN`
-- `ZEYLUNA_UPDATER_TOKEN` (only if the updater profile is enabled; ≥32 chars,
+- `RAKAZO_UPDATER_TOKEN` (only if the updater profile is enabled; ≥32 chars,
   also distinct from the four above)
 
 Rotating `ENCRYPTION_KEY` after credentials were stored makes old ciphertext
@@ -84,7 +84,7 @@ From `.env.images.example` (images installer). Leave blank if unused:
 | Key(s)                                                                    | When needed                                                                                         |
 | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `OPENROUTER_API_KEY`                                                      | Deployment-wide OpenRouter models                                                                   |
-| `TYPESAFE_API_KEY`                                                        | Optional TypeSafe Jev Auto Review verifier (`ZEYLUNA_AUTO_REVIEW_PROVIDER=jev`)                      |
+| `TYPESAFE_API_KEY`                                                        | Optional TypeSafe Jev Auto Review verifier (`RAKAZO_AUTO_REVIEW_PROVIDER=jev`)                      |
 | `COMPOSIO_API_KEY`                                                        | Composio managed catalog                                                                            |
 | `DIGITALOCEAN_ACTION_GATEWAY_TOKEN`                                       | DigitalOcean Action Gateway managed catalog                                                         |
 | `MCP_OAUTH_DEFAULT_CLIENTS`                                               | Fallback for the MCP OAuth clients set in Admin → Server defaults (holds secrets)                   |
@@ -96,6 +96,7 @@ From `.env.images.example` (images installer). Leave blank if unused:
 
 Optional `APNS_VOIP_KEY_ID`, `APNS_VOIP_TEAM_ID`, and `APNS_VOIP_PRIVATE_KEY` enable
 [iOS VoIP ringing](./self-host-clients.md#mobile-incoming-calls). Keep the `.p8` contents in the secret manager.
+The same key also signs [desktop notifications while the app is closed](./self-host-clients.md#desktop-notifications-while-the-app-is-closed).
 
 Blank optional keys are normal for a minimal published-images boot. Pipedream
 Connect keys appear only in source/Compose `.env.example`, not the images

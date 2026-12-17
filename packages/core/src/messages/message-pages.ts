@@ -1,4 +1,4 @@
-import type { MessageBlock } from "@zeyluna/contracts";
+import type { MessageBlock } from "@rakazo/contracts";
 
 interface MessageIdentity {
   id: string;
@@ -290,7 +290,7 @@ function mergeMessagesBySeq<T extends MessageIdentity>(
   ];
 }
 
-function historyConnects(
+export function historyConnects(
   previous: readonly MessageIdentity[],
   recent: readonly MessageIdentity[],
 ): boolean {

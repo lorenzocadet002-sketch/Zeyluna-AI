@@ -2,22 +2,22 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: zeyluna-bootstrap
+  name: rakazo-bootstrap
   labels:
-    zeyluna.example/phase: bootstrap
-  namespace: zeyluna
+    rakazo.example/phase: bootstrap
+  namespace: rakazo
 spec:
   backoffLimit: 1
   template:
     metadata:
       labels:
-        app: zeyluna-bootstrap
+        app: rakazo-bootstrap
     spec:
       restartPolicy: Never
       automountServiceAccountToken: false
       containers:
         - name: bootstrap
-          image: ghcr.io/lorenzocadet002-sketch/zeyluna-ai/app@sha256:cec37eeb8230131ebf3e8aaf752e09439558d05e3581c6990734e8b4b515adeb
+          image: ghcr.io/elie222/rakazo/app@sha256:005b1c1f0aa8db3d3b4ced2be1f3d3b17d19a93538820b40eddf3d320cb1ed62
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -41,26 +41,26 @@ spec:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: DATABASE_URL
             - name: ENCRYPTION_KEY
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: ENCRYPTION_KEY
             - name: BETTER_AUTH_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: BETTER_AUTH_SECRET
             - name: OWNER_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: OWNER_PASSWORD
           envFrom:
             - configMapRef:
-                name: zeyluna-config
+                name: rakazo-config
           command:
             - node
             - dist/cli/bootstrap-owner.js

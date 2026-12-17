@@ -2,10 +2,10 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: zeyluna-default-deny
+  name: rakazo-default-deny
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   podSelector: {}
   policyTypes:
@@ -15,10 +15,10 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: zeyluna-computers
+  name: rakazo-computers
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna-sandboxes
+    rakazo.example/phase: foundation
+  namespace: rakazo-sandboxes
 spec:
   podSelector: {}
   policyTypes:
@@ -28,22 +28,22 @@ spec:
     - from:
         - namespaceSelector:
             matchLabels:
-              kubernetes.io/metadata.name: zeyluna
+              kubernetes.io/metadata.name: rakazo
           podSelector:
             matchLabels:
-              app: zeyluna-api
+              app: rakazo-api
         - namespaceSelector:
             matchLabels:
-              kubernetes.io/metadata.name: zeyluna
+              kubernetes.io/metadata.name: rakazo
           podSelector:
             matchLabels:
-              app: zeyluna-worker
+              app: rakazo-worker
         - namespaceSelector:
             matchLabels:
-              kubernetes.io/metadata.name: zeyluna
+              kubernetes.io/metadata.name: rakazo
           podSelector:
             matchLabels:
-              app: zeyluna-web
+              app: rakazo-web
       ports:
         - port: 6080
           protocol: TCP
@@ -89,14 +89,14 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: zeyluna-postgres
+  name: rakazo-postgres
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   podSelector:
     matchLabels:
-      app: zeyluna-postgres
+      app: rakazo-postgres
   policyTypes:
     - Ingress
     - Egress
@@ -104,16 +104,16 @@ spec:
     - from:
         - podSelector:
             matchLabels:
-              app: zeyluna-api
+              app: rakazo-api
         - podSelector:
             matchLabels:
-              app: zeyluna-worker
+              app: rakazo-worker
         - podSelector:
             matchLabels:
-              app: zeyluna-migrate
+              app: rakazo-migrate
         - podSelector:
             matchLabels:
-              app: zeyluna-bootstrap
+              app: rakazo-bootstrap
       ports:
         - port: 5432
   egress: []
@@ -121,14 +121,14 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: zeyluna-web
+  name: rakazo-web
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   podSelector:
     matchLabels:
-      app: zeyluna-web
+      app: rakazo-web
   policyTypes:
     - Ingress
     - Egress
@@ -158,13 +158,13 @@ spec:
     - to:
         - podSelector:
             matchLabels:
-              app: zeyluna-api
+              app: rakazo-api
       ports:
         - port: 3100
     - to:
         - namespaceSelector:
             matchLabels:
-              kubernetes.io/metadata.name: zeyluna-sandboxes
+              kubernetes.io/metadata.name: rakazo-sandboxes
       ports:
         - port: 6080
           protocol: TCP
@@ -175,14 +175,14 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: zeyluna-api
+  name: rakazo-api
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   podSelector:
     matchLabels:
-      app: zeyluna-api
+      app: rakazo-api
   policyTypes:
     - Ingress
     - Egress
@@ -190,10 +190,10 @@ spec:
     - from:
         - podSelector:
             matchLabels:
-              app: zeyluna-web
+              app: rakazo-web
         - podSelector:
             matchLabels:
-              app: zeyluna-worker
+              app: rakazo-worker
       ports:
         - port: 3100
   egress:
@@ -212,19 +212,19 @@ spec:
     - to:
         - podSelector:
             matchLabels:
-              app: zeyluna-postgres
+              app: rakazo-postgres
       ports:
         - port: 5432
     - to:
         - podSelector:
             matchLabels:
-              app: zeyluna-api
+              app: rakazo-api
       ports:
         - port: 3100
     - to:
         - namespaceSelector:
             matchLabels:
-              kubernetes.io/metadata.name: zeyluna-sandboxes
+              kubernetes.io/metadata.name: rakazo-sandboxes
       ports:
         - port: 6080
           protocol: TCP
@@ -260,14 +260,14 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: zeyluna-worker
+  name: rakazo-worker
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   podSelector:
     matchLabels:
-      app: zeyluna-worker
+      app: rakazo-worker
   policyTypes:
     - Ingress
     - Egress
@@ -288,19 +288,19 @@ spec:
     - to:
         - podSelector:
             matchLabels:
-              app: zeyluna-postgres
+              app: rakazo-postgres
       ports:
         - port: 5432
     - to:
         - podSelector:
             matchLabels:
-              app: zeyluna-api
+              app: rakazo-api
       ports:
         - port: 3100
     - to:
         - namespaceSelector:
             matchLabels:
-              kubernetes.io/metadata.name: zeyluna-sandboxes
+              kubernetes.io/metadata.name: rakazo-sandboxes
       ports:
         - port: 6080
           protocol: TCP
@@ -336,14 +336,14 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: zeyluna-migrate
+  name: rakazo-migrate
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   podSelector:
     matchLabels:
-      app: zeyluna-migrate
+      app: rakazo-migrate
   policyTypes:
     - Ingress
     - Egress
@@ -364,21 +364,21 @@ spec:
     - to:
         - podSelector:
             matchLabels:
-              app: zeyluna-postgres
+              app: rakazo-postgres
       ports:
         - port: 5432
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: zeyluna-bootstrap
+  name: rakazo-bootstrap
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   podSelector:
     matchLabels:
-      app: zeyluna-bootstrap
+      app: rakazo-bootstrap
   policyTypes:
     - Ingress
     - Egress
@@ -399,6 +399,6 @@ spec:
     - to:
         - podSelector:
             matchLabels:
-              app: zeyluna-postgres
+              app: rakazo-postgres
       ports:
         - port: 5432

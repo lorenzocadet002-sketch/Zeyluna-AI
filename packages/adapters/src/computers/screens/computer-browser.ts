@@ -15,9 +15,9 @@ import type {
   PageBrowserCommand,
   PageBrowserResult,
   SandboxProvider,
-} from "@zeyluna/adapter-kit";
-import { SandboxRequestRejectedError } from "@zeyluna/adapter-kit";
-import { getLogger } from "@zeyluna/logging";
+} from "@rakazo/adapter-kit";
+import { SandboxRequestRejectedError } from "@rakazo/adapter-kit";
+import { getLogger } from "@rakazo/logging";
 import type { FakeBrowserProviderOptions } from "../../browser/fake-browser.js";
 import { FakeBrowserProvider } from "../../browser/fake-browser.js";
 import { PAGE_BROWSER_TIMED_OUT } from "./computer-screens.js";
@@ -63,7 +63,7 @@ export type LivePageBrowserDriver = (
  *
  * Fake computers (and the fake sandbox) use the in-process DOM session.
  * Real computers drive the live Chrome already on the graphical display via
- * CDP (`zeyluna-page-browser`). If that path cannot operate, return
+ * CDP (`rakazo-page-browser`). If that path cannot operate, return
  * `fallback: "computer_act"` — never report success against a detached DOM.
  */
 export class ComputerBrowserProvider implements BrowserProvider {

@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@zeyluna/chat-ui/web";
-import type { Bot, Ticket, TicketListScope, TicketPriority, TicketStatus } from "@zeyluna/contracts";
+import { ChatMarkdown } from "@rakazo/chat-ui/web";
+import type { Bot, Ticket, TicketListScope, TicketPriority, TicketStatus } from "@rakazo/contracts";
 import {
   TICKET_COMMENT_MAX_LENGTH,
   TICKET_DESCRIPTION_MAX_LENGTH,
@@ -8,9 +8,9 @@ import {
   TICKET_STATUSES,
   TICKET_TITLE_MAX_LENGTH,
   ticketInScope,
-} from "@zeyluna/contracts";
-import { followStream } from "@zeyluna/core";
-import { writeSaved } from "@zeyluna/core/query";
+} from "@rakazo/contracts";
+import { followStream } from "@rakazo/core";
+import { writeSaved } from "@rakazo/core/query";
 import {
   Button,
   buttonVariants,
@@ -31,7 +31,7 @@ import {
   Spinner,
   Textarea,
   toast,
-} from "@zeyluna/ui-web";
+} from "@rakazo/ui-web";
 import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, MessageCircle, Plus, SquareKanban } from "lucide-react";
 import { useEffect, useId, useState } from "react";
@@ -403,7 +403,7 @@ function TicketDialog({
         if (!open) onClose();
       }}
     >
-      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-[min(42rem,calc(100%_-_2rem))] sm:px-8">
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl pointer-fine:max-h-[calc(100%-5rem)] sm:max-w-[min(42rem,calc(100%_-_2rem))] sm:px-8">
         <DialogHeader>
           <DialogTitle>{ticket?.title ?? t`New task`}</DialogTitle>
         </DialogHeader>

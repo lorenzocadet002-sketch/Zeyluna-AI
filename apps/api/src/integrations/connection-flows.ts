@@ -3,9 +3,9 @@ import type {
   AdapterContext,
   BackgroundJobPayloads,
   ManagedConnectorProvider,
-} from "@zeyluna/adapter-kit";
-import { ConnectorAuthUnavailableError, connectionCleanupJob } from "@zeyluna/adapter-kit";
-import type { ConnectionOwner } from "@zeyluna/adapters";
+} from "@rakazo/adapter-kit";
+import { ConnectorAuthUnavailableError, connectionCleanupJob } from "@rakazo/adapter-kit";
+import type { ConnectionOwner } from "@rakazo/adapters";
 import {
   advisoryLock,
   authorizationInUse,
@@ -24,18 +24,18 @@ import {
   providerScopeKey,
   readHostedSignIn,
   settleRevokedHostedSignIn,
-} from "@zeyluna/adapters";
-import type { Actor } from "@zeyluna/contracts";
-import { spaceToolKey } from "@zeyluna/contracts";
+} from "@rakazo/adapters";
+import type { Actor } from "@rakazo/contracts";
+import { spaceToolKey } from "@rakazo/contracts";
 import {
   ClientError,
   connectionLabelFrom,
   isAbortError,
   isTimeoutError,
   matchFeaturedConnectorId,
-} from "@zeyluna/core";
-import { normalizedHttpUrl } from "@zeyluna/core/egress";
-import type { Prisma } from "@zeyluna/db";
+} from "@rakazo/core";
+import { normalizedHttpUrl } from "@rakazo/core/egress";
+import type { Prisma } from "@rakazo/db";
 import {
   allowConnectedTool,
   assertToolAllowed,
@@ -44,8 +44,8 @@ import {
   ProviderTransactionBusyError,
   recordSecurityEvent,
   runAsSystem,
-} from "@zeyluna/db";
-import { getLogger } from "@zeyluna/logging";
+} from "@rakazo/db";
+import { getLogger } from "@rakazo/logging";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
 import type { RouterDeps } from "../router.js";
 import {

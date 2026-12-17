@@ -11,9 +11,9 @@ import type {
   VoiceTranscribeRequest,
   VoiceUsage,
   VoiceVerifyResult,
-} from "@zeyluna/adapter-kit";
-import { VoiceAccountError } from "@zeyluna/adapter-kit";
-import { deadlineSignal } from "@zeyluna/core";
+} from "@rakazo/adapter-kit";
+import { VoiceAccountError } from "@rakazo/adapter-kit";
+import { deadlineSignal } from "@rakazo/core";
 import {
   readVoiceAudio,
   readVoiceJson,

@@ -3,7 +3,7 @@ export const NL_MESSAGES: Record<string, string> = {
   "Check for Updates…": "Zoek naar updates…",
   "Computer Access…": "Computertoegang…",
   "Revoke Local Computer Access": "Toegang tot lokale computer intrekken",
-  "Change Zeyluna Server…": "Zeyluna-server wijzigen…",
+  "Change Rakazo Server…": "Rakazo-server wijzigen…",
   "Switch Server": "Server wisselen",
   "Open Server in New Window": "Server in nieuw venster openen",
   "Add Server…": "Server toevoegen…",
@@ -11,7 +11,7 @@ export const NL_MESSAGES: Record<string, string> = {
   "Hide Others": "Verberg andere",
   "Show All": "Toon alles",
   "Quick Ask": "Snel iets vragen",
-  "Open Zeyluna": "Zeyluna openen",
+  "Open Rakazo": "Rakazo openen",
   "Recent Bots": "Recente bots",
   "{name}, unread": "{name}, ongelezen",
   "1 unread chat": "1 ongelezen chat",
@@ -48,13 +48,13 @@ export const NL_MESSAGES: Record<string, string> = {
   "Checking for Updates…": "Zoeken naar updates…",
   "Downloading Update…": "Update downloaden…",
   "Restart to Update…": "Herstart om bij te werken…",
-  "Downloading Zeyluna {version}…": "Zeyluna {version} downloaden…",
-  "Zeyluna {version} is ready to install.": "Zeyluna {version} is klaar om te installeren.",
+  "Downloading Rakazo {version}…": "Rakazo {version} downloaden…",
+  "Rakazo {version} is ready to install.": "Rakazo {version} is klaar om te installeren.",
   Restart: "Herstart",
   Later: "Later",
   "Could not install the update.": "De update kon niet worden geïnstalleerd.",
   "Could not check for updates.": "Er kon niet worden gezocht naar updates.",
-  "Zeyluna is up to date.": "Zeyluna is up-to-date.",
+  "Rakazo is up to date.": "Rakazo is up-to-date.",
   "Version {version}": "Versie {version}",
   "Automatic updates are turned off for this install.":
     "Automatische updates zijn uitgeschakeld voor deze installatie.",
@@ -62,14 +62,19 @@ export const NL_MESSAGES: Record<string, string> = {
     "Automatische updates werken alleen in een geïnstalleerde versie.",
   "No desktop releases are published for this build yet.":
     "Er zijn nog geen desktopversies gepubliceerd voor deze build.",
-  "Move Zeyluna to Applications to install updates.":
-    "Verplaats Zeyluna naar Apps om updates te installeren.",
+  "Move Rakazo to Applications to install updates.":
+    "Verplaats Rakazo naar Apps om updates te installeren.",
   "Free up disk space to install updates.": "Maak schijfruimte vrij om updates te installeren.",
-  "This update could not be verified. Reinstall Zeyluna from a trusted download.":
-    "Deze update kon niet worden geverifieerd. Installeer Zeyluna opnieuw vanaf een vertrouwde download.",
+  "This update could not be verified. Reinstall Rakazo from a trusted download.":
+    "Deze update kon niet worden geverifieerd. Installeer Rakazo opnieuw vanaf een vertrouwde download.",
   "The update could not be completed. Try again later.":
     "De update kon niet worden voltooid. Probeer het later opnieuw.",
   "Could not reach the update server.": "De updateserver is niet bereikbaar.",
+  "Let your voice provider read and control {app} while you talk?":
+    "Mag je spraakdienst tijdens het gesprek de inhoud van {app} lezen en de app bedienen?",
+  "It will receive your audio and window text, and may see images of the whole app window.":
+    "De dienst ontvangt je audio en de tekst in het venster en kan afbeeldingen van het hele appvenster zien.",
+  "Start live control": "Livebediening starten",
   "Allow local computer access?": "Toegang tot de lokale computer toestaan?",
   "Allow bots to use this computer?": "Bots toestaan deze computer te gebruiken?",
   "Let a bot browse through this computer?": "Een bot toestaan om via deze computer te surfen?",
@@ -87,14 +92,14 @@ export const NL_MESSAGES: Record<string, string> = {
     "Er loopt al een inlogpoging. Annuleer die en probeer het opnieuw.",
   "Could not open browser sign-in. Close other sign-in attempts and retry.":
     "Inloggen via de browser kon niet worden geopend. Sluit andere inlogpogingen en probeer het opnieuw.",
-  "Sign-in callback rejected. Return to Zeyluna to retry.":
-    "Het inlogantwoord is geweigerd. Ga terug naar Zeyluna om het opnieuw te proberen.",
-  "You can close this tab and return to Zeyluna.":
-    "Je kunt dit tabblad sluiten en teruggaan naar Zeyluna.",
-  "Set up Zeyluna": "Zeyluna instellen",
-  "Quit Zeyluna": "Stop Zeyluna",
-  "Welcome to Zeyluna": "Welkom bij Zeyluna",
-  "Choose where Zeyluna runs.": "Kies waar Zeyluna draait.",
+  "Sign-in callback rejected. Return to Rakazo to retry.":
+    "Het inlogantwoord is geweigerd. Ga terug naar Rakazo om het opnieuw te proberen.",
+  "You can close this tab and return to Rakazo.":
+    "Je kunt dit tabblad sluiten en teruggaan naar Rakazo.",
+  "Set up Rakazo": "Rakazo instellen",
+  "Quit Rakazo": "Stop Rakazo",
+  "Welcome to Rakazo": "Welkom bij Rakazo",
+  "Choose where Rakazo runs.": "Kies waar Rakazo draait.",
   Instance: "Instantie",
   "This computer": "Deze computer",
   "Existing instance": "Bestaande instantie",
@@ -107,15 +112,15 @@ export const NL_MESSAGES: Record<string, string> = {
   Continue: "Doorgaan",
   Retry: "Opnieuw proberen",
   "Getting ready…": "Voorbereiden…",
-  "Downloading Zeyluna…": "Zeyluna downloaden…",
-  "Starting Zeyluna…": "Zeyluna starten…",
+  "Downloading Rakazo…": "Rakazo downloaden…",
+  "Starting Rakazo…": "Rakazo starten…",
   "Almost ready…": "Bijna klaar…",
-  "Zeyluna is ready.": "Zeyluna is klaar.",
+  "Rakazo is ready.": "Rakazo is klaar.",
   "{size} downloaded": "{size} gedownload",
   "{done} of {total}": "{done} van {total}",
   "Connecting…": "Verbinden…",
   "Checking…": "Controleren…",
-  "Zeyluna answered at {url}.": "Zeyluna antwoordde op {url}.",
+  "Rakazo answered at {url}.": "Rakazo antwoordde op {url}.",
   "Enter a server address first.": "Voer eerst een serveradres in.",
   "Could not save that address.": "Dat adres kon niet worden bewaard.",
   "Could not save that address. Try again.":
@@ -127,17 +132,17 @@ export const NL_MESSAGES: Record<string, string> = {
   "Could not run the connection check. Try again.":
     "De verbindingscontrole kon niet worden uitgevoerd. Probeer het opnieuw.",
   "Setup bridge unavailable.": "De installatiebrug is niet beschikbaar.",
-  "Setup could not start. Quit Zeyluna and try again.":
-    "De installatie kon niet starten. Stop Zeyluna en probeer het opnieuw.",
+  "Setup could not start. Quit Rakazo and try again.":
+    "De installatie kon niet starten. Stop Rakazo en probeer het opnieuw.",
   "Enter a server address.": "Voer een serveradres in.",
   "Enter a valid http:// or https:// address.": "Voer een geldig http://- of https://-adres in.",
   "Enter a valid server address. Public servers require HTTPS; a new local instance must use localhost.":
     "Voer een geldig serveradres in. Openbare servers vereisen HTTPS; een nieuwe lokale instantie moet localhost gebruiken.",
   "Invalid custom headers": "Ongeldige aangepaste headers",
-  "That address redirects elsewhere. Enter the final Zeyluna server address.":
-    "Dat adres verwijst door naar een andere plek. Voer het uiteindelijke adres van de Zeyluna-server in.",
-  "That address did not respond like a Zeyluna server.":
-    "Dat adres antwoordde niet als een Zeyluna-server.",
+  "That address redirects elsewhere. Enter the final Rakazo server address.":
+    "Dat adres verwijst door naar een andere plek. Voer het uiteindelijke adres van de Rakazo-server in.",
+  "That address did not respond like a Rakazo server.":
+    "Dat adres antwoordde niet als een Rakazo-server.",
   "The server answered with HTTP {status}.": "De server antwoordde met HTTP {status}.",
   "Timed out reaching that address.": "Time-out bij het bereiken van dat adres.",
   "Nothing is listening at that address yet.": "Er luistert nog niets op dat adres.",
@@ -147,8 +152,6 @@ export const NL_MESSAGES: Record<string, string> = {
   "Could not reach that address.": "Dat adres is niet bereikbaar.",
   "A connection attempt is already running.": "Er loopt al een verbindingspoging.",
   "Could not open that server. {detail}": "Die server kon niet worden geopend. {detail}",
-  "Could not reconnect to the saved server. {detail}":
-    "Kon niet opnieuw verbinden met de bewaarde server. {detail}",
   "The server page did not become ready.": "De serverpagina werd niet gereed.",
   "Page failed to load.": "De pagina kon niet worden geladen.",
   "Renderer stopped ({reason}).": "De renderer is gestopt ({reason}).",
@@ -163,8 +166,8 @@ export const NL_MESSAGES: Record<string, string> = {
     "De installatie kon niet worden bewaard. De vorige instantie is hersteld.",
   "Connected, but could not save setup for the next launch. Try Continue again.":
     "Verbonden, maar de installatie kon niet worden bewaard voor de volgende start. Klik nogmaals op Doorgaan.",
-  "The app-managed Zeyluna services are not ready. Retry setup.":
-    "De Zeyluna-services die de app beheert, zijn niet klaar. Start de installatie opnieuw.",
+  "The app-managed Rakazo services are not ready. Retry setup.":
+    "De Rakazo-services die de app beheert, zijn niet klaar. Start de installatie opnieuw.",
   "Docker is installed, but Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin.":
     "Docker is geïnstalleerd, maar Docker Compose ontbreekt. Installeer Docker Desktop of de docker-compose-plugin.",
   "Could not check Docker Compose. Check the output below, then retry.":
@@ -185,10 +188,10 @@ export const NL_MESSAGES: Record<string, string> = {
     "Docker reageert niet meer. Start Docker en probeer het opnieuw.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose ontbreekt. Installeer Docker Desktop of de docker-compose-plugin en probeer het opnieuw.",
-  "Downloading Zeyluna images failed. Check the output below, then retry.":
-    "Het downloaden van de Zeyluna-images is mislukt. Bekijk de uitvoer hieronder en probeer het opnieuw.",
-  "Zeyluna services did not start. Check the output below, then retry.":
-    "De Zeyluna-services zijn niet gestart. Bekijk de uitvoer hieronder en probeer het opnieuw.",
+  "Downloading Rakazo images failed. Check the output below, then retry.":
+    "Het downloaden van de Rakazo-images is mislukt. Bekijk de uitvoer hieronder en probeer het opnieuw.",
+  "Rakazo services did not start. Check the output below, then retry.":
+    "De Rakazo-services zijn niet gestart. Bekijk de uitvoer hieronder en probeer het opnieuw.",
   "The stack started but the web app did not answer. Retry, and check the output below.":
     "De stack is gestart, maar de web-app reageerde niet. Probeer het opnieuw en bekijk de uitvoer hieronder.",
   "Check that the desktop stack’s .env file is readable and no larger than 4 MiB, then retry.":
@@ -215,28 +218,29 @@ export const NL_MESSAGES: Record<string, string> = {
   "Chat Details": "Chatdetails",
   Help: "Help",
   "Keyboard Shortcuts": "Sneltoetsen",
-  "Downloading Zeyluna failed. Check the internet connection, then retry.":
-    "Zeyluna downloaden is mislukt. Controleer de internetverbinding en probeer het opnieuw.",
+  "Downloading Rakazo failed. Check the internet connection, then retry.":
+    "Rakazo downloaden is mislukt. Controleer de internetverbinding en probeer het opnieuw.",
   "Could not move your data from Docker. Check the output below, then retry.":
     "Je gegevens konden niet uit Docker worden overgezet. Bekijk de uitvoer hieronder en probeer het opnieuw.",
   "The computer runtime already running is too old. Update or quit it, then retry.":
     "De computerruntime die al draait is te oud. Werk hem bij of sluit hem af en probeer het opnieuw.",
-  "Your Zeyluna data is in a different computer runtime. Quit the one running, then retry.":
-    "Je Zeyluna-gegevens staan in een andere computerruntime. Sluit de runtime die draait af en probeer het opnieuw.",
-  "Run Zeyluna without Docker?": "Zeyluna zonder Docker gebruiken?",
+  "Your Rakazo data is in a different computer runtime. Quit the one running, then retry.":
+    "Je Rakazo-gegevens staan in een andere computerruntime. Sluit de runtime die draait af en probeer het opnieuw.",
+  "Run Rakazo without Docker?": "Rakazo zonder Docker gebruiken?",
   "Your bots and data move over. Docker is stopped, not removed.":
     "Je bots en gegevens gaan mee. Docker wordt gestopt, niet verwijderd.",
   Move: "Overzetten",
   "Keep Docker": "Docker houden",
+  "Nothing to install.": "Niets te installeren.",
   "Your data stays on this computer.": "Je gegevens blijven op deze computer.",
   "Connect to a server you or your team already run.":
     "Maak verbinding met een server die jij of je team al draait.",
-  "Zeyluna needs Docker Desktop to run on this computer.":
-    "Zeyluna heeft Docker Desktop nodig om op deze computer te draaien.",
-  "Zeyluna needs Docker to run on this computer.":
-    "Zeyluna heeft Docker nodig om op deze computer te draaien.",
-  "Docker Desktop is a free app that runs Zeyluna in the background. Install it and open it once.":
-    "Docker Desktop is een gratis app die Zeyluna op de achtergrond draait. Installeer en open het één keer.",
+  "Rakazo needs Docker Desktop to run on this computer.":
+    "Rakazo heeft Docker Desktop nodig om op deze computer te draaien.",
+  "Rakazo needs Docker to run on this computer.":
+    "Rakazo heeft Docker nodig om op deze computer te draaien.",
+  "Docker Desktop is a free app that runs Rakazo in the background. Install it and open it once.":
+    "Docker Desktop is een gratis app die Rakazo op de achtergrond draait. Installeer en open het één keer.",
   "Install Docker Engine and start it.": "Installeer Docker Engine en start het.",
   "Download Docker Desktop": "Docker Desktop downloaden",
   "Install Docker": "Docker installeren",
@@ -245,19 +249,19 @@ export const NL_MESSAGES: Record<string, string> = {
   "Starting {app}…": "{app} wordt gestart…",
   "Docker is installed but not running. Start the Docker service to continue.":
     "Docker is geïnstalleerd maar draait niet. Start de Docker-service om door te gaan.",
-  "Zeyluna stopped unexpectedly.": "Zeyluna is onverwacht gestopt.",
+  "Rakazo stopped unexpectedly.": "Rakazo is onverwacht gestopt.",
   Reload: "Opnieuw laden",
   "Mac app control": "Mac-appbediening",
   "Set up Mac app control": "Mac-appbediening instellen",
-  "Commands already work. To use apps, allow Accessibility and Screen Recording for Zeyluna in System Settings, then restart Zeyluna.":
-    "Opdrachten werken al. Geef Zeyluna toestemming voor Toegankelijkheid en Schermopname in Systeeminstellingen om apps te gebruiken en start Zeyluna daarna opnieuw.",
+  "Commands already work. To use apps, allow Accessibility and Screen Recording for Rakazo in System Settings, then restart Rakazo.":
+    "Opdrachten werken al. Geef Rakazo toestemming voor Toegankelijkheid en Schermopname in Systeeminstellingen om apps te gebruiken en start Rakazo daarna opnieuw.",
   "Open System Settings": "Systeeminstellingen openen",
-  "Restart Zeyluna": "Zeyluna opnieuw starten",
+  "Restart Rakazo": "Rakazo opnieuw starten",
   "Not Now": "Niet nu",
-  "Restart Zeyluna to finish setup": "Start Zeyluna opnieuw om de configuratie te voltooien",
+  "Restart Rakazo to finish setup": "Start Rakazo opnieuw om de configuratie te voltooien",
   // Page apps
   "Keep on Top": "Altijd bovenop",
-  "Open in Zeyluna": "Open in Zeyluna",
+  "Open in Rakazo": "Open in Rakazo",
   "Uninstall…": "Verwijder…",
   "Uninstall {name}?": "{name} verwijderen?",
   Uninstall: "Verwijder",
@@ -265,4 +269,64 @@ export const NL_MESSAGES: Record<string, string> = {
   "Allow {name} to show notifications?": "{name} toestaan meldingen te tonen?",
   "{name} was removed.": "{name} is verwijderd.",
   "Move to Trash": "Verplaats naar prullenmand",
+  "Share calendar names?": "Agendanamen delen?",
+  "Share reminder list names?": "Namen van herinneringenlijsten delen?",
+  "Read calendar events?": "Agenda-afspraken lezen?",
+  "Add calendar event?": "Agenda-afspraak toevoegen?",
+  Add: "Toevoegen",
+  "All day": "Hele dag",
+  "Repeats every {interval} day(s)": "Herhaalt elke {interval} dag(en)",
+  "Repeats every {interval} week(s)": "Herhaalt elke {interval} week/weken",
+  "{count} occurrences": "{count} keer",
+  "Read reminders?": "Herinneringen lezen?",
+  "Add reminder?": "Herinnering toevoegen?",
+  "Complete reminder?": "Herinnering voltooien?",
+  Complete: "Voltooien",
+  "Search notes?": "Notities doorzoeken?",
+  "Read note?": "Notitie lezen?",
+  "Add note?": "Notitie toevoegen?",
+  "Read your messages?": "Je berichten lezen?",
+  "All conversations": "Alle gesprekken",
+  "Send this message?": "Dit bericht versturen?",
+  Send: "Versturen",
+  "Search contacts?": "Contacten doorzoeken?",
+  "Search Mail?": "Zoeken in Mail?",
+  Inbox: "Postvak IN",
+  Sent: "Verzonden",
+  "Read email?": "E-mail lezen?",
+  "To: {addresses}": "Aan: {addresses}",
+  "Cc: {addresses}": "Cc: {addresses}",
+  "Create email draft?": "E-mailconcept maken?",
+  Create: "Maken",
+  "Share your location?": "Je locatie delen?",
+  Share: "Delen",
+  "Can't read this part of the screen.": "Dit deel van het scherm kan niet worden gelezen.",
+  "Click something to ask about it, or drag to select an area.":
+    "Klik op iets om er een vraag over te stellen of sleep om een gebied te selecteren.",
+  "Drag the app into the list and turn it on.": "Sleep de app naar de lijst en schakel deze in.",
+  "Return to Rakazo": "Terug naar Rakazo",
+  "Point and Ask works in other apps. Move Rakazo out of the way.":
+    "‘Aanwijzen en vragen’ werkt in andere apps. Schuif het Rakazo-venster opzij.",
+  "Can't tell which window is on top here.": "Hier is niet te zien welk venster bovenaan ligt.",
+  "Password fields can't be picked.": "Wachtwoordvelden kunnen niet worden gekozen.",
+  "Picking isn't available on this desktop. Press Enter to ask without picking.":
+    "Kiezen is niet beschikbaar op dit bureaublad. Druk op Enter om te vragen zonder te kiezen.",
+  "Point and Ask": "Aanwijzen en vragen",
+  "Region of {app}": "Gebied van {app}",
+  Screen: "Scherm",
+  "Screen region": "Schermgebied",
+  "This looks like a password or key, so it can't be picked.":
+    "Dit lijkt op een wachtwoord of sleutel en kan daarom niet worden gekozen.",
+  "This window is private, so it can't be picked.":
+    "Dit venster is privé en kan daarom niet worden gekozen.",
+  "To pick a region, allow Rakazo in System Settings > Privacy & Security > Screen Recording.":
+    "Sta Rakazo toe in Systeeminstellingen > Privacy en beveiliging > Schermopname om een gebied te kiezen.",
+  "To pick, allow Rakazo in System Settings > Privacy & Security > Accessibility.":
+    "Sta Rakazo toe in Systeeminstellingen > Privacy en beveiliging > Toegankelijkheid om te kiezen.",
+  "Turn on accessibility support to pick.":
+    "Zet ondersteuning voor toegankelijkheid aan om te kiezen.",
+  "Can’t reach Rakazo Cloud": "Kan Rakazo Cloud niet bereiken",
+  "Can’t reach {host}": "Kan {host} niet bereiken",
+  "Reconnecting…": "Opnieuw verbinden…",
+  "Switch server": "Server wisselen",
 };

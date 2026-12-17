@@ -13,8 +13,8 @@ const manifest = {
   repository,
   engines,
   publishConfig,
-  bin: { zeyluna: bin.zeyluna.replace("./dist/", "./") },
-  files: ["zeyluna.js"],
+  bin: { rakazo: bin.rakazo.replace("./dist/", "./") },
+  files: ["rakazo.js"],
 };
 writeFileSync(
   new URL("../dist/package.json", import.meta.url),

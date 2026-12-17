@@ -1,11 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
-import type { LoginFieldInput, MessageReaction } from "@zeyluna/contracts";
+import type { LoginFieldInput, MessageReaction } from "@rakazo/contracts";
 import {
   MAX_REPLY_QUOTES,
   messageTextFits,
   THREAD_MESSAGE_TEXT_MAX_LENGTH,
-} from "@zeyluna/contracts";
-import type { SlashActionId } from "@zeyluna/core";
+} from "@rakazo/contracts";
+import type { SlashActionId } from "@rakazo/core";
 import {
   applyThreadSendReceipt,
   attachmentsForThread,
@@ -13,7 +13,7 @@ import {
   pageReply,
   replyTextWithComments,
   resolveComposerSendPlan,
-} from "@zeyluna/core";
+} from "@rakazo/core";
 import { useNavigation, useRouter } from "expo-router";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";

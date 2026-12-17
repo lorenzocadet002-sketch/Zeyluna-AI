@@ -1,4 +1,4 @@
-import type { PurchaseCardField } from "@zeyluna/contracts";
+import type { PurchaseCardField } from "@rakazo/contracts";
 
 export interface WebSearchCapabilities {
   search: boolean;
@@ -24,6 +24,8 @@ export interface WebSearchHit {
   title: string;
   url: string;
   snippet: string;
+  /** Publication day (`YYYY-MM-DD`), when the provider gives one. */
+  published?: string;
 }
 
 export interface WebFetchRequest {

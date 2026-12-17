@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
-import type { TransactionalEmail } from "@zeyluna/adapter-kit";
-import { displayName, matchUiLocale, textDirectionForLocale, translate } from "@zeyluna/core";
-import { webLightTokens as lightTokens, webDarkTokens } from "@zeyluna/ui-tokens";
+import type { TransactionalEmail } from "@rakazo/adapter-kit";
+import { displayName, matchUiLocale, textDirectionForLocale, translate } from "@rakazo/core";
+import { webLightTokens as lightTokens, webDarkTokens } from "@rakazo/ui-tokens";
 import type { ReactNode } from "react";
 import { Fragment } from "react";
 import {
@@ -168,7 +168,7 @@ export async function message(
                   letterSpacing: "-0.5px",
                 }}
               >
-                zeyluna
+                rakazo
               </Text>
             )}
             {content}
@@ -276,10 +276,10 @@ export function verificationEmail(
   return message(
     email,
     locale,
-    say("Verify your Zeyluna email"),
+    say("Verify your Rakazo email"),
     <>
       <Button href={url}>{say("Verify email")}</Button>
-      <Text>{say("Then return to Zeyluna to sign in.")}</Text>
+      <Text>{say("Then return to Rakazo to sign in.")}</Text>
       <FinePrint>
         {say("This link expires in one hour. If you did not register, ignore this email.")}
       </FinePrint>
@@ -296,9 +296,9 @@ export function signInCodeEmail(
   return message(
     email,
     locale,
-    say("Your Zeyluna sign-in code"),
+    say("Your Rakazo sign-in code"),
     <>
-      <Text>{say("Enter this code to sign in to Zeyluna:")}</Text>
+      <Text>{say("Enter this code to sign in to Rakazo:")}</Text>
       <Code>{code}</Code>
       <FinePrint>
         {say("This code expires in ten minutes. If you did not request it, ignore this email.")}
@@ -316,10 +316,10 @@ export function passwordResetEmail(
   return message(
     user.email,
     locale,
-    say("Reset your Zeyluna password"),
+    say("Reset your Rakazo password"),
     <>
       <Text>{greeting(say, user.name)}</Text>
-      <Text>{say("Reset your Zeyluna password:")}</Text>
+      <Text>{say("Reset your Rakazo password:")}</Text>
       <Button href={resetUrl}>{say("Reset password")}</Button>
       <FinePrint>
         {say(
@@ -339,9 +339,9 @@ export function accountDeletionEmail(
   return message(
     email,
     locale,
-    say("Confirm Zeyluna account deletion"),
+    say("Confirm Rakazo account deletion"),
     <>
-      <Text>{say("Enter this code in Zeyluna to delete your account:")}</Text>
+      <Text>{say("Enter this code in Rakazo to delete your account:")}</Text>
       <Code>{code}</Code>
       <FinePrint>
         {say(
@@ -361,9 +361,9 @@ export function identityCodeEmail(
   return message(
     email,
     locale,
-    say("Your Zeyluna confirmation code"),
+    say("Your Rakazo confirmation code"),
     <>
-      <Text>{say("Enter this code in Zeyluna to confirm it's you:")}</Text>
+      <Text>{say("Enter this code in Rakazo to confirm it's you:")}</Text>
       <Code>{code}</Code>
       <FinePrint>
         {say("This code expires in ten minutes. If you did not request it, ignore this email.")}

@@ -1,6 +1,6 @@
-import { isServerRunError, normalizeRunError } from "@zeyluna/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@zeyluna/db";
-import { bestEffort, getLogger } from "@zeyluna/logging";
+import { isServerRunError, normalizeRunError } from "@rakazo/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+import { bestEffort, getLogger } from "@rakazo/logging";
 import type { RoutineRunRef } from "./routine-backoff.js";
 import { routineHomeThreadId } from "./routine-thread.js";
 import { postRoutineWatchMessage } from "./routine-watch.js";
@@ -114,7 +114,10 @@ export async function pauseRoutineAfterRepeatedFailures(
     deps.events.publishSpaceChange?.(run.spaceId, "routines"),
   );
   // The chat its next run would use, as a scheduled tick picks it.
-  const threadId = await routineHomeThreadId(deps.prisma, paused.routine, run.botId);
+  const threadId = await bestEffort(
+    "routine failure pause thread",
+    routineHomeThreadId(deps.prisma, paused.routine, run.botId),
+  );
   if (!threadId) return;
   await postRoutineWatchMessage(deps, {
     spaceId: run.spaceId,

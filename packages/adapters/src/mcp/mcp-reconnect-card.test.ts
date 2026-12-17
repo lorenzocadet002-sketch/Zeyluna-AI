@@ -1,16 +1,16 @@
-import type { MessageBlock } from "@zeyluna/contracts";
-import type * as db from "@zeyluna/db";
+import type { MessageBlock } from "@rakazo/contracts";
+import type * as db from "@rakazo/db";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { McpReauthorizationRequiredError } from "./mcp-oauth-errors.js";
 import {
   needsMcpReauthorization,
   postMcpReconnectCard,
   reportExpiredMcpSignIn,
 } from "./mcp-reconnect-card.js";
+import { McpReauthorizationRequiredError } from "./oauth/mcp-oauth-errors.js";
 
 type Stored = { blocks: MessageBlock[]; clientNonce: string };
 const stored = vi.hoisted(() => [] as { blocks: unknown; clientNonce: string; runId?: string }[]);
-vi.mock("@zeyluna/db", async (original) => ({
+vi.mock("@rakazo/db", async (original) => ({
   ...(await original<typeof db>()),
   createThreadMessageInTransaction: vi.fn(async (_tx, input) => {
     // Newest first, as the recent-messages read orders them.

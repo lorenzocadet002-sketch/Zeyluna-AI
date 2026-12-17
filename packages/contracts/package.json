@@ -1,5 +1,5 @@
 {
-  "name": "@zeyluna/contracts",
+  "name": "@rakazo/contracts",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
@@ -154,6 +154,6 @@
   },
   "devDependencies": {
     "typescript": "7.0.2",
-    "vitest": "5.1.0"
+    "vitest": "5.1.2"
   }
 }

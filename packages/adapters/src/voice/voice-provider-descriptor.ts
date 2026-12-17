@@ -1,5 +1,5 @@
-import type { VoiceProvider, VoiceUsage } from "@zeyluna/adapter-kit";
-import type { VoiceCatalogEntry } from "@zeyluna/contracts";
+import type { VoiceProvider, VoiceUsage } from "@rakazo/adapter-kit";
+import type { VoiceCatalogEntry } from "@rakazo/contracts";
 
 export interface VoiceProviderOptions {
   /** The caller's decision that this connection may reach a private address. */
@@ -26,6 +26,8 @@ export interface VoiceProviderDefinition {
   listed?(options: VoiceProviderOptions): boolean;
   /** The connection can route synthesis and recognition to operator-specified servers. */
   customEndpoints?: boolean;
+  /** True when changing the speech model changes which voices are available. */
+  modelScopedVoices?: boolean;
   /** Reuse dispatch credential validation before advertising a deployment connection. */
   validateConnection?(connection: VoiceConnectionFields, options: VoiceProviderOptions): void;
   /** A fixed synthesis model when the endpoint has no model selector. */

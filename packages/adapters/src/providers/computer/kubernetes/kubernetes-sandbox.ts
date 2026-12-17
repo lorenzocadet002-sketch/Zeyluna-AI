@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import type { Readable } from "node:stream";
 import { PassThrough } from "node:stream";
-import type * as KubernetesClient from "@kubernetes/client-node";
 import type {
   ConfigurationOptions,
   CoreV1Api,
@@ -15,9 +14,9 @@ import type {
   ComputerRef,
   PageBrowserCommand,
   PageBrowserResult,
-} from "@zeyluna/adapter-kit";
-import { COMPUTER_CACHE_ENV } from "@zeyluna/core/node/desktop-runtime";
-import { bestEffort } from "@zeyluna/logging";
+} from "@rakazo/adapter-kit";
+import { COMPUTER_CACHE_ENV } from "@rakazo/core/node/desktop-runtime";
+import { bestEffort } from "@rakazo/logging";
 import type { RawExecEvent } from "../../../computers/sandbox/exec-computer.js";
 import {
   RawExecChannel,
@@ -30,16 +29,16 @@ import {
 import { deleteUnreferencedMachine } from "../../../computers/sandbox/sandbox-cleanup.js";
 import { computerGoneError } from "../../../computers/sandbox/sandbox-errors.js";
 
-const DEFAULT_NAMESPACE = "zeyluna-sandboxes";
+const DEFAULT_NAMESPACE = "rakazo-sandboxes";
 // The Compose stack's default image. Pin a digest with KUBERNETES_SANDBOX_COMPUTER_IMAGE in
 // production so every pod runs the image the API was tested against.
-const DEFAULT_COMPUTER_IMAGE = "ghcr.io/lorenzocadet002-sketch/zeyluna-ai/computer:edge";
+const DEFAULT_COMPUTER_IMAGE = "ghcr.io/elie222/rakazo/computer:edge";
 const DEFAULT_READY_TIMEOUT_MS = 120_000;
 const REQUEST_TIMEOUT_MS = 10_000;
 const CONTAINER_NAME = "computer";
 // Names the bot that owns a computer pod. A pod carrying another bot's value is
 // never reused or replaced.
-const BOT_ID_LABEL = "zeyluna-bot-id";
+const BOT_ID_LABEL = "rakazo-bot-id";
 const HOME_VOLUME = "home";
 export interface KubernetesSandboxOptions {
   namespace?: string;
@@ -51,7 +50,7 @@ export interface KubernetesSandboxOptions {
   podLabels?: Record<string, string>;
   readyTimeoutMs?: number;
   /**
-   * Claim in the sandbox namespace that holds the Zeyluna data directory. When
+   * Claim in the sandbox namespace that holds the Rakazo data directory. When
    * set, each Computer mounts only its own `homes/<bot id>` directory at the
    * workspace, so the home persists in place and is never copied in or out.
    * The claim's volume is ReadWriteOnce, so the pod must also be placed with
@@ -365,7 +364,10 @@ export class KubernetesSandboxProvider extends ImageComputerSandbox {
     if (computer.kind !== "kubernetes") return false;
     // Checked even with no claim configured: a pod started with one still mounts the home
     // until it stops, and exporting over that directory would delete its live files.
-    const pod = await this.readPod(this.podId(computer), context.signal);
+    const pod = await this.readPod(
+      computer.providerRef || podNameForBot(computer.botId),
+      context.signal,
+    );
     return !!pod && podMountsHome(pod, computer.botId, this.homeClaim);
   }
 
@@ -405,7 +407,7 @@ export class KubernetesSandboxProvider extends ImageComputerSandbox {
   }
 
   /**
-   * The page tools on the computer's Chrome, through the image's `zeyluna-page-browser` helper.
+   * The page tools on the computer's Chrome, through the image's `rakazo-page-browser` helper.
    * Exec-over-pod carries the request on stdin, so `browser_act` fills a saved login without
    * the value reaching argv. This also tells the run the page tools exist: the tool selection
    * offers them only when a provider implements `pageBrowser`.
@@ -445,7 +447,7 @@ export class KubernetesSandboxProvider extends ImageComputerSandbox {
         annotations: this.podAnnotations,
         labels: {
           ...this.podLabels,
-          "app.kubernetes.io/name": "zeyluna-computer",
+          "app.kubernetes.io/name": "rakazo-computer",
           [BOT_ID_LABEL]: botId,
         },
       },
@@ -743,13 +745,7 @@ function execSocketError(event: unknown): unknown {
   return event instanceof Error ? event : (error ?? new Error(message || "Kubernetes exec failed"));
 }
 
-let kubernetesModule: Promise<typeof KubernetesClient> | undefined;
-
-/** Deferred so deployments that never select this provider do not load the SDK at boot. */
-function loadKubernetes(): Promise<typeof KubernetesClient> {
-  kubernetesModule ??= import("@kubernetes/client-node");
-  return kubernetesModule;
-}
+const loadKubernetes = () => import("@kubernetes/client-node");
 
 function podNameForBot(botId: string): string {
   const normalized = botId
@@ -758,7 +754,7 @@ function podNameForBot(botId: string): string {
     .replaceAll(/^-+|-+$/g, "")
     .slice(0, 40);
   const hash = createHash("sha256").update(botId).digest("hex").slice(0, 12);
-  return `zeyluna-${normalized || "bot"}-${hash}`;
+  return `rakazo-${normalized || "bot"}-${hash}`;
 }
 
 /** The data directory holds `homes/<bot id>`; a bot id must name exactly one folder. */

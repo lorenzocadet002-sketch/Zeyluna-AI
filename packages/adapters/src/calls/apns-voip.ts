@@ -1,9 +1,9 @@
 import { createPrivateKey, sign } from "node:crypto";
 import { connect } from "node:http2";
-import type { IncomingCallNotification as IncomingCallPush } from "@zeyluna/adapter-kit";
-import { getLogger } from "@zeyluna/logging";
+import type { IncomingCallNotification as IncomingCallPush } from "@rakazo/adapter-kit";
+import { getLogger } from "@rakazo/logging";
 
-export type { IncomingCallNotification as IncomingCallPush } from "@zeyluna/adapter-kit";
+export type { IncomingCallNotification as IncomingCallPush } from "@rakazo/adapter-kit";
 
 export interface VoipPushProvider {
   send(token: string, call: IncomingCallPush): Promise<"sent" | "invalid" | "unavailable">;
@@ -104,7 +104,9 @@ export class ApnsClient {
       topic: string;
       pushType: string;
       priority: 5 | 10;
-      expiration: number;
+      expiration?: number;
+      /** A newer push with the same id replaces the one still on screen. */
+      collapseId?: string;
       body: unknown;
     },
     failureEvent: string,
@@ -121,7 +123,10 @@ export class ApnsClient {
           "apns-topic": request.topic,
           "apns-push-type": request.pushType,
           "apns-priority": String(request.priority),
-          "apns-expiration": String(request.expiration),
+          ...(request.expiration === undefined
+            ? {}
+            : { "apns-expiration": String(request.expiration) }),
+          ...(request.collapseId === undefined ? {} : { "apns-collapse-id": request.collapseId }),
           "content-type": "application/json",
         },
         JSON.stringify(request.body),

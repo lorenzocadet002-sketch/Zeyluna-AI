@@ -10,15 +10,15 @@ import type {
   ArtifactStreamPut,
   NotificationMessage,
   NotificationProvider,
-} from "@zeyluna/adapter-kit";
-import type { ContentKeyRing } from "@zeyluna/db";
+} from "@rakazo/adapter-kit";
+import type { ContentKeyRing } from "@rakazo/db";
 import {
   artifactKeyId,
   ContentDecryptionError,
   isSealedArtifact,
   openArtifact,
   sealArtifact,
-} from "@zeyluna/db";
+} from "@rakazo/db";
 
 const O_NOFOLLOW = constants.O_NOFOLLOW ?? 0;
 const CREATE_FLAGS = constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | O_NOFOLLOW;

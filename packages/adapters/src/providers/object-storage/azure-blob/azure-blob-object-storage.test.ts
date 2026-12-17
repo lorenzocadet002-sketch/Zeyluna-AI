@@ -236,6 +236,15 @@ describe("AzureBlobObjectStorage", () => {
     expect(new Set(stored).size).toBe(1);
   });
 
+  it("cancels a stalled download after headers and the first chunk", async () => {
+    const controller = new AbortController();
+    const reader = storage().get("stalled", controller.signal);
+    expect((await reader.next()).done).toBe(false);
+    const pending = reader.next();
+    controller.abort();
+    await expect(pending).rejects.toMatchObject({ name: "AbortError" });
+  });
+
   it("fails a read whose body stops after the first bytes", async () => {
     const quick = new AzureBlobObjectStorage(
       {
@@ -337,14 +346,14 @@ describe("azureBlobConfigFromEnv", () => {
       azureBlobConfigFromEnv({
         ...base,
         OBJECT_STORAGE_ENDPOINT: "http://127.0.0.1:10000/account",
-        OBJECT_STORAGE_PREFIX: "/zeyluna/",
+        OBJECT_STORAGE_PREFIX: "/rakazo/",
       }),
     ).toEqual({
       container: "homes",
       account: "account",
       accountKey: "key",
       endpoint: "http://127.0.0.1:10000/account",
-      prefix: "zeyluna/",
+      prefix: "rakazo/",
     });
   });
 

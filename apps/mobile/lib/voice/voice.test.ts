@@ -1,6 +1,6 @@
-import { MAX_VOICE_AUDIO_BYTES, VOICE_RESPONSE_TIMEOUT_MS } from "@zeyluna/core";
-import type { Deferred } from "@zeyluna/core/test-async";
-import { deferred, flush } from "@zeyluna/core/test-async";
+import { MAX_VOICE_AUDIO_BYTES, VOICE_RESPONSE_TIMEOUT_MS } from "@rakazo/core";
+import type { Deferred } from "@rakazo/core/test-async";
+import { deferred, flush } from "@rakazo/core/test-async";
 import { createAudioPlayer, setAudioModeAsync, setIsAudioActiveAsync } from "expo-audio";
 import * as SecureStore from "expo-secure-store";
 import * as Speech from "expo-speech";
@@ -39,7 +39,7 @@ vi.mock("../settings/ai-consent", () => ({ promptAiConsent: vi.fn() }));
 const storedFiles = vi.hoisted(() => new Map<string, string>());
 vi.mock("expo-file-system", () => ({
   File: class {
-    uri = "file:///cache/zeyluna-voice.mp3";
+    uri = "file:///cache/rakazo-voice.mp3";
     private readonly key: string;
     constructor(...parts: string[]) {
       this.key = parts.join("/");
@@ -117,7 +117,7 @@ describe("mobile speech", () => {
       apiBase: "https://support.example",
       headers: {
         authorization: "Bearer support-token",
-        "x-zeyluna-space-id": "space-support",
+        "x-rakazo-space-id": "space-support",
       },
     });
     vi.mocked(rpc).mockImplementation(async (proc) => {
@@ -136,6 +136,70 @@ describe("mobile speech", () => {
     vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+  });
+
+  it.each(["status", "prompt"])(
+    "does not grant voice consent after cancellation during %s",
+    async (step) => {
+      const controller = new AbortController();
+      vi.mocked(rpc).mockImplementationOnce(async () => {
+        if (step === "status") controller.abort();
+        return {
+          scope: "account-space",
+          version: "2026-09-14",
+          recipients: [{ key: "speech", name: "Speech", use: "voice", detail: "", allowed: false }],
+        } as never;
+      });
+      vi.mocked(promptAiConsent).mockImplementation(async () => {
+        controller.abort();
+        return true;
+      });
+      await expect(
+        ensureVoiceConsent(await captureApiRequestContext(), undefined, controller.signal),
+      ).rejects.toBeDefined();
+      expect(promptAiConsent).toHaveBeenCalledTimes(step === "status" ? 0 : 1);
+      expect(allowPromptedAiConsent).not.toHaveBeenCalled();
+    },
+  );
+
+  it("pauses automatic meeting batches without opening a native alert", async () => {
+    vi.mocked(rpc).mockResolvedValueOnce({
+      scope: "account-space",
+      version: "2026-09-14",
+      recipients: [{ key: "speech", name: "Speech", use: "voice", detail: "", allowed: false }],
+    } as never);
+    await expect(
+      ensureVoiceConsent(
+        await captureApiRequestContext(),
+        undefined,
+        new AbortController().signal,
+        false,
+      ),
+    ).rejects.toBeDefined();
+    expect(promptAiConsent).not.toHaveBeenCalled();
+    expect(allowPromptedAiConsent).not.toHaveBeenCalled();
+  });
+
+  it("lets another caller proceed while a canceled voice prompt is still open", async () => {
+    vi.mocked(rpc).mockResolvedValue({
+      scope: "account-space",
+      version: "2026-09-14",
+      recipients: [{ key: "speech", name: "Speech", use: "voice", detail: "", allowed: false }],
+    } as never);
+    const abandoned = deferred<boolean>();
+    vi.mocked(promptAiConsent).mockReturnValueOnce(abandoned.promise).mockResolvedValueOnce(true);
+    const first = new AbortController();
+    const context = await captureApiRequestContext();
+    const stopped = ensureVoiceConsent(context, undefined, first.signal);
+    await flush();
+    const other = ensureVoiceConsent(context);
+    await flush();
+    first.abort();
+    await expect(stopped).rejects.toBeDefined();
+    await other;
+    abandoned.resolve(true);
+    await flush();
+    expect(allowPromptedAiConsent).toHaveBeenCalledOnce();
   });
 
   it("saves an allowed voice prompt the way that tells the permissions screen", async () => {
@@ -157,6 +221,7 @@ describe("mobile speech", () => {
         settingsScope: "space",
       },
       requestContext,
+      undefined,
     );
   });
 
@@ -187,6 +252,7 @@ describe("mobile speech", () => {
         expect(allowPromptedAiConsent).toHaveBeenCalledWith(
           expect.objectContaining({ settingsScope: "account", keys: [recipient.key] }),
           expect.objectContaining({ apiBase: "https://support.example" }),
+          undefined,
         );
         expect(fetch).toHaveBeenCalledOnce();
       } else {
@@ -205,7 +271,7 @@ describe("mobile speech", () => {
       apiBase: "https://support.example",
       headers: {
         authorization: "Bearer support-token",
-        "x-zeyluna-space-id": "space-support",
+        "x-rakazo-space-id": "space-support",
       },
     };
     expect(rpc).toHaveBeenCalledWith(
@@ -316,7 +382,7 @@ describe("hosted voice playback controls", () => {
     );
     vi.mocked(captureApiRequestContext).mockResolvedValue({
       apiBase: "https://support.example",
-      headers: { authorization: "Bearer support-token", "x-zeyluna-space-id": "space-support" },
+      headers: { authorization: "Bearer support-token", "x-rakazo-space-id": "space-support" },
     });
     vi.mocked(rpc).mockImplementation(async (proc) => {
       if (proc === "aiConsent/status") return { version: "2026-09-14", recipients: [] } as never;
@@ -379,6 +445,21 @@ describe("hosted voice playback controls", () => {
 
     vi.mocked(rpc).mockResolvedValue({ ready: false, utterances: [] } as never);
     await expect(queueSpeech("Hello.", { owner })).resolves.toBe(false);
+  });
+
+  it("keeps both the greeting and streamed replies on device if storage recovers during the call", async () => {
+    vi.mocked(SecureStore.getItemAsync).mockImplementation(async (key) =>
+      key === DEVICE_VOICE_KEY ? "cloud" : null,
+    );
+    const spoken: string[] = [];
+    vi.mocked(Speech.speak).mockImplementation((text, options) => {
+      spoken.push(text);
+      options?.onDone?.();
+    });
+    const options = { deviceOnly: true, owner: createSpeechOwner(), callId: "call" };
+    await speakText("Hello.", options);
+    await queueSpeech("Welcome.", options);
+    expect(spoken).toEqual(["Hello.", "Welcome."]);
   });
 
   it("speaks a call's later text on this device once it is chosen mid-call", async () => {

@@ -4,7 +4,7 @@ import type {
   MessagingInboundEvent,
   MessagingOutboundStatus,
   SecretStore,
-} from "@zeyluna/adapter-kit";
+} from "@rakazo/adapter-kit";
 import { describe, expect, it, vi } from "vitest";
 import {
   ChatSdkMessagingSurface,
@@ -89,7 +89,7 @@ function inboundPayload(overrides: Record<string, unknown> = {}) {
         is_me: false,
         service: "iMessage",
       },
-      parts: [{ type: "text", value: "Hello Zeyluna" }],
+      parts: [{ type: "text", value: "Hello Rakazo" }],
       ...overrides,
     },
   };
@@ -279,7 +279,7 @@ describe("Linq texting webhook intake", () => {
       threadId: "linq:chat-1",
       handle: "linq-msg-1",
       from: "+15551234567",
-      content: "Hello Zeyluna",
+      content: "Hello Rakazo",
       transport: "iMessage",
       isDirect: true,
       sentAt: new Date("2026-11-05T09:59:58.000Z"),

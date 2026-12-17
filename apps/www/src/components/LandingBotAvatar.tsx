@@ -1,4 +1,4 @@
-import { BotAvatar } from "@zeyluna/ui-web";
+import { BotAvatar } from "@rakazo/ui-web";
 
 export function LandingBotAvatar({
   color,

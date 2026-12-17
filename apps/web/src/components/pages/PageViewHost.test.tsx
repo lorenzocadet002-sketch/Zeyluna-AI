@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { flush } from "@zeyluna/core/test-async";
+import { flush } from "@rakazo/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act } from "react";
@@ -52,7 +52,7 @@ vi.mock("../../lib/query/query", () => ({
             abilities: [],
             owner: { name: "" },
             visibility: "link",
-            shareUrl: input.link === true ? "https://zeyluna.example/p/1" : null,
+            shareUrl: input.link === true ? "https://rakazo.example/p/1" : null,
           }),
         }),
       },
@@ -133,7 +133,7 @@ it("shows the link when Share opens on a page that is already shared", async () 
   await act(flush);
   const share = document.querySelector('[data-testid="page-share"]');
   expect(share?.textContent).toContain("Open link");
-  expect(share?.querySelector("a")?.getAttribute("href")).toBe("https://zeyluna.example/p/1");
+  expect(share?.querySelector("a")?.getAttribute("href")).toBe("https://rakazo.example/p/1");
   root.unmount();
 });
 

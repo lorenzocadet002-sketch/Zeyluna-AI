@@ -1,6 +1,6 @@
-import type { AdapterContext } from "@zeyluna/adapter-kit";
-import { WebProviderBusyError } from "@zeyluna/adapter-kit";
-import { deferred } from "@zeyluna/core/test-async";
+import type { AdapterContext } from "@rakazo/adapter-kit";
+import { WebProviderBusyError } from "@rakazo/adapter-kit";
+import { deferred } from "@rakazo/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createWebProvider, resolveWebProviderKind } from "../../../web/web-provider-factory.js";
 import { webFetchFromTool, webSearchFromTool } from "../../../web/web-tools.js";
@@ -35,7 +35,14 @@ describe("optional Keenable web provider", () => {
     expect(
       await webSearchFromTool(provider, context, { query: "current question", maxResults: 1 }),
     ).toEqual({
-      results: [{ title: "Source", url: "https://example.test/page", snippet: "Useful evidence" }],
+      results: [
+        {
+          title: "Source",
+          url: "https://example.test/page",
+          snippet: "Useful evidence",
+          published: "2026-07-28",
+        },
+      ],
     });
     expect(peer.calls[0]).toEqual({
       name: "search_web_pages",
@@ -44,9 +51,9 @@ describe("optional Keenable web provider", () => {
     expect(peer.requests.length).toBeGreaterThan(1);
     for (const request of peer.requests) {
       expect(request.url).toBe("https://api.keenable.ai/mcp");
-      expect(request.headers.get("x-keenable-title")).toBe("zeyluna");
+      expect(request.headers.get("x-keenable-title")).toBe("rakazo");
       expect(request.headers.get("user-agent")).toBe(
-        "Zeyluna/0.1 (+https://github.com/lorenzocadet002-sketch/Zeyluna-AI; web tools)",
+        "Rakazo/0.1 (+https://github.com/elie222/rakazo; web tools)",
       );
       expect(request.headers.has("x-api-key")).toBe(false);
       expect(request.headers.has("authorization")).toBe(false);
@@ -62,7 +69,7 @@ describe("optional Keenable web provider", () => {
     for (const request of peer.requests) {
       expect(request.url).toBe("https://api.keenable.ai/mcp");
       expect(request.headers.get("x-api-key")).toBe("synthetic-key");
-      expect(request.headers.get("x-keenable-title")).toBe("zeyluna");
+      expect(request.headers.get("x-keenable-title")).toBe("rakazo");
     }
   });
 
@@ -84,6 +91,39 @@ describe("optional Keenable web provider", () => {
         content: [{ type: "text", text: JSON.stringify(data) }],
         structuredContent: data,
         isError: false,
+      },
+    });
+    expect(
+      await webSearchFromTool(new KeenableWebProvider(peer.network), context, {
+        query: "current question",
+        maxResults: 1,
+      }),
+    ).toEqual({
+      results: [
+        {
+          title: "Source",
+          url: "https://example.test/page",
+          snippet: "Useful evidence",
+          published: "2026-07-28",
+        },
+      ],
+    });
+  });
+
+  it("ignores the session hint Keenable sends after the JSON result", async () => {
+    const data = {
+      query: "current question",
+      results: [{ url: "https://example.test/page", title: "Source", snippet: "Useful evidence" }],
+    };
+    const peer = keenableMcpFixture({
+      result: {
+        content: [
+          { type: "text", text: JSON.stringify(data) },
+          {
+            type: "text",
+            text: "session_id: ks_example (send this as session_id on your next Keenable search or fetch call)",
+          },
+        ],
       },
     });
     expect(

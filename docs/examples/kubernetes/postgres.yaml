@@ -2,21 +2,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: zeyluna-postgres
+  name: rakazo-postgres
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app: zeyluna-postgres
+      app: rakazo-postgres
   template:
     metadata:
       labels:
-        app: zeyluna-postgres
+        app: rakazo-postgres
     spec:
       automountServiceAccountToken: false
       securityContext:
@@ -48,12 +48,12 @@ spec:
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: POSTGRES_PASSWORD
             - name: POSTGRES_USER
-              value: zeyluna
+              value: rakazo
             - name: POSTGRES_DB
-              value: zeyluna
+              value: rakazo
           ports:
             - containerPort: 5432
           readinessProbe:
@@ -67,18 +67,18 @@ spec:
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: zeyluna-database
+            claimName: rakazo-database
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: zeyluna-postgres
+  name: rakazo-postgres
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   selector:
-    app: zeyluna-postgres
+    app: rakazo-postgres
   ports:
     - port: 5432
       targetPort: 5432

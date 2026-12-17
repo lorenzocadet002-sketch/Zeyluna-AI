@@ -11,7 +11,7 @@ import type {
   ListCollectionRecordsInput,
   SaveCollectionRecordInput,
   UpdateCollectionInput,
-} from "@zeyluna/contracts";
+} from "@rakazo/contracts";
 import {
   CALENDAR_COLLECTION_KIND,
   CollectionFieldSchema,
@@ -19,8 +19,8 @@ import {
   CollectionRecordValuesSchema,
   CollectionViewSchema,
   PageIconColorSchema,
-} from "@zeyluna/contracts";
-import { ClientError } from "@zeyluna/core";
+} from "@rakazo/contracts";
+import { ClientError } from "@rakazo/core";
 import * as z from "zod";
 import { readJsonColumn } from "../database/json-column.js";
 import { isUniqueViolation } from "../database/prisma-errors.js";

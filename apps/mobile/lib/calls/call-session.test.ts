@@ -1,5 +1,5 @@
-import type { AiConsentStatus, MessageBlock } from "@zeyluna/contracts";
-import { AI_CONSENT_REQUIRED } from "@zeyluna/contracts";
+import type { AiConsentStatus, MessageBlock } from "@rakazo/contracts";
+import { AI_CONSENT_REQUIRED } from "@rakazo/contracts";
 import {
   AiConsentBlocked,
   CALL_ECHO_GUARD_MS,
@@ -8,9 +8,9 @@ import {
   ensureAiDataConsent,
   INTERIM_BARGE_IN_MS,
   MODEL_REQUIRED_SEND_ERROR,
-} from "@zeyluna/core";
-import type { Deferred } from "@zeyluna/core/test-async";
-import { deferred, flush } from "@zeyluna/core/test-async";
+} from "@rakazo/core";
+import type { Deferred } from "@rakazo/core/test-async";
+import { deferred, flush } from "@rakazo/core/test-async";
 import * as SecureStore from "expo-secure-store";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hapticImpact, hapticSuccess } from "../native/haptics";
@@ -268,6 +268,32 @@ afterEach(() => endCall());
 
 describe("mobile call session", () => {
   const waitForListening = () => vi.waitFor(() => expect(getSnapshot()?.phase).toBe("listening"));
+
+  it("opens a regular voice turn after silent live capture without replaying the greeting", async () => {
+    const fake = fakes({ onDevice: true });
+    const startLive = vi.fn<NonNullable<CallDeps["startLive"]>>(() => ({
+      close: vi.fn(),
+      setMuted: vi.fn(),
+    }));
+    startCall(
+      {
+        botId: "bot-1",
+        botName: "Ada",
+        realtime: true,
+        requestContext: { apiBase: "https://app.example.com", headers: {} },
+        greeting: "Hello",
+      },
+      { ...fake.deps, startLive },
+    );
+    expect(getSnapshot()?.phase).not.toBe("listening");
+    startLive.mock.calls[0]![0].onFallback("Repeat the request");
+    await waitForListening();
+    expect(fake.spoken).toEqual([]);
+    expect(getSnapshot()?.caption).toBeTruthy();
+    fake.hear("Repeat this");
+    await flush();
+    expect(fake.send).toHaveBeenCalledTimes(1);
+  });
 
   it("confirms connection and explicit hang-up once, without buzzing for an absent or aborted call", async () => {
     vi.mocked(hapticImpact).mockClear();
@@ -3346,7 +3372,7 @@ describe("mobile call on a session change", () => {
     // organization's Space, which changes no session generation.
     vi.mocked(captureApiRequestContext).mockImplementation(async () => ({
       apiBase: "https://api.example.test",
-      headers: { "x-zeyluna-space-id": "space-b" },
+      headers: { "x-rakazo-space-id": "space-b" },
       sessionGeneration: currentSessionGeneration(),
     }));
     const fake = fakes();
@@ -3358,7 +3384,7 @@ describe("mobile call on a session change", () => {
         botName: "Ada",
         requestContext: {
           apiBase: "https://api.example.test",
-          headers: { "x-zeyluna-space-id": "space-a" },
+          headers: { "x-rakazo-space-id": "space-a" },
           sessionGeneration: currentSessionGeneration(),
         },
       },
@@ -3380,7 +3406,7 @@ describe("mobile call on a session change", () => {
       .mocked(rpc)
       .mock.calls.map(([path, , options]) => [
         path,
-        options?.requestContext?.headers["x-zeyluna-space-id"],
+        options?.requestContext?.headers["x-rakazo-space-id"],
       ]);
     expect(sent).toEqual([
       ["threads/send", "space-a"],

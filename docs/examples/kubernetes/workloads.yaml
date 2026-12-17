@@ -2,21 +2,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: zeyluna-api
+  name: rakazo-api
   labels:
-    zeyluna.example/phase: app
-  namespace: zeyluna
+    rakazo.example/phase: app
+  namespace: rakazo
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app: zeyluna-api
+      app: rakazo-api
   template:
     metadata:
       labels:
-        app: zeyluna-api
+        app: rakazo-api
     spec:
       automountServiceAccountToken: true
       securityContext:
@@ -24,7 +24,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: api
-          image: ghcr.io/lorenzocadet002-sketch/zeyluna-ai/app@sha256:cec37eeb8230131ebf3e8aaf752e09439558d05e3581c6990734e8b4b515adeb
+          image: ghcr.io/elie222/rakazo/app@sha256:005b1c1f0aa8db3d3b4ced2be1f3d3b17d19a93538820b40eddf3d320cb1ed62
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -48,32 +48,32 @@ spec:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: DATABASE_URL
             - name: ENCRYPTION_KEY
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: ENCRYPTION_KEY
             - name: BETTER_AUTH_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: BETTER_AUTH_SECRET
             - name: SCREEN_PROXY_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: SCREEN_PROXY_SECRET
             - name: SMTP_URL
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: SMTP_URL
                   optional: true
           envFrom:
             - configMapRef:
-                name: zeyluna-config
+                name: rakazo-config
           command:
             - node
             - --enable-source-maps
@@ -91,22 +91,22 @@ spec:
             - name: data
               mountPath: /data
       terminationGracePeriodSeconds: 60
-      serviceAccountName: zeyluna-controller
+      serviceAccountName: rakazo-controller
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: zeyluna-data
+            claimName: rakazo-data
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: zeyluna-api
+  name: rakazo-api
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   selector:
-    app: zeyluna-api
+    app: rakazo-api
   ports:
     - port: 3100
       targetPort: 3100
@@ -114,21 +114,21 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: zeyluna-worker
+  name: rakazo-worker
   labels:
-    zeyluna.example/phase: app
-  namespace: zeyluna
+    rakazo.example/phase: app
+  namespace: rakazo
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app: zeyluna-worker
+      app: rakazo-worker
   template:
     metadata:
       labels:
-        app: zeyluna-worker
+        app: rakazo-worker
     spec:
       automountServiceAccountToken: true
       securityContext:
@@ -136,7 +136,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: worker
-          image: ghcr.io/lorenzocadet002-sketch/zeyluna-ai/app@sha256:cec37eeb8230131ebf3e8aaf752e09439558d05e3581c6990734e8b4b515adeb
+          image: ghcr.io/elie222/rakazo/app@sha256:005b1c1f0aa8db3d3b4ced2be1f3d3b17d19a93538820b40eddf3d320cb1ed62
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -160,22 +160,22 @@ spec:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: DATABASE_URL
             - name: ENCRYPTION_KEY
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: ENCRYPTION_KEY
             - name: SMTP_URL
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: SMTP_URL
                   optional: true
           envFrom:
             - configMapRef:
-                name: zeyluna-config
+                name: rakazo-config
           command:
             - node
             - --enable-source-maps
@@ -192,30 +192,30 @@ spec:
             periodSeconds: 15
             timeoutSeconds: 5
       terminationGracePeriodSeconds: 3000
-      serviceAccountName: zeyluna-controller
+      serviceAccountName: rakazo-controller
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: zeyluna-data
+            claimName: rakazo-data
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: zeyluna-web
+  name: rakazo-web
   labels:
-    zeyluna.example/phase: app
-  namespace: zeyluna
+    rakazo.example/phase: app
+  namespace: rakazo
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app: zeyluna-web
+      app: rakazo-web
   template:
     metadata:
       labels:
-        app: zeyluna-web
+        app: rakazo-web
     spec:
       automountServiceAccountToken: false
       securityContext:
@@ -223,7 +223,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: web
-          image: ghcr.io/lorenzocadet002-sketch/zeyluna-ai/app@sha256:cec37eeb8230131ebf3e8aaf752e09439558d05e3581c6990734e8b4b515adeb
+          image: ghcr.io/elie222/rakazo/app@sha256:005b1c1f0aa8db3d3b4ced2be1f3d3b17d19a93538820b40eddf3d320cb1ed62
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -247,11 +247,11 @@ spec:
             - name: SCREEN_PROXY_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: zeyluna-secrets
+                  name: rakazo-secrets
                   key: SCREEN_PROXY_SECRET
           envFrom:
             - configMapRef:
-                name: zeyluna-config
+                name: rakazo-config
           command:
             - node_modules/.bin/vite
             - preview
@@ -272,19 +272,19 @@ spec:
       volumes:
         - name: web-assets
           persistentVolumeClaim:
-            claimName: zeyluna-web-assets
+            claimName: rakazo-web-assets
       terminationGracePeriodSeconds: 60
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: zeyluna-web
+  name: rakazo-web
   labels:
-    zeyluna.example/phase: foundation
-  namespace: zeyluna
+    rakazo.example/phase: foundation
+  namespace: rakazo
 spec:
   selector:
-    app: zeyluna-web
+    app: rakazo-web
   ports:
     - port: 5173
       targetPort: 5173
@@ -292,14 +292,14 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: zeyluna-web-peers
-  namespace: zeyluna
+  name: rakazo-web-peers
+  namespace: rakazo
   labels:
-    zeyluna.example/phase: foundation
+    rakazo.example/phase: foundation
 spec:
   clusterIP: None
   selector:
-    app: zeyluna-web
+    app: rakazo-web
   ports:
     - port: 5173
       targetPort: 5173
@@ -307,10 +307,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: zeyluna-ingress-peers
+  name: rakazo-ingress-peers
   namespace: kube-system
   labels:
-    zeyluna.example/phase: foundation
+    rakazo.example/phase: foundation
 spec:
   clusterIP: None
   selector:

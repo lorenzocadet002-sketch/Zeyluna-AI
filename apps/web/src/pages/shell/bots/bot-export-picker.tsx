@@ -1,27 +1,27 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import type { Bot, GROK_BOT_EXPORT_PATH, Group } from "@zeyluna/contracts";
+import type { Bot, GROK_BOT_EXPORT_PATH } from "@rakazo/contracts";
 import {
   AGENT_IMPORT_MAX_BATCH,
   AGENT_IMPORT_MAX_TOTAL_LENGTH,
   GROK_BOT_EXPORT_MAX_LENGTH,
-  ZEYLUNA_BOT_EXPORT_PATH,
-} from "@zeyluna/contracts";
-import type { GrokBotGroup, ResolvedGrokBotGroup } from "@zeyluna/core";
+  RAKAZO_BOT_EXPORT_PATH,
+} from "@rakazo/contracts";
+import type { GrokBotGroup, ResolvedGrokBotGroup } from "@rakazo/core";
 import {
   AGENT_IMPORT_NOT_FOUND,
+  importBotBatch,
   newClientId,
   resolveGrokBotGroups,
-  restoreGrokBotGroups,
-} from "@zeyluna/core";
-import { Button, Checkbox, DialogFooter, FieldError, Label, SectionHeading } from "@zeyluna/ui-web";
+} from "@rakazo/core";
+import { Button, Checkbox, DialogFooter, FieldError, Label, SectionHeading } from "@rakazo/ui-web";
 import { Check, ChevronRight } from "lucide-react";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import { useMemo } from "react";
 import {
   agentImportErrorText,
   grokBotErrorText,
-  zeylunaExportErrorText,
-  zeylunaImportErrorText,
+  rakazoExportErrorText,
+  rakazoImportErrorText,
 } from "../../../lib/bots/agent-import-errors";
 import { useSave } from "../../../lib/query/query";
 import type { ExportBatch, ExportedBot } from "./use-agent-import-source";
@@ -46,7 +46,7 @@ export function BotExportPicker({
 }: {
   bots: readonly ExportedBot[];
   groups?: readonly GrokBotGroup[];
-  path: typeof GROK_BOT_EXPORT_PATH | typeof ZEYLUNA_BOT_EXPORT_PATH;
+  path: typeof GROK_BOT_EXPORT_PATH | typeof RAKAZO_BOT_EXPORT_PATH;
   batch: ExportBatch;
   setBatch: Dispatch<SetStateAction<ExportBatch>>;
   /** One import key per Bot, so a retried import returns the bot it made. */
@@ -59,7 +59,7 @@ export function BotExportPicker({
   onError: (err: unknown) => void;
 }) {
   const { t } = useLingui();
-  const zeyluna = path === ZEYLUNA_BOT_EXPORT_PATH;
+  const rakazo = path === RAKAZO_BOT_EXPORT_PATH;
   const importable = bots.filter((bot) => bot.refusal === undefined);
   const picked = importable.filter(({ id }) => !batch.unpicked.has(id) && !batch.created.has(id));
   const first = bots.map(({ id }) => batch.created.get(id)).find(Boolean);
@@ -71,8 +71,11 @@ export function BotExportPicker({
         available.set(bot.id, { id: bot.id, name: bot.name });
       }
     }
-    return resolveGrokBotGroups(groups, bots, available);
-  }, [groups, bots, importable, batch.created, batch.unpicked]);
+    return resolveGrokBotGroups(groups, bots, available, {
+      bots: batch.created,
+      groups: batch.createdGroups,
+    });
+  }, [groups, bots, importable, batch.created, batch.createdGroups, batch.unpicked]);
   const pickedGroups = previewGroups.filter(
     (group) =>
       group.status === "ready" &&
@@ -90,9 +93,9 @@ export function BotExportPicker({
   }
   function refusalText(result: { error: string; data?: Record<string, unknown> }): string {
     if (result.error === AGENT_IMPORT_NOT_FOUND) {
-      return (zeyluna ? zeylunaExportErrorText : grokBotErrorText)("not_export");
+      return (rakazo ? rakazoExportErrorText : grokBotErrorText)("not_export");
     }
-    return (zeyluna ? zeylunaImportErrorText : agentImportErrorText)(result) ?? result.error;
+    return (rakazo ? rakazoImportErrorText : agentImportErrorText)(result) ?? result.error;
   }
   const keyFor = (id: string) => {
     const known = keys.current.get(id);
@@ -103,71 +106,22 @@ export function BotExportPicker({
   };
   const importBots = useSave({
     save: async (request: { sent: ExportedBot[]; selectedGroupKeys: Set<string> }, client) => {
-      const botResults = request.sent.length
-        ? await client.bots.importMany({
-            agents: request.sent.map(({ id, content }) => ({
-              importKey: keyFor(id),
-              files: [{ path, content }],
-            })),
-          })
-        : [];
-      const created = new Map(batch.created);
-      botResults.forEach((result, index) => {
-        if ("bot" in result) created.set(request.sent[index]!.id, result.bot);
+      return importBotBatch({
+        sent: request.sent,
+        path,
+        keyFor,
+        groups,
+        bots,
+        createdBots: batch.created,
+        existingCreatedGroups: batch.createdGroups,
+        selectedGroupKeys: request.selectedGroupKeys,
+        importBots: (input) => client.bots.importMany(input),
+        importGroups: (groups) => client.bots.importGroups({ groups }),
       });
-      if (groups.length === 0 || request.selectedGroupKeys.size === 0) {
-        return {
-          botResults,
-          groupOutcome: {
-            resolvedGroups: [] as ResolvedGrokBotGroup[],
-            createdGroups: new Map<string, Group>(),
-            failedGroups: new Map<
-              string,
-              {
-                kind: "too_few" | "too_many" | "rpc";
-                result?: { error: string; data?: Record<string, unknown> };
-              }
-            >(),
-            hadPartialGroup: false,
-          },
-          groupError: undefined as unknown,
-        };
-      }
-      const createdSummary = new Map(
-        [...created.entries()].map(([rowId, bot]) => [rowId, { id: bot.id, name: bot.name }]),
-      );
-      try {
-        const groupOutcome = await restoreGrokBotGroups({
-          groups,
-          bots,
-          createdBots: createdSummary,
-          existingCreatedGroups: batch.createdGroups,
-          selectedGroupKeys: request.selectedGroupKeys,
-          importGroups: (chunk) => client.bots.importGroups({ groups: chunk }),
-        });
-        return { botResults, groupOutcome, groupError: undefined as unknown };
-      } catch (groupError) {
-        return {
-          botResults,
-          groupOutcome: {
-            resolvedGroups: [] as ResolvedGrokBotGroup[],
-            createdGroups: new Map<string, Group>(),
-            failedGroups: new Map<
-              string,
-              {
-                kind: "too_few" | "too_many" | "rpc";
-                result?: { error: string; data?: Record<string, unknown> };
-              }
-            >(),
-            hadPartialGroup: false,
-          },
-          groupError,
-        };
-      }
     },
-    onSaved: ({ botResults, groupOutcome, groupError }, request) => {
+    onSaved: (groupOutcome, request) => {
       onCreatingChange(false);
-      const created = new Map(batch.created);
+      const { createdBots: created, botResults, createdGroups } = groupOutcome;
       // Bots of this export not in this request keep why they were refused before.
       const reasons = new Map(
         [...batch.reasons].filter(
@@ -180,11 +134,8 @@ export function BotExportPicker({
       }
       botResults.forEach((result, index) => {
         const { id } = request.sent[index]!;
-        if ("bot" in result) created.set(id, result.bot);
-        else reasons.set(id, refusalText(result));
+        if ("error" in result) reasons.set(id, refusalText(result));
       });
-      const createdGroups = new Map(batch.createdGroups);
-      for (const [key, group] of groupOutcome.createdGroups) createdGroups.set(key, group);
       const groupReasons = new Map(
         [...batch.groupReasons].filter(
           ([key]) =>
@@ -198,7 +149,8 @@ export function BotExportPicker({
         else if (failure.result) groupReasons.set(key, refusalText(failure.result));
       }
       setBatch((current) => ({ ...current, created, reasons, createdGroups, groupReasons }));
-      if (groupError) {
+      if (groupOutcome.kind === "interrupted") {
+        const groupError = groupOutcome.error;
         onError(groupError);
         return;
       }
@@ -209,7 +161,7 @@ export function BotExportPicker({
         reasons.size === 0 &&
         groupReasons.size === 0 &&
         !groupOutcome.hadPartialGroup &&
-        (!zeyluna || !left)
+        (!rakazo || !left)
       ) {
         onImported(made);
       }
@@ -222,7 +174,7 @@ export function BotExportPicker({
   const importing = importBots.pending;
   const sendable = picked.filter(({ content }) => content.length <= GROK_BOT_EXPORT_MAX_LENGTH);
   const tooMuch =
-    zeyluna &&
+    rakazo &&
     (sendable.length > AGENT_IMPORT_MAX_BATCH ||
       sendable.reduce((sum, { content }) => sum + content.length, 0) >
         AGENT_IMPORT_MAX_TOTAL_LENGTH);
@@ -366,7 +318,7 @@ export function BotExportPicker({
       ) : null}
       {importable.length === 0 ? null : (
         <DialogFooter className="mt-4">
-          {first && (zeyluna || (!canImport && picked.length === 0)) ? (
+          {first && (rakazo || (!canImport && picked.length === 0)) ? (
             <Button
               variant={canImport ? "outline" : "default"}
               disabled={busy || importing}
@@ -383,7 +335,7 @@ export function BotExportPicker({
             >
               {importing ? (
                 <Trans>Importing…</Trans>
-              ) : zeyluna ? (
+              ) : rakazo ? (
                 <Plural value={picked.length} one="Import # bot" other="Import # bots" />
               ) : picked.length > 0 ? (
                 <Plural value={picked.length} one="Import # Bot" other="Import # Bots" />

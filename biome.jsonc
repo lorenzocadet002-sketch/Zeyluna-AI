@@ -24,11 +24,7 @@
       "!**/*.astro",
       "!**/apps/www/.astro",
       "!**/apps/www/.vercel",
-      "!**/apps/www/**/*.{css,json,mjs}",
-      "!**/apps/zeyluna-skin/src/recovered",
-      "!**/apps/zeyluna-skin/src/production",
-      "!**/apps/zeyluna-skin/src/zeyluna/animation",
-      "!**/apps/zeyluna-skin/manifests"
+      "!**/apps/www/**/*.{css,json,mjs}"
     ]
   },
   "plugins": [
@@ -75,7 +71,7 @@
                   "{chat-adapter-sendblue,mppx,novita-sandbox,railway,sendblue}",
                   "{chat-adapter-sendblue,mppx,novita-sandbox,railway,sendblue}/**"
                 ],
-                "message": "This is a vendor SDK. Extend the provider-neutral interface in `@zeyluna/adapter-kit`, implement it in `packages/adapters`, and load the SDK there with `import()`."
+                "message": "This is a vendor SDK. Extend the provider-neutral interface in `@rakazo/adapter-kit`, implement it in `packages/adapters`, and load the SDK there with `import()`."
               }
             ]
           }
@@ -111,18 +107,6 @@
     }
   },
   "overrides": [
-    {
-      // Supplied visual body: preserve its rendering code; typecheck and build still gate it.
-      "includes": ["apps/zeyluna-skin/**"],
-      "formatter": { "enabled": false },
-      "linter": {
-        "rules": {
-          "suspicious": { "noExplicitAny": "off" },
-          "a11y": { "noLabelWithoutControl": "off" },
-          "style": { "useImportType": "off" }
-        }
-      }
-    },
     {
       "includes": ["apps/mobile/**", "packages/chat-ui/**"],
       "linter": {

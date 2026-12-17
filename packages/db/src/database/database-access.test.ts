@@ -22,8 +22,8 @@ vi.mock("pg", async (importActual) => ({
   },
 }));
 
-const owner = "postgres://zeyluna:owner-password@postgres:5432/zeyluna";
-const runtime = "postgres://zeyluna_app:app-password@postgres:5432/zeyluna";
+const owner = "postgres://rakazo:owner-password@postgres:5432/rakazo";
+const runtime = "postgres://rakazo_app:app-password@postgres:5432/rakazo";
 
 describe("databaseUrls", () => {
   it("migrates as the owner and runs the app as the runtime login", () => {
@@ -44,7 +44,7 @@ describe("databaseUrls", () => {
   });
 
   it("treats two URLs for the same login as shared", () => {
-    const sameLogin = "postgres://zeyluna:owner-password@127.0.0.1:5433/zeyluna";
+    const sameLogin = "postgres://rakazo:owner-password@127.0.0.1:5433/rakazo";
     expect(databaseUrls({ DATABASE_URL: sameLogin, DATABASE_MIGRATION_URL: owner }).separate).toBe(
       false,
     );
@@ -57,19 +57,19 @@ describe("databaseUrls", () => {
 
 describe("rowSecurityWarning", () => {
   it("is silent when the policies apply", () => {
-    expect(rowSecurityWarning({ enforced: true, role: "zeyluna_app" })).toBeUndefined();
+    expect(rowSecurityWarning({ enforced: true, role: "rakazo_app" })).toBeUndefined();
   });
 
   it("says to rerun db:migrate when the bypass key is stale", () => {
-    expect(rowSecurityWarning({ enforced: true, role: "zeyluna_app", systemBlocked: true })).toMatch(
+    expect(rowSecurityWarning({ enforced: true, role: "rakazo_app", systemBlocked: true })).toMatch(
       /db:migrate/,
     );
   });
 
   it("names the login and why it bypasses the policies", () => {
     expect(
-      rowSecurityWarning({ enforced: false, role: "zeyluna", reason: "is a superuser" }),
-    ).toContain("connects as zeyluna, which is a superuser");
+      rowSecurityWarning({ enforced: false, role: "rakazo", reason: "is a superuser" }),
+    ).toContain("connects as rakazo, which is a superuser");
   });
 });
 
@@ -96,14 +96,14 @@ describe("provisionRuntimeRole", () => {
     sent.length = 0;
     await provisionRuntimeRole(owner, runtime);
     const setPassword = sent.find((sql) => sql.includes("PASSWORD"));
-    expect(setPassword).toMatch(/^CREATE ROLE "zeyluna_app" LOGIN PASSWORD 'SCRAM-SHA-256\$4096:/);
+    expect(setPassword).toMatch(/^CREATE ROLE "rakazo_app" LOGIN PASSWORD 'SCRAM-SHA-256\$4096:/);
     expect(sent.join("\n")).not.toContain("app-password");
   });
 });
 
 describe("timeZoneWarning", () => {
   const session = (zone: string) =>
-    ({ $queryRawUnsafe: async () => [{ zone, login: "zeyluna_app", database: "zeyluna" }] }) as never;
+    ({ $queryRawUnsafe: async () => [{ zone, login: "rakazo_app", database: "rakazo" }] }) as never;
 
   it.each(["UTC", "Etc/UTC", "GMT", "Etc/GMT", "GMT0", "Etc/GMT+0", "Greenwich", "Zulu"])(
     "stays quiet for %s",
@@ -114,8 +114,8 @@ describe("timeZoneWarning", () => {
 
   it("warns for a zone with an offset, naming the database and the login", async () => {
     const warning = await timeZoneWarning(session("Europe/London"));
-    expect(warning).toContain("ALTER DATABASE zeyluna SET timezone TO 'UTC'");
-    expect(warning).toContain("ALTER ROLE zeyluna_app");
+    expect(warning).toContain("ALTER DATABASE rakazo SET timezone TO 'UTC'");
+    expect(warning).toContain("ALTER ROLE rakazo_app");
     expect(warning).not.toContain("db:migrate");
   });
 });

@@ -9,7 +9,7 @@ import type {
   VaultPolicy,
   VaultRevealed,
   VaultUse,
-} from "@zeyluna/contracts";
+} from "@rakazo/contracts";
 import {
   cardExpiry,
   isIdentityConfirmationRequired,
@@ -19,15 +19,15 @@ import {
   vaultImportCounts,
   vaultImportProblems,
   vaultKind,
-} from "@zeyluna/contracts";
-import { vaultBotChoices, vaultBotsChoosable } from "@zeyluna/core";
+} from "@rakazo/contracts";
+import { vaultBotChoices, vaultBotsChoosable } from "@rakazo/core";
 import {
   vaultBotsNote,
   vaultImportProblemLines,
   vaultImportText,
   vaultOwnSpaceNote,
   vaultSaveNotice,
-} from "@zeyluna/i18n/vault";
+} from "@rakazo/i18n/vault";
 import { useQuery } from "@tanstack/react-query";
 import * as Clipboard from "expo-clipboard";
 import type { NativeStackNavigationOptions } from "expo-router";
@@ -505,7 +505,7 @@ function VaultItems({ spaceId }: { spaceId: string | undefined }) {
             </View>
           </MenuView>
         ) : null}
-        {items && items.length >= VAULT_SEARCH_MIN_ITEMS ? (
+        {items && (items.length >= VAULT_SEARCH_MIN_ITEMS || query.trim()) ? (
           <ListSearchInput query={query} setQuery={setQuery} />
         ) : null}
         {kinds.length > 1 ? (

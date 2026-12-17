@@ -2,6 +2,7 @@ import type {
   Composio,
   ConnectedAccountStatus,
   ToolRouterCreateSessionConfig,
+  ToolRouterSession,
 } from "@composio/core";
 import type {
   AdapterContext,
@@ -11,10 +12,10 @@ import type {
   ConnectorEvent,
   ConnectorTool,
   ManagedConnectorProvider,
-} from "@zeyluna/adapter-kit";
-import { ConnectorAuthUnavailableError } from "@zeyluna/adapter-kit";
-import { isVitestRuntime } from "@zeyluna/core/node/test-runtime";
-import { bestEffort, getLogger } from "@zeyluna/logging";
+} from "@rakazo/adapter-kit";
+import { ConnectorAuthUnavailableError } from "@rakazo/adapter-kit";
+import { isVitestRuntime } from "@rakazo/core/node/test-runtime";
+import { bestEffort, getLogger } from "@rakazo/logging";
 import { collectPages, filterCatalog } from "../../../integrations/connector-catalog.js";
 import { isLazyCatalogControlRoute } from "../../../tools/lazy-tool-catalog.js";
 import { connectedCalendarProvider } from "./calendar.js";
@@ -80,10 +81,10 @@ function rethrowSanitizedIntegrationError(error: unknown): never {
 
 type SdkSession = Awaited<ReturnType<Composio["create"]>>;
 
-export type ComposioSession = Pick<
-  SdkSession,
-  "sessionId" | "toolkits" | "tools" | "execute" | "authorize"
->;
+export type ComposioSession = Pick<SdkSession, "sessionId" | "toolkits" | "tools" | "authorize"> & {
+  // The SDK's session interface leaves out the request options its class accepts.
+  execute: ToolRouterSession<unknown, unknown, never>["execute"];
+};
 
 /** The Composio SDK surface the connector uses; offline tests inject a stateful fake. */
 export type ComposioClient = {
@@ -485,7 +486,7 @@ export class ComposioConnector implements ComposioProvider {
   }
 
   private async loadDirectory(): Promise<ToolkitDirectoryEntry[]> {
-    const session = await this.sessionFor("__zeyluna_catalog__");
+    const session = await this.sessionFor("__rakazo_catalog__");
     const [toolkits, metadata] = await Promise.all([
       collectPages((cursor) => session.toolkits({ limit: 50, cursor })),
       // Without this lookup every app stays listed, as before.
@@ -704,10 +705,12 @@ export class ComposioConnector implements ComposioProvider {
         item.args = await this.prepareFileInputs(item.tool, item.args, context);
       }
       for (const item of planned) {
+        context.signal.throwIfAborted();
         const result = await session.execute(
           item.tool,
           item.args,
           item.account && item.pinCount > 1 ? { account: item.account } : undefined,
+          { signal: context.signal },
         );
         // A failed or hook-blocked call can come back with an empty error.
         if (result.error || result.resultType !== "completed") {
@@ -750,6 +753,9 @@ export class ComposioConnector implements ComposioProvider {
         message: withRecoveryHint(sanitizeIntegrationError(error)),
         ...(logIds.length > 0 ? { logIds } : {}),
       };
+      // Composio may have run a cancelled call. Ending without a result leaves its effect
+      // uncertain, so a resumed run verifies it instead of sending it again.
+      context.signal.throwIfAborted();
     }
   }
 

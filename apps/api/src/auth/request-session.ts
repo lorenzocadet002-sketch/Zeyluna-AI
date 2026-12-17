@@ -1,7 +1,7 @@
-import type { Auth } from "@zeyluna/auth";
-import type { PrismaClient } from "@zeyluna/db";
-import { IsolationError, requireMembershipStatus, SpacePausedError, spacePaused } from "@zeyluna/db";
-import { enrichLogContext, warnExpectedFailure } from "@zeyluna/logging";
+import type { Auth } from "@rakazo/auth";
+import type { PrismaClient } from "@rakazo/db";
+import { IsolationError, requireMembershipStatus, SpacePausedError, spacePaused } from "@rakazo/db";
+import { enrichLogContext, warnExpectedFailure } from "@rakazo/logging";
 import type { Hono, MiddlewareHandler } from "hono";
 
 import { noStore } from "../http/no-store.js";
@@ -59,11 +59,14 @@ export function requestSessions({ auth, prisma }: { auth: Auth; prisma: PrismaCl
   const requestSession = async (
     request: Request,
     disableRefresh = false,
-    spaceId = request.headers.get("x-zeyluna-space-id"),
+    spaceId = request.headers.get("x-rakazo-space-id"),
   ) => {
     // The bearer plugin turns a signed `Authorization: Bearer` into the session cookie.
     const session = await readSession(request, disableRefresh);
     if (!session?.user) return null;
+    // A background request may outlive the browser account that started it.
+    const expectedUserId = request.headers.get("x-rakazo-expected-user-id");
+    if (expectedUserId !== null && expectedUserId !== session.user.id) return null;
     const membership = await actorFromMembership(
       requireMembershipStatus(prisma, session.user, spaceId, session.session),
     );

@@ -1,10 +1,10 @@
-import type { PageLiveBinding } from "@zeyluna/contracts";
+import type { PageLiveBinding } from "@rakazo/contracts";
 import {
   PAGE_LIVE_ARGS_MAX_BYTES,
   PAGE_LIVE_SOURCES_MAX,
   PAGE_SOURCE_ID_MAX_LENGTH,
   PageLiveBindingSchema,
-} from "@zeyluna/contracts";
+} from "@rakazo/contracts";
 import { transform } from "sucrase";
 
 /**
@@ -96,7 +96,7 @@ export function declaredSources(source: string): string {
       return [id, { ...rest, live: { refreshSeconds: live.refreshSeconds } }];
     }),
   );
-  return `globalThis.__zeylunaPageSources=${JSON.stringify(visible)};`;
+  return `globalThis.__rakazoPageSources=${JSON.stringify(visible)};`;
 }
 
 /**

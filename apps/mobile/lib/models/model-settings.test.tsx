@@ -5,10 +5,10 @@ import type {
   ModelCatalogEntry,
   ModelCredential,
   ModelRoleView,
-} from "@zeyluna/contracts";
+} from "@rakazo/contracts";
 
-import { MAX_MODEL_CONTEXT_WINDOW, MAX_MODEL_MAX_TOKENS } from "@zeyluna/contracts";
-import { deferred } from "@zeyluna/core/test-async";
+import { MAX_MODEL_CONTEXT_WINDOW, MAX_MODEL_MAX_TOKENS } from "@rakazo/contracts";
+import { deferred } from "@rakazo/core/test-async";
 import { notifyManager } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act, createElement, useEffect } from "react";
@@ -35,7 +35,7 @@ const { push, back, replace, params, rpcCalls, saved, pinnedTo, focus } = vi.hoi
   pinnedTo: (spaceId: string) => ({
     apiBase: "https://app.example.test",
     sessionGeneration: 1,
-    headers: { "x-zeyluna-space-id": spaceId },
+    headers: { "x-rakazo-space-id": spaceId },
   }),
   push: vi.fn(),
   back: vi.fn(),
@@ -897,7 +897,7 @@ it("reads and saves a Space override's model settings in that Space", async () =
     for (const procedure of ["models/credentials", "models/list", "models/saveModelSettings"])
       expect(
         rpcCalls.find(([called]) => called === procedure)?.[2]?.requestContext?.headers,
-      ).toEqual({ "x-zeyluna-space-id": "space-override" });
+      ).toEqual({ "x-rakazo-space-id": "space-override" });
   } finally {
     delete params.credentialId;
     delete params.modelId;
@@ -1146,6 +1146,11 @@ it("offers the image models the member's keys make and saves the one chosen", as
   await remount(async () => {
     await act(async () => root.render(createElement(Models)));
   });
+  expect(container.textContent).not.toContain("Image model");
+  const moreModels = [...container.querySelectorAll("button")].find((button) =>
+    button.textContent?.includes("More models"),
+  )!;
+  await act(async () => moreModels.click());
   expect(container.textContent).not.toContain("Video model");
   const row = [...container.querySelectorAll("button")].find((button) =>
     button.textContent?.includes("Draw 2"),
@@ -1170,6 +1175,21 @@ it("offers the image models the member's keys make and saves the one chosen", as
       ),
     ).toBe(true),
   );
+});
+
+it("promotes the computer-use model when the main model cannot see images", async () => {
+  saved.roleSettings = {
+    primary: { provider: "openai-compatible", modelId: "model-fixture", credentialId: "key" },
+    backups: [],
+    seesImages: false,
+  };
+  await remount(async () => {
+    await act(async () => root.render(createElement(Models)));
+  });
+  await vi.waitFor(() => expect(container.textContent).toContain("Computer-use model"));
+  const text = container.textContent ?? "";
+  expect(text.indexOf("Computer-use model")).toBeLessThan(text.indexOf("Providers"));
+  expect(text).not.toContain("More models");
 });
 
 it("offers a retry when the first load fails, then shows the model lists", async () => {

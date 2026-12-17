@@ -1,5 +1,10 @@
 import { i18n } from "@lingui/core";
-import type { RunErrorTranslator } from "@zeyluna/core";
+import { t } from "@lingui/core/macro";
+import type { RunErrorTranslator } from "@rakazo/core";
+
+export function modelRetryLabel() {
+  return t`Retrying the model request…`;
+}
 
 /** Static descriptors keep shared run-error messages in Lingui extraction. */
 export const translateRunError: RunErrorTranslator = (message, values) => {
@@ -48,10 +53,10 @@ export const translateRunError: RunErrorTranslator = (message, values) => {
         message: "The sign-in token expired or was revoked. Connect that model provider again.",
         values,
       });
-    case "Connect your own API key in Models or choose Zeyluna credits in Billing.":
+    case "Connect your own API key in Models or choose Rakazo credits in Billing.":
       return i18n._({
-        id: "Connect your own API key in Models or choose Zeyluna credits in Billing.",
-        message: "Connect your own API key in Models or choose Zeyluna credits in Billing.",
+        id: "Connect your own API key in Models or choose Rakazo credits in Billing.",
+        message: "Connect your own API key in Models or choose Rakazo credits in Billing.",
         values,
       });
     case "The model provider returned an error.":

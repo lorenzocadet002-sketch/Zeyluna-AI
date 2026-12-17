@@ -6,24 +6,25 @@ export type CliConfig = { url: string; key: string };
 
 export function configPath(env: NodeJS.ProcessEnv = process.env): string {
   const base = env.XDG_CONFIG_HOME || path.join(homedir(), ".config");
-  return path.join(base, "zeyluna", "config.json");
+  return path.join(base, "rakazo", "config.json");
 }
 
-/** The server and key to use: environment first, then what `zeyluna login` saved. */
+/** The server and key to use: environment first, then what `rakazo login` saved. */
 export async function loadConfig(env: NodeJS.ProcessEnv = process.env): Promise<CliConfig | null> {
   const fromEnv = (url: string, key: string) => ({ url: url.replace(/\/+$/, ""), key });
   // The environment alone is enough; a broken saved file must not stand in its way.
-  if (env.ZEYLUNA_URL && env.ZEYLUNA_API_KEY) return fromEnv(env.ZEYLUNA_URL, env.ZEYLUNA_API_KEY);
+  if (env.RAKAZO_URL && env.RAKAZO_API_KEY) return fromEnv(env.RAKAZO_URL, env.RAKAZO_API_KEY);
   let saved: Partial<CliConfig> = {};
   try {
     saved = JSON.parse(await readFile(configPath(env), "utf8")) as Partial<CliConfig>;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
   }
-  const url = env.ZEYLUNA_URL || saved.url;
+  const url = env.RAKAZO_URL || saved.url;
   // A saved key goes only to the server it was saved for, never to one the environment names.
-  const sameServer = !env.ZEYLUNA_URL || env.ZEYLUNA_URL.replace(/\/+$/, "") === saved.url;
-  const key = env.ZEYLUNA_API_KEY || (sameServer ? saved.key : undefined);
+  const sameServer =
+    !env.RAKAZO_URL || env.RAKAZO_URL.replace(/\/+$/, "") === saved.url?.replace(/\/+$/, "");
+  const key = env.RAKAZO_API_KEY || (sameServer ? saved.key : undefined);
   return url && key ? { url: url.replace(/\/+$/, ""), key } : null;
 }
 

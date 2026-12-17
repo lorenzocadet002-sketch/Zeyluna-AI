@@ -6,23 +6,23 @@ import {
   isInternalHostname,
   isNonPublicAddress,
   normalizeHost,
-} from "@zeyluna/contracts";
+} from "@rakazo/contracts";
 import {
   parseRetryAfter,
   ResponseTooLargeError,
   readBoundedResponseBytes,
   withAbort,
-} from "@zeyluna/core";
+} from "@rakazo/core";
 import type { Dispatcher } from "undici";
 import type { ResolvedAddress, ResolveHostname } from "../network/network-address.js";
-import { egressRefused } from "../network/network-address.js";
+import { egressRefused, privateAddressReason } from "../network/network-address.js";
 import { createCheckedProxyDispatcher } from "../network/proxy-dispatcher.js";
 import { dispatcherFetch, fetchPairedWithDispatcher } from "../network/undici-fetch.js";
 
 const DEFAULT_TIMEOUT_MS = 15_000;
 const DEFAULT_MAX_BYTES = 5 * 1024 * 1024;
 const MAX_REDIRECTS = 5;
-const DEFAULT_USER_AGENT = "Zeyluna/0.1 (+https://github.com/lorenzocadet002-sketch/Zeyluna-AI)";
+const DEFAULT_USER_AGENT = "Rakazo/0.1 (+https://github.com/elie222/rakazo)";
 
 export class WebHttpError extends Error {
   constructor(
@@ -439,7 +439,7 @@ async function readBodyPrefix(
 
 function assertPublicAddresses(addresses: ResolvedAddress[]): void {
   if (addresses.length === 0 || addresses.some((entry) => isNonPublicAddress(entry.address))) {
-    throw new Error("URL resolves to a private address");
+    throw new Error(`URL ${privateAddressReason(addresses)}`);
   }
 }
 
