@@ -4,6 +4,12 @@ root="$(cd "$(dirname "$0")" && pwd)"
 src="$root/install-images.sh"
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
+# The installer must download Compose files from the same Zeyluna repository
+# whose tags it inspects; a stale upstream raw URL silently reintroduces Rakazo.
+grep -Fq 'readonly REPO_PATH="lorenzocadet002-sketch/Zeyluna-AI"' "$src" || fail "installer repository path is not Zeyluna"
+grep -Fq 'download_base="https://raw.githubusercontent.com/${REPO_PATH}/${ref}/infra/compose"' "$src" || fail "Compose download base is not derived from the Zeyluna repository"
+! grep -Fq 'raw.githubusercontent.com/elie222/rakazo/' "$src" || fail "installer still downloads Compose files from upstream Rakazo"
+
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/install-images-cleanup-smoke.XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT
 
