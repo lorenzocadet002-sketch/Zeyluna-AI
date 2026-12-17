@@ -15,8 +15,8 @@ setting() {
 # `latest` (the default) the newest stable release.
 image_tag=$(setting RAKAZO_IMAGE_TAG)
 image=$(setting RAKAZO_IMAGE)
-readonly REPO_URL="https://github.com/elie222/rakazo"
-readonly OFFICIAL_IMAGE="ghcr.io/elie222/rakazo/app"
+readonly REPO_URL="https://github.com/lorenzocadet002-sketch/Zeyluna-AI"
+readonly OFFICIAL_IMAGE="ghcr.io/lorenzocadet002-sketch/zeyluna-ai/app"
 # Set on first download, since `latest` needs a network lookup that --local and --offline skip.
 download_base="${RAKAZO_DOWNLOAD_BASE:-}"
 while [[ "$download_base" == */ ]]; do
@@ -26,7 +26,7 @@ case "$download_base" in
   https://*) ;;
   *)
     if [[ -n "${RAKAZO_DOWNLOAD_BASE:-}" ]]; then
-      echo "Rakazo setup failed: RAKAZO_DOWNLOAD_BASE must use https." >&2
+      echo "Zeyluna AI setup failed: RAKAZO_DOWNLOAD_BASE must use https." >&2
       exit 1
     fi
     ;;
@@ -241,7 +241,7 @@ curl_download() {
 # updater does. The ref listing is what `git ls-remote` reads, and needs no git or API token.
 latest_release() {
   local refs tag=""
-  refs=$(mktemp "${TMPDIR:-/tmp}/rakazo-refs.XXXXXX")
+  refs=$(mktemp "${TMPDIR:-/tmp}/zeyluna-refs.XXXXXX")
   if curl_download "${REPO_URL}.git/info/refs?service=git-upload-pack" "$refs"; then
     # Each advertised ref is "<length><sha> <name>", so a full tag name follows the space.
     tag=$(grep -aoE ' refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$' "$refs" | sed 's|^ refs/tags/||' |
