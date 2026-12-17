@@ -1,9 +1,6 @@
 /** The repository a stock Zeyluna AI deployment tracks. */
 export const OFFICIAL_REPO_URL = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI";
-/**
- * The same repository under the organization it is moving to. GitHub redirects the old address, so
- * an install cloned from either one tracks the official repository and pulls its published images.
- */
+/** Only this repository is the official Zeyluna distribution for update-channel decisions. */
 const OFFICIAL_REPO_URLS = [OFFICIAL_REPO_URL];
 export const DEFAULT_UPDATE_REMOTE = "origin";
 

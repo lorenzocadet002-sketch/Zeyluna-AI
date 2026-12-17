@@ -61,6 +61,7 @@ describe("image references", () => {
   });
 
   it("accepts registry paths with a host and rejects anything else", () => {
+    expect(OFFICIAL_SERVER_IMAGE).toBe("ghcr.io/lorenzocadet002-sketch/zeyluna-ai/app");
     expect(isValidImageName(OFFICIAL_SERVER_IMAGE)).toBe(true);
     expect(isValidImageName("ghcr.io:5000/owner/app")).toBe(true);
     expect(isValidImageName("rakazo/app")).toBe(true);

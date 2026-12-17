@@ -77,4 +77,6 @@ L'origine du code et les obligations de licence restent explicitement documenté
 
 ## Limites de cet état
 
-Cet inventaire est un relevé initial ciblé à partir de l'arbre Git et des fichiers cités. Il ne constitue pas encore une recherche exhaustive de toutes les occurrences dans les 8 710 fichiers, une analyse complète du graphe des dépendances, une exécution de tests, ni une preuve que chaque option cloud est facultative à l'exécution. Aucun code applicatif n'a été modifié dans ce commit.
+Cet inventaire est un relevé initial ciblé à partir de l'arbre Git et des fichiers cités. Il ne constitue pas encore une recherche exhaustive de toutes les occurrences dans les 8 710 fichiers, une analyse complète du graphe des dépendances, une exécution de tests, ni une preuve que chaque option cloud est facultative à l'exécution.
+
+Depuis ce relevé initial, une première tranche de code a été modifiée sur la branche de travail : identité du dépôt officiel d'updates, espace de noms GHCR, valeurs par défaut de l'installateur et fichiers Compose. Ces modifications sont proposées dans la PR brouillon #1 et ne sont pas encore validées par CI.
