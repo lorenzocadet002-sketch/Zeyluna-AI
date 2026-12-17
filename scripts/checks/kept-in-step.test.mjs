@@ -83,4 +83,3 @@ test("table column widths are capped at the cell's own max-width", () => {
     ),
   );
 });
-
