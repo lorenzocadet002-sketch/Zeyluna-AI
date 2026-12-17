@@ -869,6 +869,8 @@ for (const failure of ["load", "save"] as const) {
       // A cookie event on the original session must still refresh that server's identity.
       const beforeCookie = monitoringRequests;
       await previous.evaluate(() => {
+        // This E2E case must exercise a legacy document.cookie write to trigger the browser event.
+        // biome-ignore lint/suspicious/noDocumentCookie: intentional cookie mutation in the browser test.
         document.cookie = `monitoring-test=${Date.now()}; path=/`;
       });
       await expect.poll(() => monitoringRequests).toBeGreaterThan(beforeCookie);

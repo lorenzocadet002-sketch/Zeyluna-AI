@@ -11,7 +11,6 @@ import type { PrismaClient } from "@rakazo/db";
 import {
   allowedComputerSizes,
   COMPUTER_SIZE_PLAN_SELECT,
-  chosenComputerSize,
   effectiveComputerSize,
   publishOrganizationChange,
   runAsSystem,
@@ -29,8 +28,6 @@ async function planSizes(prisma: PrismaClient, organizationId: string) {
   });
   return allowedComputerSizes(organization);
 }
-
-const savedSizeOf = (stored: string) => ComputerSizeSchema.catch("standard").parse(stored);
 
 /** A size saved for an account or Space. One no longer offered reads as never chosen, and says so. */
 function storedChoice(stored: string | null, column: string): ComputerSize | null {
