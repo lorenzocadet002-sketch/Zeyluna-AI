@@ -20,7 +20,11 @@ L'origine du code et les obligations de licence restent explicitement documenté
 - L'arbre Git récursif contenait 8 710 fichiers suivis.
 - Le dépôt de travail est un monorepo pnpm/Turbo avec des applications API, web, desktop, mobile, CLI et des paquets partagés.
 - Le socle d'auto-hébergement inclut PostgreSQL, API, worker, web et un superviseur Docker local.
-- Les fichiers `.env.example` et Compose définissent `SANDBOX_PROVIDER=docker` comme fournisseur par défaut ; le stockage local `DATA_DIR` est disponible. Les fournisseurs de machines distantes et le stockage objet sont configurables en option.
+- Le code de résolution du fournisseur de sandbox choisit `docker` par défaut. Le Compose des images publiées et son exemple d'environnement utilisent également Docker local.
+- Le Compose de production de base garde une topologie E2B distante ; le fichier `docker-compose.prod.docker.yml` est l'overlay explicite qui active le superviseur local et remplace ce choix par Docker. L'absence de clé distante fait résoudre un fournisseur distant en `none`, pas en fournisseur payant fonctionnel.
+- Le stockage de clés est `encrypted` par défaut et le gestionnaire de clés est `local` par défaut. Le stockage objet est optionnel et activé par configuration ; `REMOTE_DISK_PROVIDER` et `CLOUD_AGENT_PROVIDER` sont désactivés dans l'exemple d'environnement.
+- L'analytics produit est désactivée si `ANALYTICS_PROVIDER` n'est pas défini ; les DSN Sentry ne sont pas renseignés par défaut.
+- Le fournisseur web est keyless HTTP par défaut dans le code. L'exemple images sélectionnait explicitement Parallel avant cette passe ; il a été ramené à `keyless-http` afin que le parcours standard n'utilise pas un service hébergé supplémentaire. DuckDuckGo HTML et Readability restent des accès Internet, mais ne nécessitent ni clé API ni abonnement.
 
 ## Dépendances Rakazo observées
 
@@ -79,4 +83,4 @@ L'origine du code et les obligations de licence restent explicitement documenté
 
 Cet inventaire est un relevé initial ciblé à partir de l'arbre Git et des fichiers cités. Il ne constitue pas encore une recherche exhaustive de toutes les occurrences dans les 8 710 fichiers, une analyse complète du graphe des dépendances, une exécution de tests, ni une preuve que chaque option cloud est facultative à l'exécution.
 
-Depuis ce relevé initial, une première tranche de code a été modifiée sur la branche de travail : identité du dépôt officiel d'updates, espace de noms GHCR, valeurs par défaut de l'installateur et fichiers Compose. Ces modifications sont proposées dans la PR brouillon #1 et ne sont pas encore validées par CI.
+Depuis ce relevé initial, une première tranche de code a été modifiée sur la branche de travail : identité du dépôt officiel d'updates, espace de noms GHCR, valeurs par défaut de l'installateur et fichiers Compose, User-Agent des fournisseurs web, et sélection du fournisseur web keyless dans l'exemple d'installation. Ces modifications sont proposées dans la PR brouillon #1 et ne sont pas encore validées par CI.
