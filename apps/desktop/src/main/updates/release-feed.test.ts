@@ -55,6 +55,23 @@ it("requires every selected platform and rejects feeds naming absent assets", ()
   }
 });
 
+it("configures non-macOS desktop builds for the release repository", () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), "release-feed-non-mac-"));
+  try {
+    const file = path.join(root, "package.json");
+    writeFileSync(file, JSON.stringify({ build: { win: { target: ["nsis"] }, linux: { target: ["AppImage"] } } }));
+    const result = spawnSync(process.execPath, [script, file], {
+      env: { ...process.env, GITHUB_REPOSITORY: "example-owner/zeyluna-ai" },
+    });
+    expect(result.status, result.stderr.toString()).toBe(0);
+    expect(JSON.parse(readFileSync(file, "utf8")).build.publish).toEqual([
+      { provider: "github", owner: "example-owner", repo: "zeyluna-ai" },
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it.each([undefined, "false", "true", "invalid"])("selects release platforms for %j", (setting) => {
   const workflow = parse(
     readFileSync(

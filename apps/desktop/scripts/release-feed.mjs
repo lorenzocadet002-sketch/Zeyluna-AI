@@ -18,7 +18,9 @@ if (verify) {
   }
 } else {
   const config = JSON.parse(readFileSync(file, "utf8"));
-  if (!config.build?.mac) throw new Error("Expected a desktop build configuration.");
+  if (!config.build || typeof config.build !== "object" || Array.isArray(config.build)) {
+    throw new Error("Expected an Electron Builder configuration.");
+  }
   config.build.publish = [{ provider: "github", owner, repo }];
   writeFileSync(file, `${JSON.stringify(config, null, 2)}\n`);
 }
