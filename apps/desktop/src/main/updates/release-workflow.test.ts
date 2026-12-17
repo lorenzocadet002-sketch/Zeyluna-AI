@@ -105,11 +105,11 @@ describe("desktop release workflow", () => {
 
   it("pins every platform update feed to the official GitHub owner and repo", () => {
     expect(workflow).toContain('grep -Fqx "provider: github"');
-    expect(workflow).toContain('owner: $owner');
-    expect(workflow).toContain('repo: $repo');
+    expect(workflow).toContain("owner: $owner");
+    expect(workflow).toContain("repo: $repo");
     expect(workflow).toContain("$env:GITHUB_REPOSITORY.Split('/')");
-    expect(workflow).not.toContain('owner: elie222');
-    expect(workflow).not.toContain('repo: rakazo');
+    expect(workflow).not.toContain("owner: elie222");
+    expect(workflow).not.toContain("repo: rakazo");
     expect(workflow).toContain("Verify Linux update feed is pinned to the official GitHub channel");
     expect(workflow).toContain("Windows update config missing");
     expect(workflow).toContain("RELEASE_VERSION:");

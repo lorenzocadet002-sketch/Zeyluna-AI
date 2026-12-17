@@ -59,7 +59,10 @@ it("configures non-macOS desktop builds for the release repository", () => {
   const root = mkdtempSync(path.join(os.tmpdir(), "release-feed-non-mac-"));
   try {
     const file = path.join(root, "package.json");
-    writeFileSync(file, JSON.stringify({ build: { win: { target: ["nsis"] }, linux: { target: ["AppImage"] } } }));
+    writeFileSync(
+      file,
+      JSON.stringify({ build: { win: { target: ["nsis"] }, linux: { target: ["AppImage"] } } }),
+    );
     const result = spawnSync(process.execPath, [script, file], {
       env: { ...process.env, GITHUB_REPOSITORY: "example-owner/zeyluna-ai" },
     });
