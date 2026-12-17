@@ -41,11 +41,10 @@ jobs:
       - id: areas
         run: bash .github/scripts/changed-areas.sh >> "$GITHUB_OUTPUT"
 
-  # Pull requests run these on Depot (.depot/workflows/ci.yml calls the same file), which leaves
-  # GitHub's runners for Web E2E, native computer, publishing and deploys.
+  # The same gated test suites run on GitHub-hosted runners for pull requests and main pushes.
   tests:
     name: Tests
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     uses: ./.github/workflows/test-suites.yml
     with:
       runner: ubuntu-latest
