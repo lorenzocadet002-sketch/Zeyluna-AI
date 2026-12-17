@@ -92,7 +92,7 @@ cleanup() {
 trap cleanup EXIT
 
 fail() {
-  echo "Rakazo setup failed: $*" >&2
+  echo "Zeyluna AI setup failed: $*" >&2
   exit 1
 }
 
@@ -509,7 +509,7 @@ validate_required_secrets
 warn_unpassed_settings
 
 if [[ "$prepare_only" == true ]]; then
-  echo "Rakazo files are ready. Edit .env, then run: bash install-images.sh"
+  echo "Zeyluna AI files are ready. Edit .env, then run: bash install-images.sh"
   exit 0
 fi
 
@@ -543,4 +543,4 @@ else
 fi
 remove_replaced_images
 
-echo "Rakazo is starting at http://127.0.0.1:5173"
+echo "Zeyluna AI is starting at http://127.0.0.1:5173"
