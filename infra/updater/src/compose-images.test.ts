@@ -70,10 +70,10 @@ describe("the images compose file", () => {
       "worker",
     ]);
     for (const service of appServices) {
-      expect(compose.services[service]?.image).toContain("ghcr.io/${PUBLISHED_IMAGE_REPO}/app");
+      expect(compose.services[service]?.image).toContain(`ghcr.io/${PUBLISHED_IMAGE_REPO}/app`);
       expect(compose.services[service]?.image).toContain("RAKAZO_IMAGE_TAG");
     }
-    expect(compose.services.computer?.image).toContain("ghcr.io/${PUBLISHED_IMAGE_REPO}/computer");
+    expect(compose.services.computer?.image).toContain(`ghcr.io/${PUBLISHED_IMAGE_REPO}/computer`);
     expect(compose.services.computer?.pull_policy).toBe("missing");
     expect(compose.services.computer?.image).toContain("RAKAZO_COMPUTER_IMAGE_TAG");
     expect(compose.services.postgres?.image).toMatch(
@@ -86,7 +86,7 @@ describe("the images compose file", () => {
     expect(firstPartyImageNames(null)).toEqual([]);
     expect(firstPartyImageNames(true)).toEqual([]);
     expect(firstPartyImageNames(7091)).toEqual([]);
-    expect(firstPartyImageNames("ghcr.io/${PUBLISHED_IMAGE_REPO}/computer:edge")).toEqual(["computer"]);
+    expect(firstPartyImageNames(`ghcr.io/${PUBLISHED_IMAGE_REPO}/computer:edge`)).toEqual(["computer"]);
   });
 
   it("defaults application and computer images to stable releases", () => {
@@ -103,7 +103,7 @@ describe("the images compose file", () => {
     const updater = compose.services.updater;
     expect(updater?.profiles).toEqual(["updater"]);
     expect(updater?.environment?.RAKAZO_COMPUTER_IMAGE).toBe(
-      interpolated("RAKAZO_COMPUTER_IMAGE", "ghcr.io/${PUBLISHED_IMAGE_REPO}/computer"),
+      interpolated("RAKAZO_COMPUTER_IMAGE", `ghcr.io/${PUBLISHED_IMAGE_REPO}/computer`),
     );
     expect(updater?.ports).toBeUndefined();
     expect(updater?.env_file).toBeUndefined();
