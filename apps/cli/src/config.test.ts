@@ -60,3 +60,25 @@ it("never sends a saved key to a server only the environment names", async () =>
     await rm(base, { recursive: true, force: true });
   }
 });
+
+it("accepts ZEYLUNA_* aliases and rejects conflicting forms", async () => {
+  const base = await mkdtemp(path.join(tmpdir(), "zeyluna-cli-"));
+  try {
+    expect(
+      await loadConfig({
+        XDG_CONFIG_HOME: base,
+        ZEYLUNA_URL: "https://zeyluna.example.test/",
+        ZEYLUNA_API_KEY: "rkz_alias",
+      }),
+    ).toEqual({ url: "https://zeyluna.example.test", key: "rkz_alias" });
+    await expect(
+      loadConfig({
+        XDG_CONFIG_HOME: base,
+        ZEYLUNA_URL: "https://a.example.test",
+        RAKAZO_URL: "https://b.example.test",
+      }),
+    ).rejects.toThrow(/differ/);
+  } finally {
+    await rm(base, { recursive: true, force: true });
+  }
+});

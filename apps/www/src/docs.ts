@@ -63,6 +63,7 @@ export const DOCS_NAV = [
     pages: [
       { slug: "self-host", label: "Overview" },
       { slug: "self-host-configuration", label: "Configuration" },
+      { slug: "connections", label: "Connections and destinations" },
       { slug: "self-host-secrets", label: "Secrets" },
       { slug: "self-host-production", label: "Production deployment" },
       { slug: "self-host-kubernetes", label: "Kubernetes (k3s)" },

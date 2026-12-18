@@ -1,6 +1,6 @@
 import { getRouter, isProcedure, ORPCError, onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import { NATIVE_DEVICE_HEADER } from "@rakazo/contracts";
+import { dualHeader, NATIVE_DEVICE_HEADER } from "@rakazo/contracts";
 import { databaseOutage } from "@rakazo/db";
 import { enrichLogContext } from "@rakazo/logging";
 import type { Hono } from "hono";
@@ -76,7 +76,7 @@ export function mountRpcRoute(
     if (actor) {
       enrichLogContext({ "user.id": actor.userId, "space.id": actor.spaceId });
     }
-    const requestedSpaceHeader = c.req.header("x-rakazo-space-id") ?? "";
+    const requestedSpaceHeader = dualHeader(c.req.raw.headers, "space-id") ?? "";
     const recheckKey =
       actor && session?.sessionId
         ? `${session.sessionId}:${requestedSpaceHeader}:${actor.spaceId}:${session.spacePaused}`
@@ -144,7 +144,9 @@ export function cookieAuthenticated(request: Request): boolean {
  */
 export function nativeDeviceRequest(request: Request): boolean {
   const bearer = request.headers.get("authorization")?.startsWith("Bearer ") === true;
-  return bearer ? request.headers.get("origin") === "rakazo://" : desktopDeviceRequest(request);
+  return bearer
+    ? ["rakazo://", "zeyluna://"].includes(request.headers.get("origin") ?? "")
+    : desktopDeviceRequest(request);
 }
 
 function desktopDeviceRequest(request: Request) {

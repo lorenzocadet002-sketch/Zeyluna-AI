@@ -9,22 +9,32 @@ export function configPath(env: NodeJS.ProcessEnv = process.env): string {
   return path.join(base, "rakazo", "config.json");
 }
 
-/** The server and key to use: environment first, then what `rakazo login` saved. */
+function aliased(env: NodeJS.ProcessEnv, zeyluna: string, legacy: string): string | undefined {
+  const current = env[zeyluna];
+  const old = env[legacy];
+  if (current && old && current.replace(/\/+$/, "") !== old.replace(/\/+$/, "")) {
+    throw new Error(`${zeyluna} and ${legacy} differ; set only one of them.`);
+  }
+  return current || old;
+}
+
+/** The server and key to use: environment first, then what `zeyluna login` saved. */
 export async function loadConfig(env: NodeJS.ProcessEnv = process.env): Promise<CliConfig | null> {
   const fromEnv = (url: string, key: string) => ({ url: url.replace(/\/+$/, ""), key });
+  const envUrl = aliased(env, "ZEYLUNA_URL", "RAKAZO_URL");
+  const envKey = aliased(env, "ZEYLUNA_API_KEY", "RAKAZO_API_KEY");
   // The environment alone is enough; a broken saved file must not stand in its way.
-  if (env.RAKAZO_URL && env.RAKAZO_API_KEY) return fromEnv(env.RAKAZO_URL, env.RAKAZO_API_KEY);
+  if (envUrl && envKey) return fromEnv(envUrl, envKey);
   let saved: Partial<CliConfig> = {};
   try {
     saved = JSON.parse(await readFile(configPath(env), "utf8")) as Partial<CliConfig>;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
   }
-  const url = env.RAKAZO_URL || saved.url;
+  const url = envUrl || saved.url;
   // A saved key goes only to the server it was saved for, never to one the environment names.
-  const sameServer =
-    !env.RAKAZO_URL || env.RAKAZO_URL.replace(/\/+$/, "") === saved.url?.replace(/\/+$/, "");
-  const key = env.RAKAZO_API_KEY || (sameServer ? saved.key : undefined);
+  const sameServer = !envUrl || envUrl.replace(/\/+$/, "") === saved.url?.replace(/\/+$/, "");
+  const key = envKey || (sameServer ? saved.key : undefined);
   return url && key ? { url: url.replace(/\/+$/, ""), key } : null;
 }
 

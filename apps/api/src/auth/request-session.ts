@@ -1,4 +1,5 @@
 import type { Auth } from "@rakazo/auth";
+import { dualHeader } from "@rakazo/contracts";
 import type { PrismaClient } from "@rakazo/db";
 import { IsolationError, requireMembershipStatus, SpacePausedError, spacePaused } from "@rakazo/db";
 import { enrichLogContext, warnExpectedFailure } from "@rakazo/logging";
@@ -59,13 +60,13 @@ export function requestSessions({ auth, prisma }: { auth: Auth; prisma: PrismaCl
   const requestSession = async (
     request: Request,
     disableRefresh = false,
-    spaceId = request.headers.get("x-rakazo-space-id"),
+    spaceId = dualHeader(request.headers, "space-id"),
   ) => {
     // The bearer plugin turns a signed `Authorization: Bearer` into the session cookie.
     const session = await readSession(request, disableRefresh);
     if (!session?.user) return null;
     // A background request may outlive the browser account that started it.
-    const expectedUserId = request.headers.get("x-rakazo-expected-user-id");
+    const expectedUserId = dualHeader(request.headers, "expected-user-id");
     if (expectedUserId !== null && expectedUserId !== session.user.id) return null;
     const membership = await actorFromMembership(
       requireMembershipStatus(prisma, session.user, spaceId, session.session),

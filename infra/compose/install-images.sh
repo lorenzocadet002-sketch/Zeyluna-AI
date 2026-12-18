@@ -202,7 +202,16 @@ prepare_proxy_env() {
 prepare_proxy_env
 
 if ! command -v docker >/dev/null 2>&1 && [[ "$offline" != true && "$(uname -s)" == Linux ]]; then
-  [[ "$(id -u)" == 0 ]] || fail "'docker' is required. Run this installer as root to install it automatically, or install Docker Engine first."
+  [[ "$(id -u)" == 0 ]] || fail "'docker' is required. Install Docker Engine first, or rerun as root and confirm its installation."
+  if [[ "${ZEYLUNA_INSTALL_DOCKER:-}" != 1 ]]; then
+    if [[ -t 0 ]]; then
+      printf "Docker is missing. Install Docker Engine from https://get.docker.com now? [y/N] " >&2
+      read -r reply || reply=""
+      [[ "$reply" == [yY] || "$reply" == [yY][eE][sS] ]] || fail "Docker installation declined. Install Docker Engine first, then rerun."
+    else
+      fail "Docker is missing. Install Docker Engine first, or set ZEYLUNA_INSTALL_DOCKER=1 to confirm automatic installation from https://get.docker.com."
+    fi
+  fi
   echo "Installing Docker Engine with Docker's official script (https://get.docker.com)..."
   curl -fsSL https://get.docker.com | sh || fail "could not install Docker Engine; install it and rerun."
 fi

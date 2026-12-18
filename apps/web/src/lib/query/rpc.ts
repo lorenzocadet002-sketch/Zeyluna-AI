@@ -58,16 +58,24 @@ export function clearSpaceSelection(): void {
   }
 }
 
-/** Adds `x-rakazo-space-id` when a space is selected. */
+/** Adds the Zeyluna space headers (both forms) when a space is selected. */
 export function withSpaceHeaders(
   init?: HeadersInit,
   spaceId: string | null = selectedSpaceId(),
   expectedUserId?: string,
 ): Headers {
   const headers = new Headers(init);
-  if (expectedUserId !== undefined) headers.set("x-rakazo-expected-user-id", expectedUserId);
-  if (spaceId) headers.set("x-rakazo-space-id", spaceId);
-  else headers.delete("x-rakazo-space-id");
+  if (expectedUserId !== undefined) {
+    headers.set("x-zeyluna-expected-user-id", expectedUserId);
+    headers.set("x-rakazo-expected-user-id", expectedUserId);
+  }
+  if (spaceId) {
+    headers.set("x-zeyluna-space-id", spaceId);
+    headers.set("x-rakazo-space-id", spaceId);
+  } else {
+    headers.delete("x-zeyluna-space-id");
+    headers.delete("x-rakazo-space-id");
+  }
   return headers;
 }
 

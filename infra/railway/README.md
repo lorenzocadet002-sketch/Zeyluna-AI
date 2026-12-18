@@ -6,7 +6,7 @@ The template runs Zeyluna, PostgreSQL and agent computers on Railway. No Docker 
 
 ## Deploy
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/rakazo-template)
+> No official one-click Railway template is published by Zeyluna yet. Deploy from this repository and review every variable first; Railway and any connected model provider bill separately, only if you choose them.
 
 1. Deploy the template. Enter your email in `OWNER_EMAIL` and a Railway workspace or account API token in `RAILWAY_API_TOKEN`.
 2. Wait for Zeyluna to become healthy. Open its generated HTTPS domain.

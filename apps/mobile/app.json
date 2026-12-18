@@ -2,7 +2,7 @@
   "expo": {
     "name": "Zeyluna",
     "slug": "rakazo",
-    "scheme": "rakazo",
+    "scheme": ["rakazo", "zeyluna"],
     "version": "1.0.28",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
