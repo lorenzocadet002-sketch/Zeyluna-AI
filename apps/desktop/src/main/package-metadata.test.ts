@@ -22,10 +22,10 @@ describe("desktop package metadata", () => {
     expect(packageJson.build?.productName).toBeUndefined();
   });
 
-  it("registers the rakazo:// protocol scheme for packaged installers", () => {
+  it("registers the rakazo:// and zeyluna:// protocol schemes for packaged installers", () => {
     expect(packageJson.build?.protocols).toContainEqual({
       name: "Zeyluna",
-      schemes: ["rakazo"],
+      schemes: ["rakazo", "zeyluna"],
     });
   });
 
