@@ -215,7 +215,7 @@ struct HomeBotsView: View {
         appMark(size: 36)
         Group {
           if missingPicks { Text("Edit the widget to choose another bot") }
-          else { Text("Open Rakazo to see your bots") }
+          else { Text("Open Zeyluna to see your bots") }
         }
         .font(.subheadline)
         .multilineTextAlignment(.center)

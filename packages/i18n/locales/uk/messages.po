@@ -10,6 +10,46 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
+msgid "Get permission to record. Everyone in this space can read the transcript."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/meeting.ts
+msgid "Auto-join calendar meetings"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/meeting.ts
+msgid "Set up calendar access so your bot can join upcoming meetings automatically."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/meeting.ts
+msgid "Join by link"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/meeting.ts
+msgid "A meeting provider is connected. Ask the server administrator to enable this Space."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/meeting.ts
+msgid "Connect a meeting provider on the server to join Google Meet, Zoom or Microsoft Teams calls."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/meeting.ts
+msgid "Joining meetings by link is off for this Space."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/meeting.ts
+msgid "Transcription paused. {reason}"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/meeting.ts
 msgid "Chat privacy could not be verified. Get permission to record and transcribe. A copy of the audio is saved on this device. Sending to chat is disabled."
 msgstr "Не вдалося перевірити приватність чату. Отримайте дозвіл на запис і транскрибування. Копія аудіо зберігається на цьому пристрої. Надсилання в чат вимкнено."
 
@@ -289,8 +329,8 @@ msgid "{0}: {1}"
 msgstr "{0}: {1}"
 
 #. placeholder {0}: dayLabel(point.date)
-#. placeholder {1}: number(point.totalTokens)
-#. placeholder {2}: cost(point.costUsd)
+#. placeholder {1}: figure(point, "totalTokens")
+#. placeholder {2}: figure(point, "costUsd")
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "{0}: {1} tokens, {2}"
 msgstr "{0}: {1} токенів, {2}"
@@ -1145,6 +1185,11 @@ msgstr "**Четвер**\n"
 msgid "/ month"
 msgstr "на місяць"
 
+#: apps/mobile/app/(settings)/account.tsx
+#: apps/web/src/pages/settings/UsageSettingsPanel.tsx
+msgid "+ means some calls did not report this figure."
+msgstr ""
+
 #. placeholder {0}: nextStep.rewardCents
 #. placeholder {0}: step.rewardCents
 #: apps/mobile/components/inbox/onboarding-checklist.tsx
@@ -1233,8 +1278,8 @@ msgid "A shared task list and kanban board your bots can work on"
 msgstr "Спільний список завдань і канбан-дошка, з якими можуть працювати ваші боти"
 
 #: apps/mobile/app/paywall.tsx
-msgid "A subscription is required to use Rakazo."
-msgstr "Для користування Rakazo потрібна підписка."
+msgid "A subscription is required to use Zeyluna."
+msgstr "Для користування Zeyluna потрібна підписка."
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -1273,6 +1318,10 @@ msgstr "Секрет ключа доступу"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Access token (optional)"
 msgstr "Токен доступу (необов'язково)"
+
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
+msgid "Accessibility"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/avatar-messages.ts
@@ -1806,8 +1855,8 @@ msgid "AI included"
 msgstr "AI включено"
 
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
-msgid "AI included with Rakazo"
-msgstr "AI включено в Rakazo"
+msgid "AI included with Zeyluna"
+msgstr "AI включено в Zeyluna"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "AI models"
@@ -1968,6 +2017,7 @@ msgstr "Дозволити нових гостей"
 #: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/point-ask/point-live.tsx
+#: packages/i18n/src/approval-action.ts
 msgid "Allow once"
 msgstr "Дозволити один раз"
 
@@ -1991,10 +2041,6 @@ msgstr "Дозволити особисті плагіни"
 msgid "Allow phones to connect"
 msgstr "Дозволити підключення телефонів"
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Allow Rakazo to use Speech Recognition and the microphone in System Settings."
-msgstr "Дозвольте Rakazo використовувати розпізнавання мовлення й мікрофон у Системних налаштуваннях."
-
 #: apps/mobile/lib/calls/call-session.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
 #: apps/mobile/lib/thread/thread-voice.ts
@@ -2008,6 +2054,14 @@ msgstr "Дозволити доступ до статистики"
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Allow writing"
 msgstr "Дозволити запис"
+
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
+msgid "Allow Zeyluna to identify the text and controls you point to in other apps."
+msgstr ""
+
+#: apps/web/src/lib/calls/dictation.ts
+msgid "Allow Zeyluna to use Speech Recognition and the microphone in System Settings."
+msgstr "Дозвольте Zeyluna використовувати розпізнавання мовлення й мікрофон у Системних налаштуваннях."
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
@@ -2074,6 +2128,18 @@ msgstr "Завжди діяти"
 #: packages/i18n/src/approval-action.ts
 msgid "Always allow"
 msgstr "Завжди дозволяти"
+
+#: packages/i18n/src/approval-action.ts
+msgid "Always allow for these items"
+msgstr ""
+
+#: packages/i18n/src/approval-action.ts
+msgid "Always allow for these owners"
+msgstr ""
+
+#: packages/i18n/src/approval-action.ts
+msgid "Always allow for these recipients"
+msgstr ""
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Always allow routine updates"
@@ -2171,7 +2237,9 @@ msgid "Answer"
 msgstr "Відповідь"
 
 #: apps/mobile/components/cards/SettledApprovalRow.tsx
+#: apps/mobile/components/cards/ToolQuestionCard.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/messages/ToolQuestionCard.tsx
 msgid "Answered"
 msgstr "Відповідено"
 
@@ -2352,8 +2420,10 @@ msgstr "Схваліть цей сервер, щоб ваш агент міг к
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/cards/SettledApprovalRow.tsx
+#: apps/mobile/components/cards/ToolQuestionCard.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
+#: apps/web/src/components/messages/ToolQuestionCard.tsx
 #: apps/web/src/pages/bot-templates/SharedBotsPanel.tsx
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Approved"
@@ -2461,10 +2531,19 @@ msgstr "Ставте ботові запитання"
 msgid "Ask this Bot in chat to set up a routine."
 msgstr "Попросіть цього бота в чаті налаштувати рутину."
 
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
+msgid "Ask your bot about anything on your screen."
+msgstr ""
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "Зверніться по допомогу до адміністратора сервера або налаштуйте постачальника пошти на сервері, щоб увімкнути скидання пароля."
+
+#: apps/mobile/app/(settings)/messaging.tsx
+#: apps/web/src/pages/settings/messaging/DeploymentMessagingSection.tsx
+msgid "Ask your server operator to enable these apps."
+msgstr ""
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -2557,6 +2636,7 @@ msgstr "Параметри авторизації (необов'язково)"
 msgid "Authorization server"
 msgstr "Сервер авторизації"
 
+#: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Authorize"
 msgstr "Авторизувати"
@@ -2572,10 +2652,13 @@ msgstr "Авто"
 
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/meeting-calendar.tsx
-#: apps/mobile/app/meetings.tsx
-#: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Auto-join"
 msgstr "Автоприєднання"
+
+#: apps/mobile/app/meetings.tsx
+#: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
+msgid "Auto-join calendar meetings"
+msgstr ""
 
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
@@ -2619,6 +2702,10 @@ msgstr "Аватар"
 #: apps/web/src/pages/settings/settings-search.ts
 msgid "Avatar"
 msgstr "Аватар"
+
+#: apps/web/src/pages/shell/bots/avatar-download-menu.tsx
+msgid "Avatar actions"
+msgstr ""
 
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Avatar Studio"
@@ -3303,7 +3390,7 @@ msgstr "Не читає зображення"
 #: apps/web/src/pages/settings/OrganizationModelsSettings.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
-#: apps/web/src/pages/settings/PointAskSettings.tsx
+#: apps/web/src/pages/settings/PointShortcut.tsx
 #: apps/web/src/pages/shell/bots/create-bot-dialog.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 #: apps/web/src/pages/shell/chat/image-markup.tsx
@@ -3344,6 +3431,11 @@ msgstr "Скасуйте спарювання, завершіть редагув
 #: apps/web/src/pages/shell/chat/chat-context.tsx
 msgid "Cancel reply"
 msgstr "Скасувати відповідь"
+
+#: apps/mobile/components/meetings/in-person-meeting.tsx
+#: apps/web/src/pages/shell/meetings/in-person-meeting.tsx
+msgid "Cancel send"
+msgstr ""
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Canceled"
@@ -3410,7 +3502,7 @@ msgstr "Копія"
 msgid "Cc:"
 msgstr "Копія:"
 
-#: apps/web/src/pages/settings/PointAskSettings.tsx
+#: apps/web/src/pages/settings/PointShortcut.tsx
 msgid "Change"
 msgstr "Змінити"
 
@@ -3551,6 +3643,11 @@ msgstr "Чати"
 msgid "Chats and other work"
 msgstr "Чати та інша робота"
 
+#: apps/mobile/lib/voice/VoiceIdLookupSection.tsx
+#: apps/web/src/pages/settings/VoiceIdLookupRow.tsx
+msgid "Check"
+msgstr ""
+
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Check again"
@@ -3615,10 +3712,12 @@ msgstr "Перевірка локального CLI…"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/models/cli-connection-section.tsx
+#: apps/mobile/lib/voice/VoiceIdLookupSection.tsx
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 #: apps/web/src/components/DesktopUpdates.tsx
 #: apps/web/src/pages/auth/ServerUpdateSection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
+#: apps/web/src/pages/settings/VoiceIdLookupRow.tsx
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Checking…"
 msgstr "Перевіряємо…"
@@ -3735,20 +3834,20 @@ msgstr "Виберіть теку"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
-msgid "Choose how to use Rakazo"
-msgstr "Виберіть, як користуватися Rakazo"
+msgid "Choose how to use Zeyluna"
+msgstr "Виберіть, як користуватися Zeyluna"
 
 #: apps/web/src/pages/settings/PointAskSettings.tsx
-msgid "Choose Point and Ask from the Rakazo tray icon."
-msgstr "Виберіть «Вказати й запитати» через значок Rakazo у треї."
+msgid "Choose Point and Ask from the Zeyluna tray icon."
+msgstr "Виберіть «Вказати й запитати» через значок Zeyluna у треї."
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Choose Same network to pair a phone on trusted Wi-Fi over plain HTTP."
 msgstr "Виберіть «Та сама мережа», щоб спарувати телефон у довіреній мережі Wi-Fi через HTTP без шифрування."
 
 #: apps/mobile/lib/api/client-update.ts
-msgid "Choose where you installed Rakazo."
-msgstr "Виберіть, куди ви встановили Rakazo."
+msgid "Choose where you installed Zeyluna."
+msgstr "Виберіть, куди ви встановили Zeyluna."
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Choose your {home} folder, or a backup of it."
@@ -3850,8 +3949,8 @@ msgid "Click {0}?"
 msgstr "Натиснути {0}?"
 
 #: apps/web/src/pages/settings/PointAskSettings.tsx
-msgid "Click the Rakazo icon near the clock and choose Point and Ask."
-msgstr "Натисніть значок Rakazo біля годинника й виберіть «Вказати й запитати»."
+msgid "Click the Zeyluna icon near the clock and choose Point and Ask."
+msgstr "Натисніть значок Zeyluna біля годинника й виберіть «Вказати й запитати»."
 
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
@@ -4276,8 +4375,8 @@ msgid "Connect {app}"
 msgstr "Під'єднати {app}"
 
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
-msgid "Connect {calendarLabel} with an app password made for Rakazo. Rakazo reads your upcoming meetings, and you choose which ones your bot joins."
-msgstr "Під'єднайте {calendarLabel} за допомогою пароля застосунку, створеного для Rakazo. Rakazo читає ваші майбутні зустрічі, а ви вибираєте, до яких із них приєднується ваш бот."
+msgid "Connect {calendarLabel} with an app password made for Zeyluna. Zeyluna reads your upcoming meetings, and you choose which ones your bot joins."
+msgstr "Під'єднайте {calendarLabel} за допомогою пароля застосунку, створеного для Zeyluna. Zeyluna читає ваші майбутні зустрічі, а ви вибираєте, до яких із них приєднується ваш бот."
 
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/mobile/app/(settings)/wallet.tsx
@@ -4389,8 +4488,8 @@ msgstr "Під'єднайте свій AI"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
-msgid "Connect your own API key in Models or choose Rakazo credits in Billing."
-msgstr "Під'єднайте власний ключ API у розділі «Моделі» або виберіть кредити Rakazo в розділі «Оплата»."
+msgid "Connect your own API key in Models or choose Zeyluna credits in Billing."
+msgstr "Під'єднайте власний ключ API у розділі «Моделі» або виберіть кредити Zeyluna в розділі «Оплата»."
 
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Connect your own free Linq account in the web or desktop app."
@@ -4539,6 +4638,7 @@ msgstr "Ліміт контексту"
 #: apps/web/src/pages/onboarding/model-step.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Continue"
 msgstr "Продовжити"
 
@@ -5239,6 +5339,11 @@ msgstr "Не вдалося експортувати чат"
 msgid "Could not export the log."
 msgstr "Не вдалося експортувати журнал."
 
+#: apps/mobile/lib/voice/VoiceIdLookupSection.tsx
+#: apps/web/src/pages/settings/VoiceIdLookupRow.tsx
+msgid "Could not find a voice with that ID"
+msgstr ""
+
 #: apps/mobile/lib/auth/use-subscription-sign-in.ts
 msgid "Could not finish sign-in"
 msgstr "Не вдалося завершити вхід"
@@ -5250,6 +5355,10 @@ msgstr "Не вдалося надати доступ"
 #: apps/mobile/lib/calls/call-session.ts
 msgid "Could not hear that."
 msgstr "Не вдалося це розібрати."
+
+#: apps/mobile/lib/calls/live-voice-client.ts
+msgid "Could not hear that. Please say it again."
+msgstr ""
 
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/web/src/components/vault/VaultSettings.tsx
@@ -5712,6 +5821,10 @@ msgstr "Не вдалося зв'язатися із сервером"
 #: apps/web/src/pages/model-settings/use-model-connection-form.ts
 msgid "Could not reach this model server"
 msgstr "Не вдалося зв'язатися із цим сервером моделей"
+
+#: apps/web/src/pages/auth/ServerUpdateSection.tsx
+msgid "Could not read the server update status"
+msgstr ""
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/web/src/pages/shell/bots/use-agent-import-source.ts
@@ -6401,6 +6514,10 @@ msgstr "Не вдалося створити мітку"
 msgid "Couldn't delete label"
 msgstr "Не вдалося видалити мітку"
 
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
+msgid "Couldn't finish setup. Try again."
+msgstr ""
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Couldn't install this app. Try again."
 msgstr "Не вдалося встановити цей застосунок. Спробуйте ще раз."
@@ -6436,6 +6553,10 @@ msgstr "Не вдалося завантажити налаштування об
 msgid "Couldn't load pages."
 msgstr "Не вдалося завантажити сторінки."
 
+#: apps/web/src/pages/settings/messaging/DeploymentMessagingSection.tsx
+msgid "Couldn't load server chat apps"
+msgstr ""
+
 #: apps/web/src/pages/bot-templates/SharedBotsPanel.tsx
 msgid "Couldn't load shared bots"
 msgstr "Не вдалося завантажити спільні боти"
@@ -6459,10 +6580,6 @@ msgstr "Не вдалося відкрити {app}. Надішліть код в
 #: apps/web/src/pages/settings/messaging/PersonalLinqDialog.tsx
 msgid "Couldn't prepare webhook URL"
 msgstr "Не вдалося підготувати URL вебхука"
-
-#: apps/mobile/components/thread/thread-error-notice.tsx
-msgid "Couldn't refresh. Showing the last loaded messages."
-msgstr "Не вдалося оновити. Показано останні завантажені повідомлення."
 
 #: apps/web/src/pages/settings/messaging/DeploymentMessagingSection.tsx
 msgid "Couldn't remove messaging settings"
@@ -6920,7 +7037,7 @@ msgstr "Відхилено"
 #: apps/web/src/pages/model-settings/models-in-use.tsx
 #: apps/web/src/pages/model-settings/role-model-picker.tsx
 #: apps/web/src/pages/plugins/tool-permissions.tsx
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+#: apps/web/src/pages/settings/VoiceSpeechModelRow.tsx
 #: packages/i18n/src/computer-usage.ts
 msgid "Default"
 msgstr "Типове"
@@ -6929,6 +7046,14 @@ msgstr "Типове"
 #: apps/web/src/pages/routines/routine-editor/model-settings.tsx
 msgid "Default ({0})"
 msgstr "Типове ({0})"
+
+#: apps/web/src/pages/settings/VoiceSpeechModelRow.tsx
+msgid "Default ({defaultLabel})"
+msgstr ""
+
+#: apps/mobile/app/(settings)/voice.tsx
+msgid "Default ({defaultSpeechModelLabel})"
+msgstr ""
 
 #: packages/i18n/src/import-need.ts
 msgid "Default from Hermes"
@@ -7217,6 +7342,7 @@ msgstr "Відмовлено"
 #: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
+#: packages/i18n/src/approval-action.ts
 msgid "Deny"
 msgstr "Відхилити"
 
@@ -7436,7 +7562,6 @@ msgstr "Від'єднуємо…"
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/mobile/components/inbox/onboarding-checklist.tsx
-#: apps/mobile/components/inbox/product-changelog-card.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/web/src/components/account/OnboardingChecklist.tsx
 #: apps/web/src/components/account/PasskeyOffer.tsx
@@ -7447,6 +7572,7 @@ msgstr "Від'єднуємо…"
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Dismiss"
 msgstr "Закрити"
 
@@ -7568,6 +7694,10 @@ msgstr "Завантажити {name}"
 #: apps/web/src/pages/shell/meetings/in-person-meeting.tsx
 msgid "Download audio"
 msgstr "Завантажити аудіо"
+
+#: apps/web/src/pages/shell/bots/avatar-download-menu.tsx
+msgid "Download avatar"
+msgstr ""
 
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "Download CSV"
@@ -7839,8 +7969,8 @@ msgid "Ends in {reset}"
 msgstr "Завершиться через {reset}"
 
 #: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Enjoying Rakazo?"
-msgstr "Подобається Rakazo?"
+msgid "Enjoying Zeyluna?"
+msgstr "Подобається Zeyluna?"
 
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
@@ -8325,10 +8455,6 @@ msgstr "Завершіть під'єднання в браузері, потім
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "Завершіть під'єднання в браузері. Якщо з'єднання досі очікує, виберіть «Під'єднати знову»."
 
-#: apps/mobile/components/cards/McpApprovalCard.tsx
-msgid "Finish MCP authorization in the web app."
-msgstr "Завершіть авторизацію MCP у вебзастосунку."
-
 #: apps/mobile/components/cards/ImportSetupCard.tsx
 #: apps/web/src/pages/shell/bots/import-setup-card.tsx
 msgid "Finish setting up"
@@ -8489,13 +8615,13 @@ msgstr "Загальне"
 msgid "Generate"
 msgstr "Згенерувати"
 
-#: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
-msgid "Generate a matching set"
-msgstr "Згенерувати відповідний набір"
-
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Generate a portrait"
 msgstr "Згенерувати портрет"
+
+#: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
+msgid "Generate a set"
+msgstr ""
 
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "Get a free month for each friend who starts a trial."
@@ -8522,11 +8648,6 @@ msgstr "Отримати адресу електронної пошти"
 #: apps/mobile/app/bot-profile.tsx
 msgid "Get notified when this Bot finishes or needs input"
 msgstr "Отримувати сповіщення, коли цей бот завершить роботу або потребуватиме вас"
-
-#: apps/mobile/app/meetings.tsx
-#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
-msgid "Get permission to record and share the transcript with this Space."
-msgstr "Отримайте дозвіл записувати й ділитися транскриптом із цим простором."
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/mobile/components/inbox/onboarding-checklist.tsx
@@ -8923,8 +9044,8 @@ msgstr "Як оновити"
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "How will you use Rakazo?"
-msgstr "Як ви будете користуватися Rakazo?"
+msgid "How will you use Zeyluna?"
+msgstr "Як ви будете користуватися Zeyluna?"
 
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 msgid "http://127.0.0.1:8000/v1"
@@ -8967,6 +9088,10 @@ msgstr "Набір значків"
 msgid "If something goes wrong"
 msgstr "Якщо щось піде не так"
 
+#: packages/i18n/src/voice.ts
+msgid "If the main voice service can’t connect, this backup receives your audio and call context. You can decline and still call."
+msgstr ""
+
 #: apps/web/src/pages/settings/PointAskSettings.tsx
 msgid "If the shortcut doesn't work on Wayland, have your desktop run this command. On GNOME, add it under Settings, Keyboard, Custom shortcuts."
 msgstr "Якщо скорочення не працює у Wayland, налаштуйте робоче середовище на запуск цієї команди. У GNOME додайте його в розділі Налаштування, Клавіатура, Власні скорочення."
@@ -8985,7 +9110,9 @@ msgid "Ignore"
 msgstr "Ігнорувати"
 
 #: apps/mobile/app/(settings)/models.tsx
+#: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/mobile/components/thread/message-bubble.tsx
+#: apps/mobile/components/thread/thread-composer-dock.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-pins.tsx
@@ -9100,8 +9227,8 @@ msgid "In use"
 msgstr "Використовується"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
-msgid "In your browser, sign in and paste this code when asked. Then return to Rakazo."
-msgstr "Увійдіть у браузері й вставте цей код, коли попросять. Потім поверніться в Rakazo."
+msgid "In your browser, sign in and paste this code when asked. Then return to Zeyluna."
+msgstr "Увійдіть у браузері й вставте цей код, коли попросять. Потім поверніться в Zeyluna."
 
 #: apps/mobile/app/meetings.tsx
 msgid "In-person meeting"
@@ -9628,6 +9755,10 @@ msgstr "Дозволити ботам читати статистику заст
 #: apps/web/src/pages/settings/settings-search.ts
 msgid "Let bots use this computer"
 msgstr "Дозволити ботам користуватися цим комп'ютером"
+
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
+msgid "Let Zeyluna include a picture when you select an area. You can still pick text without this permission."
+msgstr ""
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
@@ -10238,7 +10369,6 @@ msgid "Meeting failed"
 msgstr "Зустріч не вдалася"
 
 #: apps/mobile/app/meetings.tsx
-#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
 msgid "Meeting joins are unavailable."
 msgstr "Приєднання до зустрічей недоступне."
 
@@ -11045,10 +11175,6 @@ msgstr "Наступний або попередній бот"
 msgid "Next page"
 msgstr "Наступна сторінка"
 
-#: apps/mobile/components/media/image-artifact-viewer.tsx
-msgid "Next picture"
-msgstr "Наступне фото"
-
 #: apps/web/src/pages/shell/chat/products-block.tsx
 msgid "Next products"
 msgstr "Наступні продукти"
@@ -11066,7 +11192,6 @@ msgstr "Наступні розділи налаштувань"
 msgid "Next thinking level"
 msgstr "Наступний рівень обдумування"
 
-#: apps/mobile/components/inbox/product-changelog-card.tsx
 #: apps/web/src/components/account/ProductChangelogCard.tsx
 msgid "Next update"
 msgstr "Наступне оновлення"
@@ -11499,14 +11624,14 @@ msgstr "Не в {organization}. Вони бачитимуть лише цей п
 msgid "Not in {organizationName}. They'll only see this Space."
 msgstr "Не в {organizationName}. Вони бачитимуть лише цей простір."
 
-#: apps/web/src/pages/shell/bots/import-status.ts
-msgid "Not in Rakazo's catalog"
-msgstr "Немає в каталозі Rakazo"
-
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 msgid "Not in the plugin catalog"
 msgstr "Немає в каталозі плагінів"
+
+#: apps/web/src/pages/shell/bots/import-status.ts
+msgid "Not in Zeyluna's catalog"
+msgstr "Немає в каталозі Zeyluna"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/lib/auth/passkey.ts
@@ -11529,13 +11654,13 @@ msgid "Not on an HTTPS site"
 msgstr "Не на сайті HTTPS"
 
 #: apps/web/src/pages/plugins/source-form.tsx
-msgid "Not reviewed by Rakazo. Only add it if you trust this address."
-msgstr "Не перевірено Rakazo. Додавайте, лише якщо довіряєте цій адресі."
+msgid "Not reviewed by Zeyluna. Only add it if you trust this address."
+msgstr "Не перевірено Zeyluna. Додавайте, лише якщо довіряєте цій адресі."
 
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
-msgid "Not reviewed by Rakazo. Review the source before adding."
-msgstr "Не перевірено Rakazo. Перегляньте джерело, перш ніж додавати."
+msgid "Not reviewed by Zeyluna. Review the source before adding."
+msgstr "Не перевірено Zeyluna. Перегляньте джерело, перш ніж додавати."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -11558,14 +11683,19 @@ msgstr "Не надіслано. Торкніться, щоб побачити �
 msgid "Not sent. Tap to retry"
 msgstr "Не надіслано. Торкніться, щоб повторити"
 
-#: apps/web/src/pages/shell/bots/import-status.ts
+#. js-lingui-explicit-id
 #: packages/i18n/src/import-need.ts
-msgid "Not supported in Rakazo"
-msgstr "Не підтримується в Rakazo"
+msgid "kR-emp"
+msgstr ""
 
+#: apps/web/src/pages/shell/bots/import-status.ts
+msgid "Not supported in Zeyluna"
+msgstr "Не підтримується в Zeyluna"
+
+#. js-lingui-explicit-id
 #: packages/i18n/src/import-need.ts
-msgid "Not used by Rakazo"
-msgstr "Не використовується Rakazo"
+msgid "90AAFu"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -11923,8 +12053,8 @@ msgid "Open in new window"
 msgstr "Відкрити в новому вікні"
 
 #: apps/web/src/pages/shell/point-ask/point-ask-layout.tsx
-msgid "Open in Rakazo"
-msgstr "Відкрити в Rakazo"
+msgid "Open in Zeyluna"
+msgstr "Відкрити в Zeyluna"
 
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Open link"
@@ -11940,17 +12070,13 @@ msgstr "Відкрити навігацію"
 msgid "Open photo {0} of {1}"
 msgstr "Відкрити фото {0} з {1}"
 
-#: apps/web/src/components/pages/PublicPageShell.tsx
-#: apps/web/src/pages/auth/Invite.tsx
-#: apps/web/src/pages/auth/JoinOrganization.tsx
-#: apps/web/src/pages/auth/Redeem.tsx
-#: apps/web/src/pages/SharedPage.tsx
-msgid "Open Rakazo"
-msgstr "Відкрити Rakazo"
-
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Open settings"
 msgstr "Відкрити налаштування"
+
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
+msgid "Open System Settings"
+msgstr ""
 
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -11974,6 +12100,14 @@ msgstr "Відкрити налаштування голосу"
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Open work"
 msgstr "Відкрита робота"
+
+#: apps/web/src/components/pages/PublicPageShell.tsx
+#: apps/web/src/pages/auth/Invite.tsx
+#: apps/web/src/pages/auth/JoinOrganization.tsx
+#: apps/web/src/pages/auth/Redeem.tsx
+#: apps/web/src/pages/SharedPage.tsx
+msgid "Open Zeyluna"
+msgstr "Відкрити Zeyluna"
 
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
@@ -12001,6 +12135,7 @@ msgstr "Відкриває діалог друку вашого браузера
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+#: apps/web/src/pages/settings/VoiceSpeechModelRow.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Optional"
 msgstr "Необов'язково"
@@ -12028,6 +12163,11 @@ msgstr "Або під'єднайте ключ API"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Or paste an API key"
 msgstr "Або вставте ключ API"
+
+#: apps/mobile/lib/voice/VoiceIdLookupSection.tsx
+#: apps/web/src/pages/settings/VoiceIdLookupRow.tsx
+msgid "Or use a voice ID"
+msgstr ""
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -12299,8 +12439,8 @@ msgid "Pairing did not return a session"
 msgstr "Не вдалося отримати сеанс під час спарювання"
 
 #: apps/mobile/app/pair.tsx
-msgid "Pairing is for Rakazo running on your computer. For a separate server, enter its address on the Server screen."
-msgstr "Спарювання призначене для Rakazo, запущеного на вашому комп'ютері. Для окремого сервера введіть його адресу на екрані «Сервер»."
+msgid "Pairing is for Zeyluna running on your computer. For a separate server, enter its address on the Server screen."
+msgstr "Спарювання призначене для Zeyluna, запущеного на вашому комп'ютері. Для окремого сервера введіть його адресу на екрані «Сервер»."
 
 #: apps/mobile/app/pair.tsx
 msgid "Pairing link"
@@ -12377,6 +12517,11 @@ msgstr "Прострочено"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Paste a replacement key"
 msgstr "Вставте ключ заміни"
+
+#: apps/mobile/lib/voice/VoiceIdLookupSection.tsx
+#: apps/web/src/pages/settings/VoiceIdLookupRow.tsx
+msgid "Paste a voice ID"
+msgstr ""
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
@@ -12652,6 +12797,7 @@ msgstr "Плагіни"
 
 #: apps/web/src/pages/settings/PointAskSettings.tsx
 #: apps/web/src/pages/settings/settings-search.ts
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Point and Ask"
 msgstr "Вказати й запитати"
 
@@ -12702,13 +12848,17 @@ msgstr "Налаштування"
 msgid "Preparing transcript…"
 msgstr "Готуємо транскрипт…"
 
-#: apps/web/src/pages/settings/PointAskSettings.tsx
+#: apps/web/src/pages/settings/PointShortcut.tsx
 msgid "Press keys…"
 msgstr "Натисніть клавіші…"
 
-#: apps/web/src/pages/settings/PointAskSettings.tsx
+#: apps/web/src/pages/settings/PointShortcut.tsx
 msgid "Press the new shortcut, or Esc to cancel"
 msgstr "Натисніть нове скорочення або Esc для скасування"
+
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
+msgid "Press the shortcut in another app, click what you want to ask about, then type your question."
+msgstr ""
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/skills.tsx
@@ -12764,10 +12914,6 @@ msgstr "Попередній місяць"
 msgid "Previous page"
 msgstr "Попередня сторінка"
 
-#: apps/mobile/components/media/image-artifact-viewer.tsx
-msgid "Previous picture"
-msgstr "Попереднє фото"
-
 #: apps/web/src/pages/shell/chat/products-block.tsx
 msgid "Previous products"
 msgstr "Попередні продукти"
@@ -12776,7 +12922,6 @@ msgstr "Попередні продукти"
 msgid "Previous settings sections"
 msgstr "Попередні розділи налаштувань"
 
-#: apps/mobile/components/inbox/product-changelog-card.tsx
 #: apps/web/src/components/account/ProductChangelogCard.tsx
 msgid "Previous update"
 msgstr "Попереднє оновлення"
@@ -12790,10 +12935,6 @@ msgstr "Раніше: {value}"
 #: apps/web/src/pages/space/Board.tsx
 msgid "Priority"
 msgstr "Пріоритет"
-
-#: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Priority support for $100 / month"
-msgstr "Пріоритетна підтримка за $100 на місяць"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Privacy"
@@ -12978,22 +13119,9 @@ msgstr "Цитати"
 msgid "Rain hat"
 msgstr "Дощовий капелюх"
 
-#: apps/mobile/app/(settings)/ai-data-sharing.tsx
-#: apps/web/src/pages/shell/bots/agent-import.tsx
-msgid "Rakazo"
-msgstr "Rakazo"
-
-#: apps/mobile/app/(settings)/billing.tsx
-msgid "Rakazo credits"
-msgstr "Кредити Rakazo"
-
-#: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Rakazo is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "Rakazo можна безплатно розмістити на власному сервері. Якщо хочете підтримати проєкт, напишіть на support@rakazo.com."
-
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for Rakazo."
-msgstr "rakazo-shared та ідентифікатори, що починаються з bot-, зарезервовано для Rakazo."
+msgid "rakazo-shared and IDs starting with bot- are reserved for Zeyluna."
+msgstr "rakazo-shared та ідентифікатори, що починаються з bot-, зарезервовано для Zeyluna."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/avatar-messages.ts
@@ -13001,8 +13129,8 @@ msgid "Ranger"
 msgstr "Рейнджер"
 
 #: apps/mobile/app/(settings)/account.tsx
-msgid "Rate Rakazo"
-msgstr "Оцінити Rakazo"
+msgid "Rate Zeyluna"
+msgstr "Оцінити Zeyluna"
 
 #. placeholder {0}: number.format(rating)
 #: apps/mobile/components/thread/products-block.tsx
@@ -13081,8 +13209,8 @@ msgid "Recall from banks"
 msgstr "Відтворювати з банків"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "Recall from this peer; save to Rakazo’s own peers."
-msgstr "Відтворювати з цього джерела; зберігати у власних джерелах Rakazo."
+msgid "Recall from this peer; save to Zeyluna’s own peers."
+msgstr "Відтворювати з цього джерела; зберігати у власних джерелах Zeyluna."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall only"
@@ -13170,8 +13298,8 @@ msgstr "Платівка"
 #: apps/mobile/components/thread/header/thread-header-right.tsx
 #: apps/web/src/pages/shell/meetings/in-person-meeting.tsx
 #: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
-msgid "Record meeting"
-msgstr "Записати зустріч"
+msgid "Record in-person meeting"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
@@ -13984,8 +14112,8 @@ msgstr "Повернутися до вхідних"
 
 #: apps/web/src/pages/integrations/ConnectionCallback.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
-msgid "Return to Rakazo"
-msgstr "Повернутися в Rakazo"
+msgid "Return to Zeyluna"
+msgstr "Повернутися в Zeyluna"
 
 #. placeholder {0}: bot.name
 #. placeholder {0}: row.name
@@ -14505,9 +14633,13 @@ msgstr "Обсяги (необов'язково)"
 msgid "Screen not connected"
 msgstr "Екран не під'єднано"
 
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
+msgid "Screen Recording"
+msgstr ""
+
 #: apps/web/src/pages/shell/point-ask/point-ask-layout.tsx
-msgid "Screen selections need a private chat. Click a bot’s name in Rakazo, then choose Settings → Conversations → Private per member."
-msgstr "Для виділень на екрані потрібен приватний чат. Натисніть ім'я бота в Rakazo, потім виберіть Налаштування → Розмови → Приватний для кожного учасника."
+msgid "Screen selections need a private chat. Click a bot’s name in Zeyluna, then choose Settings → Conversations → Private per member."
+msgstr "Для виділень на екрані потрібен приватний чат. Натисніть ім'я бота в Zeyluna, потім виберіть Налаштування → Розмови → Приватний для кожного учасника."
 
 #: apps/mobile/app/search.tsx
 #: apps/mobile/components/inbox/inbox-header.tsx
@@ -14700,14 +14832,19 @@ msgstr "Вибрані люди"
 msgid "Self-hosted"
 msgstr "Власний сервер"
 
+#: apps/web/src/pages/settings/messaging/DeploymentMessagingSection.tsx
+msgid "Self-hosted setup"
+msgstr ""
+
+#: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/paywall.tsx
 msgid "Self-hosting guide"
 msgstr "Посібник із власного розміщення"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/model-provider.ts
-msgid "Self-hosting setup: install the CLI on the computer running Rakazo, run this command to sign in, then select Verify."
-msgstr "Налаштування для самостійного розгортання: установіть CLI на комп'ютер, де працює Rakazo, виконайте цю команду, щоб увійти, а потім виберіть «Перевірити»."
+msgid "Self-hosting setup: install the CLI on the computer running Zeyluna, run this command to sign in, then select Verify."
+msgstr "Налаштування для самостійного розгортання: установіть CLI на комп'ютер, де працює Zeyluna, виконайте цю команду, щоб увійти, а потім виберіть «Перевірити»."
 
 #: apps/mobile/app/(settings)/feedback/index.tsx
 #: apps/mobile/app/mail/index.tsx
@@ -14812,6 +14949,11 @@ msgstr "Надсилати через Enter"
 msgid "sender"
 msgstr "відправник"
 
+#: apps/mobile/components/meetings/in-person-meeting.tsx
+#: apps/web/src/pages/shell/meetings/in-person-meeting.tsx
+msgid "Sending when transcription finishes…"
+msgstr ""
+
 #: apps/mobile/app/(settings)/feedback/index.tsx
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/web/src/components/account/FeedbackDialog.tsx
@@ -14819,15 +14961,14 @@ msgstr "відправник"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
+#: apps/web/src/pages/shell/meetings/in-person-meeting.tsx
 msgid "Sending…"
 msgstr "Надсилаємо…"
 
 #: apps/mobile/app/mail/index.tsx
-#: apps/mobile/components/cards/ToolQuestionCard.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
-#: apps/web/src/components/messages/ToolQuestionCard.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "Надіслано"
@@ -14935,9 +15076,13 @@ msgstr "Налаштувати"
 msgid "Set up {0}"
 msgstr "Налаштувати {0}"
 
+#: apps/mobile/app/(settings)/messaging.tsx
+msgid "Set up server chat apps in the web or desktop app."
+msgstr ""
+
 #: apps/web/src/pages/auth/Auth.tsx
-msgid "Set up Rakazo"
-msgstr "Налаштувати Rakazo"
+msgid "Set up Zeyluna"
+msgstr "Налаштувати Zeyluna"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14987,9 +15132,11 @@ msgstr "Налаштування: статистика"
 msgid "Setup complete"
 msgstr "Налаштування завершено"
 
+#: apps/mobile/app/meetings.tsx
 #: apps/mobile/components/integrations/mcp-oauth-client-group.tsx
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
+#: apps/web/src/pages/shell/meetings/meeting-setup.tsx
 msgid "Setup guide"
 msgstr "Посібник із налаштування"
 
@@ -15263,6 +15410,10 @@ msgstr "Показати ключ вебхука"
 msgid "Showing last reading"
 msgstr "Останні отримані дані"
 
+#: apps/mobile/components/thread/thread-error-notice.tsx
+msgid "Showing the last loaded messages."
+msgstr ""
+
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/settings-search.ts
 msgid "Sidebar density"
@@ -15321,14 +15472,18 @@ msgstr "Увійти в {0}"
 msgid "Sign in to {0} again"
 msgstr "Увійти в {0} знову"
 
-#: apps/mobile/app/sign-in.tsx
-#: apps/web/src/pages/auth/Auth.tsx
-msgid "Sign in to Rakazo"
-msgstr "Увійти в Rakazo"
+#: apps/mobile/components/cards/McpApprovalCard.tsx
+msgid "Sign in to let this bot use the server’s tools."
+msgstr ""
 
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Sign in to the desktop app on a computer to let your bots use it."
 msgstr "Увійдіть у застосунок для комп'ютера на комп'ютері, щоб боти могли ним користуватися."
+
+#: apps/mobile/app/sign-in.tsx
+#: apps/web/src/pages/auth/Auth.tsx
+msgid "Sign in to Zeyluna"
+msgstr "Увійти в Zeyluna"
 
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Sign in with demo account"
@@ -15367,8 +15522,8 @@ msgid "Sign up for a free <0>Linq account<1/></0> to connect your own number."
 msgstr "Зареєструйте безкоштовний <0>обліковий запис Linq<1/></0>, щоб під'єднати власний номер."
 
 #: apps/mobile/app/sign-in.tsx
-msgid "Sign up for Rakazo"
-msgstr "Зареєструватися в Rakazo"
+msgid "Sign up for Zeyluna"
+msgstr "Зареєструватися в Zeyluna"
 
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 msgid "Sign-in button label"
@@ -15496,6 +15651,10 @@ msgstr "Пропустити"
 #: packages/i18n/src/image-skip.ts
 msgid "Skip {name} for the model"
 msgstr "Пропустити {name} для моделі"
+
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
+msgid "Skip for now"
+msgstr ""
 
 #: apps/web/src/lib/models/localized-provider-hint.ts
 msgid "Skip or deploy key"
@@ -15700,6 +15859,7 @@ msgstr "Конкретний відправник"
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/settings-search.ts
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+#: apps/web/src/pages/settings/VoiceSpeechModelRow.tsx
 msgid "Speech model"
 msgstr "Модель мовлення"
 
@@ -15786,8 +15946,8 @@ msgid "Start the connection from your MCP client."
 msgstr "Почніть з'єднання зі свого клієнта MCP."
 
 #: apps/mobile/app/paywall.tsx
-msgid "Start using Rakazo"
-msgstr "Почати користуватися Rakazo"
+msgid "Start using Zeyluna"
+msgstr "Почати користуватися Zeyluna"
 
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 msgid "Start voice chat"
@@ -15873,6 +16033,11 @@ msgstr "Припинити додавати нових учасників до {
 #: apps/web/src/pages/shell/meetings/in-person-meeting.tsx
 msgid "Stop and save"
 msgstr "Зупинити й зберегти"
+
+#: apps/mobile/components/meetings/in-person-meeting.tsx
+#: apps/web/src/pages/shell/meetings/in-person-meeting.tsx
+msgid "Stop and send"
+msgstr ""
 
 #: apps/mobile/components/composer/dictation-bar.tsx
 msgid "Stop dictating"
@@ -16000,6 +16165,10 @@ msgstr "Зведення"
 msgid "Summaries and facts"
 msgstr "Зведення й факти"
 
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
+msgid "Summarize this"
+msgstr ""
+
 #: apps/mobile/app/(settings)/bot-templates/share.tsx
 #: apps/web/src/components/bot-templates/share-bot-template-dialog.tsx
 msgid "Summary"
@@ -16013,14 +16182,10 @@ msgstr "Неділя"
 msgid "Sunglasses"
 msgstr "Окуляри"
 
-#: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Support for $25 / month"
-msgstr "Підтримка за $25 на місяць"
-
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Support Rakazo"
-msgstr "Підтримати Rakazo"
+msgid "Support Zeyluna"
+msgstr "Підтримати Zeyluna"
 
 #: apps/mobile/app/(settings)/model-settings.tsx
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
@@ -16197,12 +16362,12 @@ msgid "Test connection"
 msgstr "Перевірити з'єднання"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
-msgstr "Дякуємо, що ви з нами з самого початку. Хмарний Rakazo має реальну вартість, тому тепер він платний. Він і далі безплатний, якщо ви <0>розмістите його на власному сервері</0>."
+msgid "Thanks for being an early user. Running Zeyluna in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
+msgstr "Дякуємо, що ви з нами з самого початку. Хмарний Zeyluna має реальну вартість, тому тепер він платний. Він і далі безплатний, якщо ви <0>розмістите його на власному сервері</0>."
 
 #: apps/mobile/app/paywall.tsx
-msgid "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you self-host."
-msgstr "Дякуємо, що ви з нами з самого початку. Хмарний Rakazo має реальну вартість, тому тепер він платний. Він і далі безплатний, якщо ви розмістите його на власному сервері."
+msgid "Thanks for being an early user. Running Zeyluna in the cloud has real costs, so it's now paid. It's still free if you self-host."
+msgstr "Дякуємо, що ви з нами з самого початку. Хмарний Zeyluna має реальну вартість, тому тепер він платний. Він і далі безплатний, якщо ви розмістите його на власному сервері."
 
 #: apps/mobile/app/(settings)/feedback/index.tsx
 #: apps/web/src/components/account/FeedbackDialog.tsx
@@ -16214,17 +16379,17 @@ msgstr "Дякуємо за відгук"
 msgid "That address isn't available"
 msgstr "Ця адреса недоступна"
 
-#: apps/mobile/app/pair.tsx
-msgid "That doesn’t look like a Rakazo pairing link."
-msgstr "Це не схоже на посилання для спарювання Rakazo."
-
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That doesn’t look like a URL"
 msgstr "Це не схоже на URL"
 
+#: apps/mobile/app/pair.tsx
+msgid "That doesn’t look like a Zeyluna pairing link."
+msgstr "Це не схоже на посилання для спарювання Zeyluna."
+
 #: apps/web/src/lib/bots/agent-import-errors.ts
-msgid "That isn't a bot export from Rakazo."
-msgstr "Це не експорт бота з Rakazo."
+msgid "That isn't a bot export from Zeyluna."
+msgstr "Це не експорт бота з Zeyluna."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 msgid "That isn't a Grok Bot export. Choose the .zip or paste the Bot's whole reply."
@@ -16234,9 +16399,13 @@ msgstr "Це не експорт Grok Bot. Виберіть ZIP-архів аб�
 msgid "That isn't a Grok Bot export. Paste the Bot's whole reply."
 msgstr "Це не експорт Grok Bot. Вставте всю відповідь бота."
 
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
+msgid "That shortcut is unavailable. Choose another one."
+msgstr ""
+
 #: apps/mobile/lib/api/endpoint.ts
-msgid "That URL did not look like a Rakazo server"
-msgstr "Цей URL не схожий на сервер Rakazo"
+msgid "That URL did not look like a Zeyluna server"
+msgstr "Цей URL не схожий на сервер Zeyluna"
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL is missing a host"
@@ -16421,8 +16590,8 @@ msgstr "Токен входу прострочено або відкликано
 
 #: apps/mobile/app/meeting-transcript.tsx
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
-msgid "The transcript will be removed from Rakazo."
-msgstr "Транскрипт буде вилучено з Rakazo."
+msgid "The transcript will be removed from Zeyluna."
+msgstr "Транскрипт буде вилучено з Zeyluna."
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -16657,8 +16826,8 @@ msgstr "Ця адреса вже має обліковий запис. Увій�
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
-msgid "This export is newer than Rakazo can read. Update Rakazo and try again."
-msgstr "Цей експорт новіший, ніж Rakazo може прочитати. Оновіть Rakazo і спробуйте ще раз."
+msgid "This export is newer than Zeyluna can read. Update Zeyluna and try again."
+msgstr "Цей експорт новіший, ніж Zeyluna може прочитати. Оновіть Zeyluna і спробуйте ще раз."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
@@ -16879,8 +17048,8 @@ msgid "This server did not request browser authorization."
 msgstr "Цей сервер не просив авторизації в браузері."
 
 #: apps/web/src/pages/routines/routine-editor/mcp-event-fields.tsx
-msgid "This server has no events Rakazo can watch"
-msgstr "Цей сервер не має подій, які Rakazo може відстежувати"
+msgid "This server has no events Zeyluna can watch"
+msgstr "Цей сервер не має подій, які Zeyluna може відстежувати"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "This server is already connected. Disconnect it first to authorize again."
@@ -16911,8 +17080,8 @@ msgstr "Цей простір має власне сховище. Його бо�
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
-msgid "This subscription sign-in is not available in Rakazo yet. Use a deployment credential or choose another provider."
-msgstr "Цей вхід за підпискою поки недоступний у Rakazo. Використайте облікові дані розгортання або виберіть іншого постачальника."
+msgid "This subscription sign-in is not available in Zeyluna yet. Use a deployment credential or choose another provider."
+msgstr "Цей вхід за підпискою поки недоступний у Zeyluna. Використайте облікові дані розгортання або виберіть іншого постачальника."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
@@ -17284,6 +17453,7 @@ msgid "Try again."
 msgstr "Спробуйте ще раз."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
+#: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Try it"
 msgstr "Спробувати"
 
@@ -17513,10 +17683,6 @@ msgstr "Оновити інструкції?"
 msgid "Update progress"
 msgstr "Перебіг оновлення"
 
-#: apps/web/src/lib/integrations/meeting-calendar-connect.ts
-msgid "Update Rakazo to connect your calendar from the desktop app."
-msgstr "Оновіть Rakazo, щоб під'єднати календар із застосунку для комп'ютера."
-
 #: apps/mobile/lib/api/client-update.ts
 #: apps/web/src/lib/platform/client-update.ts
 msgid "Update required"
@@ -17535,6 +17701,10 @@ msgstr "Оновіть свій сервер, щоб імпортувати ло
 #: apps/mobile/lib/api/api.ts
 msgid "Update your server to use AI data sharing in this mobile version."
 msgstr "Оновіть свій сервер, щоб користуватися обміном даними з AI у цій версії для телефона."
+
+#: apps/web/src/lib/integrations/meeting-calendar-connect.ts
+msgid "Update Zeyluna to connect your calendar from the desktop app."
+msgstr "Оновіть Zeyluna, щоб під'єднати календар із застосунку для комп'ютера."
 
 #: apps/mobile/lib/pages/page-card.tsx
 msgid "Updated below"
@@ -17664,8 +17834,8 @@ msgid "Use an account with the same email address"
 msgstr "Використати обліковий запис із тією самою адресою пошти"
 
 #: apps/mobile/app/meeting-calendar.tsx
-msgid "Use an app password made for Rakazo. Rakazo reads your upcoming meetings, and you choose which ones your bot joins."
-msgstr "Використовуйте пароль застосунку, створений для Rakazo. Rakazo читає ваші майбутні зустрічі, а ви вибираєте, до яких із них приєднується ваш бот."
+msgid "Use an app password made for Zeyluna. Zeyluna reads your upcoming meetings, and you choose which ones your bot joins."
+msgstr "Використовуйте пароль застосунку, створений для Zeyluna. Zeyluna читає ваші майбутні зустрічі, а ви вибираєте, до яких із них приєднується ваш бот."
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "Use an http or https URL"
@@ -17723,11 +17893,6 @@ msgstr "Використати мою підписку або ключ API"
 msgid "Use Protected input for passwords."
 msgstr "Для паролів використовуйте захищене введення."
 
-#: apps/mobile/app/(settings)/billing.tsx
-#: apps/web/src/components/billing/ModelCredits.tsx
-msgid "Use Rakazo credits"
-msgstr "Використати кредити Rakazo"
-
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "Use space default"
 msgstr "Використати типове для простору"
@@ -17739,6 +17904,11 @@ msgstr "Використовуйте до {ROUTINE_EVENT_CONTAINS_MAX} слів 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Use up to 512 letters, digits, _ or -."
 msgstr "Використовуйте до 512 літер, цифр, _ або -."
+
+#: apps/mobile/lib/voice/VoiceIdLookupSection.tsx
+#: apps/web/src/pages/settings/VoiceIdLookupRow.tsx
+msgid "Use voice"
+msgstr ""
 
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 msgid "Use your bots from scripts and other agents"
@@ -17757,6 +17927,11 @@ msgstr "Свій AI або наш"
 #: apps/mobile/app/(settings)/model-connection.tsx
 msgid "Use your own key"
 msgstr "Використати власний ключ"
+
+#: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Use Zeyluna credits"
+msgstr "Використати кредити Zeyluna"
 
 #. placeholder {0}: formatRelativeTime(key.lastUsedAt)
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
@@ -17966,6 +18141,11 @@ msgstr "Голосовий чат"
 msgid "Voice chat isn’t ready on this device."
 msgstr "Голосовий чат на цьому пристрої ще не готовий."
 
+#: apps/mobile/lib/voice/VoiceIdLookupSection.tsx
+#: apps/web/src/pages/settings/VoiceIdLookupRow.tsx
+msgid "Voice ID"
+msgstr ""
+
 #: apps/web/src/pages/settings/settings-search.ts
 msgid "Voice provider"
 msgstr "Постачальник голосу"
@@ -18099,8 +18279,8 @@ msgstr "З поверненням"
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "Welcome to Rakazo"
-msgstr "Вітаємо в Rakazo"
+msgid "Welcome to Zeyluna"
+msgstr "Вітаємо в Zeyluna"
 
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "What about its memories?"
@@ -18112,8 +18292,8 @@ msgstr "Що може використовувати цей простір?"
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "What do you most want Rakazo to help with?"
-msgstr "З чим ви найбільше хочете, щоб Rakazo допомагав?"
+msgid "What do you most want Zeyluna to help with?"
+msgstr "З чим ви найбільше хочете, щоб Zeyluna допомагав?"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "What do you want me on first?"
@@ -18665,6 +18845,19 @@ msgstr "Ключ вашого постачальника голосу відхи
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 msgid "Zero data retention"
 msgstr "Без збереження даних"
+
+#: apps/mobile/app/(settings)/ai-data-sharing.tsx
+#: apps/web/src/pages/shell/bots/agent-import.tsx
+msgid "Zeyluna"
+msgstr "Zeyluna"
+
+#: apps/mobile/app/(settings)/billing.tsx
+msgid "Zeyluna credits"
+msgstr "Кредити Zeyluna"
+
+#: apps/mobile/lib/billing/self-hosted-support.ts
+msgid "Zeyluna is free to self-host. For help, email support.zeylunaai@gmail.com."
+msgstr ""
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx

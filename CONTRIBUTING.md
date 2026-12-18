@@ -1,6 +1,6 @@
-# Contributing to Rakazo
+# Contributing to Zeyluna
 
-Thanks for helping improve Rakazo. Keep changes focused and testable.
+Thanks for helping improve Zeyluna. Keep changes focused and testable.
 
 ## Run locally
 
@@ -130,8 +130,8 @@ capability config, fixtures, logs, or snapshots; use the encrypted secret store 
 
 ## Contact
 
-| Address                                           | Use for                                               |
-| ------------------------------------------------- | ----------------------------------------------------- |
+| Address                                                             | Use for                                               |
+| ------------------------------------------------------------------- | ----------------------------------------------------- |
 | [security.zeylunaai@gmail.com](mailto:security.zeylunaai@gmail.com) | Vulnerabilities only — see [SECURITY.md](SECURITY.md) |
-| [support@rakazo.com](mailto:support@rakazo.com)   | User and support questions                            |
-| [security.zeylunaai@gmail.com](mailto:security.zeylunaai@gmail.com)         | Maintainer                                            |
+| [support.zeylunaai@gmail.com](mailto:support.zeylunaai@gmail.com)   | User and support questions                            |
+| [security.zeylunaai@gmail.com](mailto:security.zeylunaai@gmail.com) | Maintainer                                            |

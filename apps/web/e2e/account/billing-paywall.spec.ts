@@ -107,17 +107,17 @@ test("survey-first signup keeps the trial behind the existing questions", async 
   });
 
   await signup(page, `survey-first-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
-  await expect(page.getByRole("heading", { name: "Welcome to Rakazo" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Choose how to use Rakazo" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Welcome to Zeyluna" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Choose how to use Zeyluna" })).toHaveCount(0);
   await captureScreenshot(page, testInfo, "signup-survey-before-payment");
 
   await page.getByRole("button", { name: "Personal", exact: true }).click();
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Choose how to use Rakazo" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Choose how to use Zeyluna" })).toBeVisible();
   await expect.poll(() => surveyed).toBe(true);
 
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Choose how to use Rakazo" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Choose how to use Zeyluna" })).toBeVisible();
 });
 
 test("choose your own key or monthly credits, then add a one-time top-up", async ({
@@ -143,7 +143,7 @@ test("choose your own key or monthly credits, then add a one-time top-up", async
   });
   await page.route("**/rpc/billing/status", (route) => route.fulfill({ json: { json: status } }));
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Choose how to use Rakazo" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Choose how to use Zeyluna" })).toBeVisible();
   await expect(page.getByRole("combobox", { name: "Plan", exact: true })).toContainText(
     "$12 / month",
   );
@@ -301,7 +301,7 @@ test("choose your own key or monthly credits, then add a one-time top-up", async
   await page.goto("/app?plans");
   // The bare route redirects to the first chat and keeps the link's `plans` param.
   await expect(page).toHaveURL(/\/app\/[^/?]+\?plans$/);
-  const plans = page.getByRole("dialog", { name: "Choose how to use Rakazo" });
+  const plans = page.getByRole("dialog", { name: "Choose how to use Zeyluna" });
   await expect(plans).toBeVisible();
   await expect(plans.getByText("$10 / month", { exact: true })).toBeVisible();
   await expect(
@@ -358,12 +358,12 @@ test("choose your own key or monthly credits, then add a one-time top-up", async
   });
   await captureScreenshot(page, testInfo, "billing-use-existing-credits");
   // Switching reloads the page; the URL keeps Billing open to show the result.
-  await existingCredits.getByRole("button", { name: "Use Rakazo credits", exact: true }).click();
+  await existingCredits.getByRole("button", { name: "Use Zeyluna credits", exact: true }).click();
   const reactivated = page.getByTestId("user-settings");
   await expect(reactivated).toHaveAttribute("data-settings-section", "billing");
   await expect(reactivated.getByText("$12.00", { exact: true })).toBeVisible();
   await expect(
-    reactivated.getByRole("button", { name: "Use Rakazo credits", exact: true }),
+    reactivated.getByRole("button", { name: "Use Zeyluna credits", exact: true }),
   ).toHaveCount(0);
   expect(purchase).toEqual({ amountCents: 5000, monthly: false });
 });
@@ -391,7 +391,7 @@ test("only the owner can open billing from a canceled plan", async ({ page }, te
   );
   await page.reload();
 
-  const plans = page.getByRole("heading", { name: "Choose how to use Rakazo" });
+  const plans = page.getByRole("heading", { name: "Choose how to use Zeyluna" });
   const manage = page.getByRole("button", { name: "Manage billing", exact: true });
   await expect(plans).toBeVisible();
   await expect(manage).toBeVisible();
@@ -500,7 +500,7 @@ test("start a bigger own-key plan billed yearly", async ({ page }, testInfo) => 
     page.getByRole("button", { name: "Start 7-day free trial", exact: true }).click(),
   ]);
   // The checkout is mocked, so the paywall returns; waiting lets the reload's requests settle.
-  await expect(page.getByRole("heading", { name: "Choose how to use Rakazo" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Choose how to use Zeyluna" })).toBeVisible();
   expect(selected).toEqual({ funding: "byok", interval: "year", tier: "pro" });
 });
 
@@ -565,7 +565,7 @@ test("an early user whose free period ended can still self-host", async ({ page 
   await page.reload();
   await expect(page.getByRole("link", { name: "self-host" })).toHaveAttribute(
     "href",
-    "https://rakazo.com/docs/self-host",
+    "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/blob/main/docs/self-host.md",
   );
   await captureScreenshot(page, testInfo, "billing-free-period-ended");
 });

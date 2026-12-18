@@ -7,7 +7,7 @@ export const AGENT_DISCOVERY_LINKS =
 
 const home = getHomeCopy("en");
 
-export const HOME_MARKDOWN = `# Rakazo
+export const HOME_MARKDOWN = `# Zeyluna
 
 ${home.hero.eyebrow}
 
@@ -59,45 +59,45 @@ ${getHomeCopy("en")
 
 ${home.cta.copy}
 
-- [Agent setup prompt](https://github.com/elie222/rakazo/blob/main/SETUP_PROMPT.md)
-- [Self-hosting guide](https://rakazo.com/self-hosted-ai-agent/)
-- [Full self-hosting reference](https://github.com/elie222/rakazo/blob/main/docs/self-host.md)
-- [OpenClaw comparison](https://rakazo.com/openclaw-alternative/)
-- [Source code](https://github.com/elie222/rakazo)
+- [Agent setup prompt](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/blob/main/SETUP_PROMPT.md)
+- [Self-hosting guide](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/self-hosted-ai-agent/)
+- [Full self-hosting reference](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/blob/main/docs/self-host.md)
+- [OpenClaw comparison](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/openclaw-alternative/)
+- [Source code](https://github.com/lorenzocadet002-sketch/Zeyluna-AI)
 
 ## Site index
 
-- [Agent instructions](https://rakazo.com/llms.txt)
-- [Self-hosted AI agent](https://rakazo.com/self-hosted-ai-agent/)
-- [OpenClaw comparison](https://rakazo.com/openclaw-alternative/)
-- [Alternatives](https://rakazo.com/alternatives/)
-- [Docs](https://rakazo.com/docs/)
-- [Changelog](https://rakazo.com/changelog/)
-- [Integrations](https://rakazo.com/integrations/)
-- [Sandboxes for AI agents](https://rakazo.com/sandboxes/)
-- [Integration platforms for AI agents](https://rakazo.com/integration-platforms/)
-- [Voice providers for AI agents](https://rakazo.com/voice-providers/)
-- [Blog](https://rakazo.com/blog/)
-- [Grok Bot alternatives](https://rakazo.com/grok-bot-alternative/)
-- [Pricing](https://rakazo.com/pricing/): free to self-host, or hosted with your own model or Rakazo credits.
-- [Enterprise](https://rakazo.com/enterprise/): SSO, SCIM, audit log, encryption at rest, and approval rules on your own infrastructure.
-- [Download](https://rakazo.com/download/): desktop, mobile, and web apps.
-- [About](https://rakazo.com/about/)
-- [Brand](https://rakazo.com/brand/)
-- [Support](https://rakazo.com/support/)
-- [Privacy](https://rakazo.com/privacy/)
-- [Terms](https://rakazo.com/terms/)
-- [Sitemap](https://rakazo.com/sitemap-index.xml)
+- [Agent instructions](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/llms.txt)
+- [Self-hosted AI agent](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/self-hosted-ai-agent/)
+- [OpenClaw comparison](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/openclaw-alternative/)
+- [Alternatives](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/alternatives/)
+- [Docs](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/docs/)
+- [Changelog](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/changelog/)
+- [Integrations](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/integrations/)
+- [Sandboxes for AI agents](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/sandboxes/)
+- [Integration platforms for AI agents](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/integration-platforms/)
+- [Voice providers for AI agents](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/voice-providers/)
+- [Blog](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/blog/)
+- [Grok Bot alternatives](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/grok-bot-alternative/)
+- [Pricing](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/pricing/): free to self-host; operator instances may configure their own model or credits.
+- [Enterprise](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/enterprise/): SSO, SCIM, audit log, encryption at rest, and approval rules on your own infrastructure.
+- [Download](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/releases): desktop, mobile, and web apps.
+- [About](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/about/)
+- [Brand](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/brand/)
+- [Support](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/support/)
+- [Privacy](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/privacy/)
+- [Terms](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/terms/)
+- [Sitemap](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/sitemap-index.xml)
 `;
 
 export const NOT_FOUND_MARKDOWN = `# Page not found
 
-The requested Rakazo page does not exist.
+The requested Zeyluna page does not exist.
 
-- [Agent instructions](https://rakazo.com/llms.txt)
-- [Site map](https://rakazo.com/sitemap-index.xml)
-- [Home](https://rakazo.com/)
-- [Self-hosting guide](https://rakazo.com/self-hosted-ai-agent/)
+- [Agent instructions](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/llms.txt)
+- [Site map](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/sitemap-index.xml)
+- [Home](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/)
+- [Self-hosting guide](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/self-hosted-ai-agent/)
 `;
 
 type MediaPreference = {

@@ -4,29 +4,29 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": { "eq": "www.rakazo.com" } }],
-      "destination": "https://rakazo.com/",
+      "has": [{ "type": "host", "value": { "eq": "www.github.com/lorenzocadet002-sketch/Zeyluna-AI" } }],
+      "destination": "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/",
       "statusCode": 301
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": { "eq": "www.rakazo.com" } }],
-      "destination": "https://rakazo.com/:path*",
+      "has": [{ "type": "host", "value": { "eq": "www.github.com/lorenzocadet002-sketch/Zeyluna-AI" } }],
+      "destination": "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/:path*",
       "statusCode": 301
     },
     {
       "source": "/x",
-      "destination": "https://x.com/rakazobot",
+      "destination": "https://x.com/Lolokksiz",
       "permanent": false
     },
     {
       "source": "/twitter",
-      "destination": "https://x.com/rakazobot",
+      "destination": "https://x.com/Lolokksiz",
       "permanent": false
     },
     {
       "source": "/github",
-      "destination": "https://github.com/elie222/rakazo",
+      "destination": "https://github.com/lorenzocadet002-sketch/Zeyluna-AI",
       "permanent": false
     },
     {
@@ -51,7 +51,7 @@
     },
     {
       "source": "/discord",
-      "destination": "https://discord.gg/RWwKa2Sn7h",
+      "destination": "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/issues",
       "permanent": false
     }
   ],
@@ -97,7 +97,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "<https://rakazo.com/>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/ai-catalog+json\""
+          "value": "<https://github.com/lorenzocadet002-sketch/Zeyluna-AI/>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/ai-catalog+json\""
         }
       ]
     },
@@ -106,7 +106,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "<https://rakazo.com/:path/>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/ai-catalog+json\""
+          "value": "<https://github.com/lorenzocadet002-sketch/Zeyluna-AI/:path/>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/ai-catalog+json\""
         }
       ]
     }

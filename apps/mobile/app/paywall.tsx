@@ -61,7 +61,7 @@ import { confirmUnsentSendLoss } from "../lib/thread/send/unsent-send-warning";
 type Amount = (typeof MODEL_CREDIT_AMOUNTS)[number];
 type SymbolName = ComponentProps<typeof NativeSymbol>["android"];
 
-const TERMS_URL = "https://rakazo.com/terms/";
+const TERMS_URL = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/blob/main/LICENSE";
 
 // Bots carry the app's only colour, so the paywall's colour is a small crew of them.
 const CREW = [
@@ -316,7 +316,7 @@ export default function Paywall() {
         </View>
         <View style={styles.footer}>
           <NativeActionButton
-            label={started === "byok" ? t`Connect your AI` : t`Start using Rakazo`}
+            label={started === "byok" ? t`Connect your AI` : t`Start using Zeyluna`}
             onPress={() => {
               router.back();
               if (started === "byok") router.push("/models");
@@ -435,13 +435,13 @@ export default function Paywall() {
           {status.freePeriodEnded ? (
             <>
               <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
-                {t`Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you self-host.`}
+                {t`Thanks for being an early user. Running Zeyluna in the cloud has real costs, so it's now paid. It's still free if you self-host.`}
               </Text>
               <LegalLink label={t`Self-hosting guide`} url={SELF_HOST_URL} />
             </>
           ) : !dismissible && monthlyPrice ? (
             <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
-              {t`A subscription is required to use Rakazo.`}
+              {t`A subscription is required to use Zeyluna.`}
             </Text>
           ) : null}
         </View>

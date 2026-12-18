@@ -85,7 +85,7 @@ the helper returned them. A call that could not finish counting tabs reports mem
 report failures without these measurements until the computer prepares the new helper.
 
 Use `sandbox.provider_ref` to find the VM in the provider dashboard and `sandbox.id` to find
-related Rakazo failures. The memory figures include the whole guest, so check the process list
+related Zeyluna failures. The memory figures include the whole guest, so check the process list
 when memory falls with the tab count steady. The samples cover page-tool activity.
 
 For example, chart both series for an affected sandbox in Axiom:
@@ -151,13 +151,13 @@ To enable OpenTelemetry traces on the worker, set either endpoint in `.env`:
 The exporter honors `OTEL_EXPORTER_OTLP_HEADERS` (comma-separated `key=value` pairs),
 `OTEL_EXPORTER_OTLP_TRACES_HEADERS` and `OTEL_SERVICE_NAME` (default `rakazo-worker`).
 If both endpoints are empty or unset, the worker does not load or initialize the tracing SDK.
-No collector or hosted service is required to run Rakazo.
+No collector or hosted service is required to run Zeyluna.
 
-Traces contain a `rakazo.agent.run` span with `pi.ai.request` model-call spans and
+Traces contain a `zeyluna.agent.run` span with `pi.ai.request` model-call spans and
 `pi.agent.tool` steps, including duration, token usage, cost when known, and success/error
-status. Each span carries `rakazo.bot.id`, `rakazo.run.id`, and `rakazo.routine.id`
+status. Each span carries `rakazo.bot.id`, `rakazo.run.id`, and `zeyluna.routine.id`
 when the run belongs to a routine. Helper model calls inherit the same correlation.
-Pi 0.87.1 exposes built-in telemetry through its newer harness; Rakazo’s legacy Agent
+Pi 0.87.1 exposes built-in telemetry through its newer harness; Zeyluna’s legacy Agent
 adapter maps its model and tool lifecycle through the same Pi telemetry contract.
 
 Prompt, response, tool arguments and tool results are excluded by default.
@@ -198,7 +198,7 @@ mobile analytics SDK, autocapture, session replay, or third-party script.
 
 API request logs include `client.os` and `client.app_version` when available. Product
 events captured during that request inherit `os` and `appVersion`. Desktop uses the
-installed Rakazo version, mobile uses the store version plus the update suffix when
+installed Zeyluna version, mobile uses the store version plus the update suffix when
 available, and web uses the bundle build ID. The bundle ID is also logged separately
 as `client.build`. Background work and external browser callbacks may have no app
 version. Client-reported fields are for diagnostics only.
@@ -248,7 +248,7 @@ Operators read recent events through server-side database/log tooling. For examp
 
 ```bash
 docker compose --env-file .env -f infra/compose/docker-compose.prod.yml exec postgres \
-  psql -U rakazo -d rakazo -c 'SELECT "createdAt", type, ip, "userId", "userAgent", metadata
+  psql -U zeyluna -d zeyluna -c 'SELECT "createdAt", type, ip, "userId", "userAgent", metadata
   FROM security_events ORDER BY "createdAt" DESC LIMIT 50'
 ```
 
@@ -308,7 +308,7 @@ GROUP BY 1, 2, bucket(<window>) HAVING count(*) > <failure_limit>;
 ```
 
 If a key may have been exposed, preserve the relevant events, isolate the affected workload
-and have the key owner revoke the key at the provider. Disconnecting it in Rakazo only stops
+and have the key owner revoke the key at the provider. Disconnecting it in Zeyluna only stops
 future use through that connection. Check provider usage, notify affected owners, and replace
 the key after securing the workload. Verify the new connection and review any further alerts.
 For a subscription, revoke the provider authorization and sign in again.

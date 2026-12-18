@@ -83,7 +83,7 @@ describe("desktop deep-link events", () => {
       isOpening,
       reopen,
       onClosedPageServer,
-      launch: (...argv: string[]) => app.emit("second-instance", {}, ["Rakazo", ...argv]),
+      launch: (...argv: string[]) => app.emit("second-instance", {}, ["Zeyluna", ...argv]),
       openUrl: (url: string) => {
         const preventDefault = vi.fn();
         app.emit("open-url", { preventDefault }, url);
@@ -148,7 +148,7 @@ describe("desktop deep-link events", () => {
   });
 
   it("defers Point and Ask until startup, then activates without reopening the app", () => {
-    const events = listen(["Rakazo", "--point-ask"]);
+    const events = listen(["Zeyluna", "--point-ask"]);
     const activate = vi.fn();
     events.launch("--point-ask");
     events.finishStartup(activate);
@@ -159,7 +159,7 @@ describe("desktop deep-link events", () => {
   });
 
   it("opens a cold-start argument once startup finishes", () => {
-    const events = listen(["Rakazo", "rakazo://app/cold"]);
+    const events = listen(["Zeyluna", "rakazo://app/cold"]);
     const win = fakeWindow();
     desktop.mainWindow = win;
     desktop.currentTargetUrl = "https://rakazo.example";
@@ -244,7 +244,7 @@ describe("desktop deep-link events", () => {
     const query = "?nonce=6f1c&returnTo=https%3A%2F%2Frakazo.example%2Fapp&code=code_1";
 
     app.emit("open-url", { preventDefault: vi.fn() }, `rakazo://sso${query}`);
-    app.emit("second-instance", {}, ["Rakazo.exe", `rakazo://sso/${query}`]);
+    app.emit("second-instance", {}, ["Zeyluna.exe", `rakazo://sso/${query}`]);
     expect(onSsoLink).toHaveBeenCalledTimes(2);
     expect(onSsoLink).toHaveBeenLastCalledWith({
       nonce: "6f1c",

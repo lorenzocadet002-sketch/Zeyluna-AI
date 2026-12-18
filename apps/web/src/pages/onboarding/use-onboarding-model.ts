@@ -182,7 +182,7 @@ export function useOnboardingModel({
             ),
         }),
       ),
-      ...(billingEnabled ? [{ value: CREDITS_OPTION, label: t`AI included with Rakazo` }] : []),
+      ...(billingEnabled ? [{ value: CREDITS_OPTION, label: t`AI included with Zeyluna` }] : []),
     ];
     const rest = popularModelProvidersFirst(
       providers

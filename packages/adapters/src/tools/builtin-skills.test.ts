@@ -6,16 +6,18 @@ const repoFile = (path: string) => new URL(`../../../../${path}`, import.meta.ur
 const publishedSlugs = [
   ...readFileSync(repoFile("apps/www/src/docs.ts"), "utf8").matchAll(/slug: "([\w-]+)"/g),
 ].map((match) => match[1]);
-const CHANGELOG_URL = "https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/CHANGELOG.md";
+const CHANGELOG_URL =
+  "https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/CHANGELOG.md";
 
-describe("Rakazo skill", () => {
+describe("Zeyluna skill", () => {
   it("links only to published docs pages", () => {
-    const skill = BUILTIN_AGENT_SKILLS.find((s) => s.name === "Rakazo")!;
+    const skill = BUILTIN_AGENT_SKILLS.find((s) => s.name === "Zeyluna")!;
     const urls = [...skill.content.matchAll(/https?:\/\/\S+/g)].map((match) => match[0]);
     expect(urls).toEqual(RAKAZO_DOCS_URLS);
     for (const url of urls.filter((url) => url !== CHANGELOG_URL)) {
       const slug =
-        url === "https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/docs/getting-started.md"
+        url ===
+        "https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/docs/getting-started.md"
           ? publishedSlugs[0]
           : /\/docs\/([\w-]+)\.md$/.exec(url)?.[1];
       expect(publishedSlugs, url).toContain(slug);

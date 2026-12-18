@@ -1,5 +1,4 @@
 ---
-import { ANDROID_APP_STORE_URL } from "@rakazo/contracts/client-build";
 import {
   DEFAULT_LOCALE,
   LOCALE_HREFLANG,
@@ -17,15 +16,12 @@ import {
   AFFILIATE_PROGRAM_URL,
   CHANGELOG_PATH,
   GITHUB_URL,
-  INBOX_ZERO_URL,
-  IOS_APP_URL,
   PLUGIN_SUBMIT_PATH,
   SELF_HOST_GUIDE_PATH,
   STATUS_URL,
 } from "../site";
 import { marketing } from "../marketing-site";
 import Logo from "./Logo.astro";
-import ProductHuntBadge from "./ProductHuntBadge.astro";
 
 type Props = {
   locale?: Locale;
@@ -116,26 +112,7 @@ const [product, resources, alternatives, company, marketplaces]: Array<{ heading
       { href: "/dpa/", label: "DPA" },
     ],
   },
-  {
-    heading: linkLabels.marketplaces,
-    links: [
-      {
-        href: "https://aws.amazon.com/marketplace/pp/prodview-ppn277acbcj4g",
-        label: "AWS",
-        external: true,
-      },
-      {
-        href: "https://marketplace.microsoft.com/en-us/product/inbox-zero.rakazo-hosted?tab=Overview",
-        label: "Microsoft",
-        external: true,
-      },
-      {
-        href: "https://marketplace.digitalocean.com/apps/rakazo",
-        label: "DigitalOcean",
-        external: true,
-      },
-    ],
-  },
+  { heading: linkLabels.marketplaces, links: [] },
 ];
 const columns = [[product, resources], [alternatives], [company, marketplaces]];
 ---
@@ -168,29 +145,8 @@ const columns = [[product, resources], [alternatives], [company, marketplaces]];
         </ul>
       </details>
     </nav>
-    <div class="site-footer__store-badges" lang="en">
-      <a href={IOS_APP_URL}>
-        <img
-          src="/graphics/badges/app-store.svg"
-          width="120"
-          height="40"
-          alt="Download on the App Store"
-          loading="lazy"
-        />
-      </a>
-      <a href={ANDROID_APP_STORE_URL}>
-        <img
-          src="/graphics/badges/google-play.png"
-          width="134"
-          height="40"
-          alt="Get it on Google Play"
-          loading="lazy"
-        />
-      </a>
-    </div>
-    <ProductHuntBadge />
     <span class="site-footer__legal">
-      <span>© 2026 <a href={INBOX_ZERO_URL} target="_blank" rel="noopener">Inbox Zero Inc.</a></span>
+      <span>© 2026 Zeyluna</span>
       <span>Apache-2.0</span>
     </span>
   </div>

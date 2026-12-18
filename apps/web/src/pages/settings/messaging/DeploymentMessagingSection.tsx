@@ -53,7 +53,7 @@ export function DeploymentMessagingSection({
         <Trans>Ask your server operator to enable these apps.</Trans>{" "}
         <a
           className="underline underline-offset-2"
-          href="https://github.com/elie222/rakazo/blob/main/docs/self-host-integrations.md#messaging-apps"
+          href="https://github.com/lorenzocadet002-sketch/Zeyluna-AI/blob/main/docs/self-host-integrations.md#messaging-apps"
           target="_blank"
           rel="noopener noreferrer"
         >

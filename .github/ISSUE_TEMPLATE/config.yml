@@ -1,11 +1,11 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security vulnerabilities
-    url: https://github.com/elie222/rakazo/blob/main/SECURITY.md
-    about: Report security issues to security@rakazo.com — do not open a public issue.
+    url: https://github.com/lorenzocadet002-sketch/Zeyluna-AI/blob/main/SECURITY.md
+    about: Report security issues to security.zeylunaai@gmail.com — do not open a public issue.
   - name: User support
-    url: mailto:support@rakazo.com
-    about: Questions about using Rakazo or self-hosting help.
+    url: mailto:support.zeylunaai@gmail.com
+    about: Questions about using Zeyluna or self-hosting help.
   - name: Maintainer
-    url: mailto:elie@rakazo.com
+    url: mailto:elie@github.com/lorenzocadet002-sketch/Zeyluna-AI
     about: Reach the maintainer directly.

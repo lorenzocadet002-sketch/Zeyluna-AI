@@ -198,8 +198,8 @@ export async function handleChannelEvent(
           kind: "intro",
           threadId: channel.threadId,
           body: allowsDirectSignup(deps, event)
-            ? "Hi. This line hosts Rakazo personal agents. Some people in this group haven't messaged it yet; send any message to this line first if you want your own agent here."
-            : "To bring your agent into this group, open Settings → Messaging in Rakazo and follow the steps to link your account.",
+            ? "Hi. This line hosts Zeyluna personal agents. Some people in this group haven't messaged it yet; send any message to this line first if you want your own agent here."
+            : "To bring your agent into this group, open Settings → Messaging in Zeyluna and follow the steps to link your account.",
         },
       ]);
       await tx.messagingChannel.update({
@@ -305,7 +305,7 @@ async function queueInvite(
     idempotencyKey,
     kind: "dm",
     identityId: identity.id,
-    body: `"${name}" was linked to your Rakazo agent. Reply YES to let your agent join the conversation there, or NO to stay out.`,
+    body: `"${name}" was linked to your Zeyluna agent. Reply YES to let your agent join the conversation there, or NO to stay out.`,
   });
   return true;
 }

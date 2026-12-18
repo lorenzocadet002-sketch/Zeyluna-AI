@@ -23,11 +23,13 @@ export const CLIENT_KINDS = ["web", "mobile"] as const;
 export type ClientKind = (typeof CLIENT_KINDS)[number];
 export type MinimumClientBuilds = Partial<Record<ClientKind, string>>;
 
-export const IOS_APP_STORE_URL = "https://apps.apple.com/app/rakazo/id6801531099";
+export const IOS_APP_STORE_URL = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/releases";
 export const ANDROID_APK_URL =
   "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/releases/download/android/rakazo.apk";
-export const ANDROID_APP_STORE_URL = "https://play.google.com/store/apps/details?id=com.rakazo.app";
-export const CHANGELOG_URL = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/blob/main/CHANGELOG.md";
+export const ANDROID_APP_STORE_URL =
+  "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/releases";
+export const CHANGELOG_URL =
+  "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/blob/main/CHANGELOG.md";
 export const FEEDBACK_ISSUE_URL = "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/issues/new";
 export const SUPPORT_EMAIL = "support.zeylunaai@gmail.com";
 

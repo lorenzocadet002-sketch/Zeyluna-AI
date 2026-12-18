@@ -258,7 +258,7 @@ describe("Hindsight saves", () => {
         {
           content: "Prefers tea.",
           context:
-            "A fact a Rakazo AI assistant chose to remember about the people it works for and their work",
+            "A fact a Zeyluna AI assistant chose to remember about the people it works for and their work",
           timestamp: expect.any(String),
         },
       ],
@@ -773,7 +773,7 @@ describe("Hindsight conversations", () => {
               timestamp: "2026-11-11T10:00:03.000Z",
             },
           ]),
-          context: "Conversation in Rakazo with Sam, Ada and Bob",
+          context: "Conversation in Zeyluna with Sam, Ada and Bob",
           timestamp: "2026-11-11T10:00:03.000Z",
           document_id: SESSION,
           update_mode: "append",
@@ -1033,22 +1033,22 @@ describe("Hindsight conversations", () => {
     expect(writes(fake.requests).map((request) => request.body?.items)).toEqual([
       [
         expect.objectContaining({
-          context: "Chat in Rakazo between Sam and Ada, an AI assistant",
+          context: "Chat in Zeyluna between Sam and Ada, an AI assistant",
         }),
       ],
       [
         expect.objectContaining({
-          context: "Conversation in Rakazo with Sam, Ada and Bob",
+          context: "Conversation in Zeyluna with Sam, Ada and Bob",
         }),
       ],
       [
         expect.objectContaining({
-          context: "Conversation in Rakazo with Sam, Ada, Bob and Carol",
+          context: "Conversation in Zeyluna with Sam, Ada, Bob and Carol",
         }),
       ],
       [
         expect.objectContaining({
-          context: "Group chat in Rakazo with Sam, Ada, Bob and Carol",
+          context: "Group chat in Zeyluna with Sam, Ada, Bob and Carol",
         }),
       ],
     ]);
@@ -1572,7 +1572,7 @@ describe("Hindsight connection", () => {
       "rakazo-0123456789abcdef0123456789ABCDEF",
       "rakazo-clegacyspaceid",
       "rakazo-private-team-bot-1",
-      "RAKAZO-legacy-organization",
+      "ZEYLUNA-legacy-organization",
       "notes,rakazo-notes",
       "notes,rakazo-01234567-89ab-cdef-0123-456789abcdef-bot-9",
     ]) {

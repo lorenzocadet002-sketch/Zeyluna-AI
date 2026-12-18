@@ -128,9 +128,9 @@ function DesktopPointAskSettings({
         description={
           shown.tray ? (
             apple ? (
-              <Trans>Click the Rakazo icon near the clock and choose Point and Ask.</Trans>
+              <Trans>Click the Zeyluna icon near the clock and choose Point and Ask.</Trans>
             ) : (
-              <Trans>Choose Point and Ask from the Rakazo tray icon.</Trans>
+              <Trans>Choose Point and Ask from the Zeyluna tray icon.</Trans>
             )
           ) : undefined
         }

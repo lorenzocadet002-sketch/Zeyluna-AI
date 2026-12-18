@@ -1,9 +1,9 @@
-# Self-host Rakazo
+# Self-host Zeyluna
 
 [English](../self-host.md) | ไทย
 
 รัน API, worker, เว็บแอป, ฐานข้อมูล และ computer ของ bot บนเครื่องที่คุณควบคุม
-ดูการเปรียบเทียบกับ AI agent แบบ self-host ตัวอื่นได้ที่หน้า [self-hosted AI agent](https://rakazo.com/self-hosted-ai-agent/#other-agents)
+ดูการเปรียบเทียบกับ AI agent แบบ self-host ตัวอื่นได้ที่หน้า [self-hosted AI agent](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/self-hosted-ai-agent/#other-agents)
 
 ผลิตภัณฑ์ส่วนที่ต้องลงชื่อเข้าใช้ประกอบด้วย API ที่รันตลอดเวลา, Graphile Worker, Postgres และ computer provider (Docker supervisor, E2B, Daytona, CreateOS หรือ Boat) ไม่ใช่เว็บไซต์ static ส่วนเว็บไซต์การตลาดใน `apps/www` โฮสต์แยกได้
 
@@ -11,13 +11,13 @@
 
 เลือกวิธี deploy แบบคลิกเดียว
 
-- [deploy บน DigitalOcean](https://marketplace.digitalocean.com/apps/rakazo?refcode=de7fd0239eb7&action=deploy) (ลิงก์แนะนำ) เพื่อสร้าง Droplet ที่ติดตั้ง Rakazo ไว้แล้ว
+- [deploy บน DigitalOcean](https://marketplace.digitalocean.com/apps/zeyluna?refcode=de7fd0239eb7&action=deploy) (ลิงก์แนะนำ) เพื่อสร้าง Droplet ที่ติดตั้ง Zeyluna ไว้แล้ว
 - [deploy บน Railway](https://railway.com/new/template/rakazo-template) ([คู่มือการตั้งค่า](../../infra/railway/README.md))
 - [deploy บน Render](https://render.com/deploy?repo=https://github.com/lorenzocadet002-sketch/Zeyluna-AI) ([คู่มือการตั้งค่า](../../infra/render/README.md))
 
 ## สิ่งที่ต้องมี
 
-- เซิร์ฟเวอร์ 2 vCPU และ RAM 4 GB ตัว Rakazo เองใช้ประมาณ 1 GB และ computer ของ bot ที่กำลังรันแต่ละตัวใช้ได้ถึง 2 GB (`RAKAZO_COMPUTER_MEMORY`) ถ้ามีหลาย bot ที่ทำงานหนักให้เพิ่มหน่วยความจำ หรือใช้ computer provider ระยะไกล
+- เซิร์ฟเวอร์ 2 vCPU และ RAM 4 GB ตัว Zeyluna เองใช้ประมาณ 1 GB และ computer ของ bot ที่กำลังรันแต่ละตัวใช้ได้ถึง 2 GB (`RAKAZO_COMPUTER_MEMORY`) ถ้ามีหลาย bot ที่ทำงานหนักให้เพิ่มหน่วยความจำ หรือใช้ computer provider ระยะไกล
 - Docker Engine 26 ขึ้นไป พร้อม Compose plugin, curl และ OpenSSL บน Linux ถ้ารันตัวติดตั้งด้วย root จะติดตั้ง Docker ให้ สำหรับ published images ไม่ต้องใช้อย่างอื่น
 - โมเดล: คีย์ OpenRouter, connection ที่เพิ่มในแอปหลังสมัคร หรือเซิร์ฟเวอร์โมเดลที่คุณรันเอง ([โมเดล](./self-host-models.md))
 - สำหรับโฮสต์สาธารณะ: โดเมนและ TLS ([deploy บน production](./self-host-production.md))
@@ -28,7 +28,7 @@
 ต้องมี Docker Engine 26 ขึ้นไป (API 1.45 ขึ้นไป สำหรับ subpath ของ volume home ของ bot), Compose plugin, curl และ OpenSSL
 
 ```bash
-mkdir -p rakazo && cd rakazo &&
+mkdir -p zeyluna && cd zeyluna &&
 curl -fsSLO https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/infra/compose/install-images.sh &&
 bash install-images.sh
 ```
@@ -66,10 +66,10 @@ https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/infra/c
 
 ไฟล์นี้คือไฟล์ Compose ของ images ที่เพิ่มมาอย่างเดียว: ตอนสตาร์ทครั้งแรก service `secrets` ที่รันครั้งเดียวจะสร้าง secret ทุกตัวที่ตัวติดตั้งจะสร้าง ([รายการตรวจ secret](./self-host-secrets.md)) ลงใน volume `secrets` การสตาร์ทครั้งต่อไปใช้ค่าเดิมและไม่แทนที่ค่าใดเลย แต่ละ service ได้สำเนาเฉพาะ secret ที่ตัวเองใช้ ค่าที่คุณตั้งเป็น environment variable ในแผงควบคุมจะชนะค่าที่สร้างขึ้นเสมอ จึงต้องตั้งก่อนสตาร์ทครั้งแรกหรือไม่ตั้งเลย การเปลี่ยนรหัสผ่านฐานข้อมูลหรือ `ENCRYPTION_KEY` จะทำให้การติดตั้งเดิมเสีย
 
-ตั้ง `RAKAZO_PUBLIC_URL` เป็นที่อยู่ที่ผู้คนเปิด เช่น `https://app.example.com` ทุกครั้งที่เข้าถึง Rakazo ด้วยที่อยู่อื่นที่ไม่ใช่ `127.0.0.1` ค่านี้จะตั้ง `BETTER_AUTH_URL`, `WEB_ORIGIN` และ `API_URL` และอนุญาตโฮสต์นั้น ถ้าไม่ตั้ง แอปจะปฏิเสธที่อยู่นั้น ตัวแปรที่ไม่บังคับ:
+ตั้ง `RAKAZO_PUBLIC_URL` เป็นที่อยู่ที่ผู้คนเปิด เช่น `https://app.example.com` ทุกครั้งที่เข้าถึง Zeyluna ด้วยที่อยู่อื่นที่ไม่ใช่ `127.0.0.1` ค่านี้จะตั้ง `BETTER_AUTH_URL`, `WEB_ORIGIN` และ `API_URL` และอนุญาตโฮสต์นั้น ถ้าไม่ตั้ง แอปจะปฏิเสธที่อยู่นั้น ตัวแปรที่ไม่บังคับ:
 
 - `OPENROUTER_API_KEY` หรือเพิ่มโมเดลในแอปหลังสมัคร
-- `RAKAZO_WEB_BIND`: พอร์ตเว็บอยู่ที่ `127.0.0.1:5173` จึงยังไม่มีอะไรเปิดสู่สาธารณะจนกว่าคุณจะเลือก ถ้า proxy ของแผงควบคุมเข้าถึง service `web` ที่พอร์ต 5173 ผ่านเครือข่ายของ Docker ก็ไม่ต้องเปลี่ยน ถ้าจะเปิดแอปตรงที่ที่อยู่ของเซิร์ฟเวอร์ ให้ตั้ง `RAKAZO_WEB_BIND=0.0.0.0` และ `RAKAZO_PUBLIC_URL=http://<server-address>:5173` ซึ่งจะให้บริการการลงชื่อเข้าใช้ผ่าน HTTP ธรรมดา จึงใช้เพื่อทดลอง Rakazo เท่านั้น และวาง TLS ไว้ด้านหน้าก่อนใช้งานจริง
+- `RAKAZO_WEB_BIND`: พอร์ตเว็บอยู่ที่ `127.0.0.1:5173` จึงยังไม่มีอะไรเปิดสู่สาธารณะจนกว่าคุณจะเลือก ถ้า proxy ของแผงควบคุมเข้าถึง service `web` ที่พอร์ต 5173 ผ่านเครือข่ายของ Docker ก็ไม่ต้องเปลี่ยน ถ้าจะเปิดแอปตรงที่ที่อยู่ของเซิร์ฟเวอร์ ให้ตั้ง `RAKAZO_WEB_BIND=0.0.0.0` และ `RAKAZO_PUBLIC_URL=http://<server-address>:5173` ซึ่งจะให้บริการการลงชื่อเข้าใช้ผ่าน HTTP ธรรมดา จึงใช้เพื่อทดลอง Zeyluna เท่านั้น และวาง TLS ไว้ด้านหน้าก่อนใช้งานจริง
 
 volume `secrets` เก็บ `ENCRYPTION_KEY` จึงต้องสำรองไปพร้อมกับฐานข้อมูล เนื้อหาที่เข้ารหัสอ่านไม่ได้ถ้าไม่มีคีย์นี้ การลบ volume ของ stack จะลบทั้งสองอย่าง
 
@@ -81,9 +81,9 @@ volume `secrets` เก็บ `ENCRYPTION_KEY` จึงต้องสำรอ
 
 ## VPS ใดก็ได้: วาง user data
 
-โฮสต์อย่าง DigitalOcean, Vultr, Akamai (Linode), Hetzner และ Hostinger รับสคริปต์ cloud-init "user data" ตอนสร้างเซิร์ฟเวอร์ สร้างเซิร์ฟเวอร์ Ubuntu 22.04 ขึ้นไปที่มี[ขนาดตามด้านบน](#สิ่งที่ต้องมี) วาง [`infra/cloud-init/user-data.yaml`](../../infra/cloud-init/user-data.yaml) ลงในช่องนั้น แล้ว Rakazo จะติดตั้งตัวเองลงใน `/opt/rakazo` ตอนบูตครั้งแรกโดยไม่ต้องใช้ SSH ดูความคืบหน้าได้ที่ `/var/log/cloud-init-output.log`
+โฮสต์อย่าง DigitalOcean, Vultr, Akamai (Linode), Hetzner และ Hostinger รับสคริปต์ cloud-init "user data" ตอนสร้างเซิร์ฟเวอร์ สร้างเซิร์ฟเวอร์ Ubuntu 22.04 ขึ้นไปที่มี[ขนาดตามด้านบน](#สิ่งที่ต้องมี) วาง [`infra/cloud-init/user-data.yaml`](../../infra/cloud-init/user-data.yaml) ลงในช่องนั้น แล้ว Zeyluna จะติดตั้งตัวเองลงใน `/opt/rakazo` ตอนบูตครั้งแรกโดยไม่ต้องใช้ SSH ดูความคืบหน้าได้ที่ `/var/log/cloud-init-output.log`
 
-การตั้งค่าสองตัวของสคริปต์ไม่บังคับ `OPENROUTER_API_KEY` ให้ทุกคนมีโมเดลใช้ แต่ user data ยังอ่านได้จาก metadata service ของโฮสต์ จึงอาจเลือกเชื่อมต่อโมเดลในแอปแทน ถ้าไม่ตั้ง `RAKAZO_DOMAIN` Rakazo จะ listen เฉพาะ loopback ของเซิร์ฟเวอร์ ให้เปิด SSH tunnel ด้วย `ssh -N -L 5173:127.0.0.1:5173 root@SERVER_IP` แล้วเปิด `http://127.0.0.1:5173`
+การตั้งค่าสองตัวของสคริปต์ไม่บังคับ `OPENROUTER_API_KEY` ให้ทุกคนมีโมเดลใช้ แต่ user data ยังอ่านได้จาก metadata service ของโฮสต์ จึงอาจเลือกเชื่อมต่อโมเดลในแอปแทน ถ้าไม่ตั้ง `RAKAZO_DOMAIN` Zeyluna จะ listen เฉพาะ loopback ของเซิร์ฟเวอร์ ให้เปิด SSH tunnel ด้วย `ssh -N -L 5173:127.0.0.1:5173 root@SERVER_IP` แล้วเปิด `http://127.0.0.1:5173`
 
 ถ้าจะเปิดให้บริการสาธารณะ ให้ชี้ DNS ของโดเมนมาที่เซิร์ฟเวอร์แล้วรัน:
 
@@ -192,4 +192,4 @@ docker compose --env-file .env -f infra/compose/docker-compose.yml exec api node
 
 รายงานแสดง revision ฟีเจอร์ที่เปิดอยู่ สถานะ migration MCP server ของแต่ละ bot พร้อมสถานะ และการรันล่าสุด ไม่พิมพ์ secret ค่าการตั้งค่า ชื่อ ที่อยู่ path หรือเนื้อหาข้อความ เซิร์ฟเวอร์ bot และการรันจะแสดงเป็น hash สั้น ๆ เท่านั้น
 
-เมื่อผู้ใช้ขอให้ bot รายงานบั๊กหรือส่งความคิดเห็น รายงานจะถูกบันทึกบนเซิร์ฟเวอร์ของคุณในตาราง `feedback_reports` พร้อมแชท bot และการรันที่มา ไม่มีอะไรถูกส่งไปยังโปรเจกต์ Rakazo
+เมื่อผู้ใช้ขอให้ bot รายงานบั๊กหรือส่งความคิดเห็น รายงานจะถูกบันทึกบนเซิร์ฟเวอร์ของคุณในตาราง `feedback_reports` พร้อมแชท bot และการรันที่มา ไม่มีอะไรถูกส่งไปยังโปรเจกต์ Zeyluna

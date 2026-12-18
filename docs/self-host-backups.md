@@ -46,7 +46,7 @@ original stamp is missing before clearing that stamp's staging directory.
 
 For backups created by `scripts/backup.sh`, use an empty database in the development
 Compose stack. Both scripts use the Postgres container’s `POSTGRES_USER` and `POSTGRES_DB` settings
-(defaulting to `rakazo` in Compose). The script validates and extracts the homes archive in a clean sibling directory
+(defaulting to `zeyluna` in Compose). The script validates and extracts the homes archive in a clean sibling directory
 before touching the database, then stops the API, worker, and supervisor. It rejects a `data/`
 path that is a symlink or a non-directory. Stop bot computers and any other processes that
 write to this database or tree before running the script.
@@ -277,13 +277,13 @@ and the rollback tree sit beside the volume's active data directory, on the same
 Recreating the application containers makes them mount the replacement directory.
 
 The snapshot loads into a new, empty database, `rakazo_restore`, so tables that migrations
-added after the snapshot cannot get in its way. Names follow `POSTGRES_DB`, which is `rakazo`
+added after the snapshot cannot get in its way. Names follow `POSTGRES_DB`, which is `zeyluna`
 by default; keep it to 48 bytes or fewer so the longer names stay distinct within PostgreSQL's
 63-byte limit. Creating `rakazo_restore` stops if that name is taken. If anything fails up to
 this point, the current database is unchanged. Before you try again, drop `rakazo_restore` only
 if you confirm it is the copy an earlier attempt loaded.
 The swap then renames the current database to `rakazo_before_restore` and the restored one to
-`rakazo`, in one transaction. It changes nothing and stops if anything else is still connected
+`zeyluna`, in one transaction. It changes nothing and stops if anything else is still connected
 to the database, so wait for a running backup to finish first. It also stops if a
 `rakazo_before_restore` from an earlier restore still exists. The final start applies any
 migrations newer than the snapshot.
@@ -431,7 +431,7 @@ settings. Uploaded backups stay in the bucket.
 
 ## Moving an account between installs
 
-To move from Rakazo Cloud to your own install (or back), use **Settings → Export data** on the
+To move from Hosted instance to your own install (or back), use **Settings → Export data** on the
 old install and **Import data** on the new one. The export is a zip of every space you belong
 to: bots, chats, files, memory, routines, skills, bot workspace files and, in spaces you own,
 the board. Content is decrypted inside the zip, so keep it private. Importing creates new

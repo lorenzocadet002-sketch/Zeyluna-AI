@@ -1,12 +1,6 @@
 import type { ByokTier } from "@rakazo/contracts";
-import {
-  BYOK_TIERS,
-  byokTierPriceCents,
-  MODEL_CREDIT_AMOUNTS,
-  TRIAL_DAYS,
-  TRIAL_SANDBOX_ALLOWANCE_CENTS,
-} from "@rakazo/contracts";
-import { APP_URL, SELF_HOST_GUIDE_PATH } from "./site";
+import { BYOK_TIERS, byokTierPriceCents } from "@rakazo/contracts";
+import { SELF_HOST_GUIDE_PATH } from "./site";
 
 function dollars(cents: number) {
   const rounded = Math.round(cents);
@@ -18,11 +12,6 @@ function dollars(cents: number) {
 }
 
 const STANDARD = BYOK_TIERS.standard;
-const STANDARD_ANNUAL_CENTS = byokTierPriceCents("standard", "year");
-
-function trialHref(tier: ByokTier) {
-  return `${APP_URL}/app?${new URLSearchParams({ plans: tier, interval: "month" })}`;
-}
 
 export type PricingPlan = {
   name: string;
@@ -68,7 +57,7 @@ const SANDBOX_PROVIDERS = [
   "Apple container",
 ];
 
-const CREDITS_PRICE = `From ${dollars(MODEL_CREDIT_AMOUNTS[0])}/mo`;
+const CREDITS_PRICE = "Set by the operator";
 
 const SELF_HOSTED_PLAN: PricingPlan = {
   name: "Self-hosted",
@@ -82,38 +71,32 @@ const SELF_HOSTED_PLAN: PricingPlan = {
   action: { label: "Self-hosting guide", href: SELF_HOST_GUIDE_PATH },
 };
 
-const STANDARD_YEARLY =
-  STANDARD_ANNUAL_CENTS === null ? undefined : yearlyPrice(STANDARD_ANNUAL_CENTS);
-
 const OWN_MODEL_PLAN: PricingPlan = {
-  name: "Your model",
-  price: STANDARD.monthlyPriceCents === null ? "Free" : `${dollars(STANDARD.monthlyPriceCents)}/mo`,
-  note: STANDARD_YEARLY && `${STANDARD_YEARLY.price} billed yearly`,
-  yearly: STANDARD_YEARLY,
+  name: "Operator instance",
+  price: "Set by the operator",
   features: [
-    "Hosted by us",
-    "Claude, ChatGPT, or any API key",
-    "Bot computer included",
-    `${TRIAL_DAYS}-day free trial`,
+    "Hosted by the instance operator, not by Zeyluna",
+    "Claude, ChatGPT, a local model, or any API key the operator enables",
+    "Bot computers as configured by the operator",
+    "No Zeyluna hosted trial is included",
   ],
-  action: { label: "Start free trial", href: trialHref("standard") },
+  action: { label: "Self-hosting guide", href: SELF_HOST_GUIDE_PATH },
 };
 
 export const PRICING_PLANS: PricingPlan[] = [SELF_HOSTED_PLAN, OWN_MODEL_PLAN];
 
 /** The less common hosted option, shown below the main plans. */
 export const CREDITS_PLAN: PricingPlan = {
-  name: "Rakazo credits",
-  price: CREDITS_PRICE,
-  note: "Model usage with no markup, plus computer hours",
+  name: "Operator credits",
+  price: "Set by the operator",
+  note: "Optional billing an operator can enable on their own instance",
   features: [
-    "Hosted by us",
-    "No model account needed",
-    "Model usage at the provider's price, no markup",
-    "Bot computer hours included",
-    "Top up any time",
+    "Hosted by the instance operator, not by Zeyluna",
+    "Only when the operator configures model credits",
+    "Model usage terms are set by that operator",
+    "Bot computer hours as configured by the operator",
   ],
-  action: { label: "Get started", href: APP_URL },
+  action: { label: "Self-hosting guide", href: SELF_HOST_GUIDE_PATH },
 };
 
 /** A comparison cell: included, not included, or a short value with optional detail on hover. */
@@ -161,20 +144,20 @@ export const PRICING_COMPARISON = {
       price: tier.price,
       yearlyPrice: tier.yearlyPrice,
       action: {
-        label: "Start trial",
-        href: trialHref(tier.tier),
-        ariaLabel: `Start ${tier.name} trial`,
+        label: "Operator setup",
+        href: SELF_HOST_GUIDE_PATH,
+        ariaLabel: `${tier.name} operator setup`,
       },
     })),
     { name: CREDITS_PLAN.name, price: CREDITS_PRICE, action: CREDITS_PLAN.action },
   ],
-  /** Most important first: what sets Rakazo apart, then the limits. */
+  /** Most important first: what sets Zeyluna apart, then the limits. */
   rows: [
     {
       feature: "Any model",
       cells: [
         ...included(true).slice(1),
-        { label: "Our catalog", detail: "Credits cover the models Rakazo offers" },
+        { label: "Operator catalog", detail: "Credits cover only models an operator enables" },
       ],
     },
     {
@@ -209,17 +192,9 @@ export const PRICING_COMPARISON = {
         },
       ],
     },
-    { feature: "EU hosting", cells: ["Your choice", ...TIERS.map(() => true), true] },
     {
-      feature: "Free trial",
-      cells: [
-        false,
-        ...TIERS.map(() => ({
-          label: `${TRIAL_DAYS} days`,
-          detail: `Includes ${dollars(TRIAL_SANDBOX_ALLOWANCE_CENTS)} in computer time`,
-        })),
-        false,
-      ],
+      feature: "Hosting region",
+      cells: ["Your choice", ...TIERS.map(() => "Operator choice"), "Operator choice"],
     },
     { feature: "Open source", cells: included(true) },
   ] satisfies { feature: string; hint?: string; cells: PricingCell[] }[],
@@ -228,15 +203,7 @@ export const PRICING_COMPARISON = {
 export const PRICE_OFFERS: readonly (
   | { name: string; monthlyCents: number }
   | { name: string; fromMonthlyCents: number; description: string }
-)[] = [
-  { name: SELF_HOSTED_PLAN.name, monthlyCents: 0 },
-  ...TIERS.map((tier) => ({ name: tier.name, monthlyCents: tier.monthlyCents })),
-  {
-    name: CREDITS_PLAN.name,
-    fromMonthlyCents: MODEL_CREDIT_AMOUNTS[0],
-    description: CREDITS_PLAN.note ?? "",
-  },
-];
+)[] = [{ name: SELF_HOSTED_PLAN.name, monthlyCents: 0 }];
 
 function markdownCell(cell: PricingCell) {
   if (cell === true) return "Yes";
@@ -253,10 +220,10 @@ ${plan.price}${plan.note ? ` (${plan.note})` : ""}
 
 ${plan.features.map((feature) => `- ${feature}`).join("\n")}
 
-[${plan.action.label}](${new URL(plan.action.href, "https://rakazo.com").href})`;
+[${plan.action.label}](${new URL(plan.action.href, "https://github.com/lorenzocadet002-sketch/Zeyluna-AI").href})`;
 }
 
-export const PRICING_MARKDOWN = `# Rakazo pricing
+export const PRICING_MARKDOWN = `# Zeyluna pricing
 
 ${[...PRICING_PLANS, CREDITS_PLAN].map(planMarkdown).join("\n\n")}
 

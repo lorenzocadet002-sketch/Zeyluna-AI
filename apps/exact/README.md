@@ -1,6 +1,6 @@
-# Rakazo Exact (alpha)
+# Zeyluna Exact (alpha)
 
-Rakazo Exact is an alpha Rakazo client built with [Exact](https://github.com/expo/exact), Expo's
+Zeyluna Exact is an alpha Zeyluna client built with [Exact](https://github.com/expo/exact), Expo's
 framework with a Rust engine. The screens are written in its Contract language and the data code in
 TypeScript.
 One source builds a native iOS app, a native macOS app and a web app. It talks to the same API as
@@ -122,7 +122,7 @@ To share more of core, export it from one of those entries, or add an entry to
 
 ## Where Exact stands
 
-`scripts/feature-map/feature-map.mjs` lists what a person can do in Rakazo, where web, mobile and Exact each have
+`scripts/feature-map/feature-map.mjs` lists what a person can do in Zeyluna, where web, mobile and Exact each have
 it, and Exact's status. To print Exact's gaps, missing first, from the repository root:
 
 ```sh
@@ -136,10 +136,10 @@ fails on it. Mark a feature `done` or `partial` only after reading the Exact scr
 ## Build a macOS alpha download
 
 The `release-exact` workflow on `main` takes a version such as `0.1.0-alpha.1`. It builds
-`Rakazo Exact.app` for Apple silicon, signs it with Developer ID, notarizes the app and disk
+`Zeyluna Exact.app` for Apple silicon, signs it with Developer ID, notarizes the app and disk
 image, and drafts a separate GitHub prerelease. Publish the draft after testing the disk image
-on a Mac. The installer keeps Rakazo Exact beside the standard Rakazo app and defaults to
-Rakazo Cloud. The sign-in screen can also use a self-hosted Rakazo server.
+on a Mac. The installer keeps Zeyluna Exact beside the standard Zeyluna app and defaults to a
+hosted instance. The sign-in screen can also use a self-hosted Zeyluna server.
 
 The workflow uses the desktop release environment's Developer ID certificate and Apple
 notarization credentials. The iOS and web alpha still use their own build and distribution paths.
@@ -148,7 +148,7 @@ notarization credentials. The iOS and web alpha still use their own build and di
 
 Use an Apple silicon Mac with Xcode, Rust and Bun 1.4.2. See the
 [Exact prerequisites](https://github.com/expo/exact/blob/dd58f7527a7c7357dba3a450870738cd4c41bb30/README.md#quick-start)
-for the SDKs and toolchain. The local demo API also needs Docker and Rakazo's Node and pnpm
+for the SDKs and toolchain. The local demo API also needs Docker and Zeyluna's Node and pnpm
 toolchain.
 
 Set up Exact once. Use the tested revision below, since Exact is still changing quickly.
@@ -160,7 +160,7 @@ git checkout dd58f7527a7c7357dba3a450870738cd4c41bb30
 bun scripts/exact.mjs setup
 ```
 
-From the Rakazo repository root, start the demo API and leave it running:
+From the Zeyluna repository root, start the demo API and leave it running:
 
 ```sh
 pnpm install
@@ -168,7 +168,7 @@ pnpm db:generate
 apps/exact/tools/dev-backend.sh --connectors
 ```
 
-In a second terminal, from the Rakazo repository root:
+In a second terminal, from the Zeyluna repository root:
 
 ```sh
 cd apps/exact
@@ -192,7 +192,7 @@ bun exact.mjs test web          # or test macos, test ios
 bun run build:web && bun run start  # build locally, then serve the static output
 ```
 
-The Exact alpha builds with its own toolchain and is outside Rakazo's production build.
+The Exact alpha builds with its own toolchain and is outside Zeyluna's production build.
 
 ## Platform limits
 

@@ -15,11 +15,9 @@ export function selfHosted(): boolean {
 
 export function showSelfHostedSupport(): void {
   Alert.alert(
-    t`Support Rakazo`,
+    t`Support Zeyluna`,
     t`Zeyluna is free to self-host. For help, email support.zeylunaai@gmail.com.`,
-    [
-      { text: t`Not now`, style: "cancel" },
-    ],
+    [{ text: t`Not now`, style: "cancel" }],
   );
 }
 

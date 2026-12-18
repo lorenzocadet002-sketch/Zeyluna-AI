@@ -25,7 +25,8 @@ export type PluginCategory = (typeof PLUGIN_CATEGORIES)[number];
 /** The chip-less filter behind the uncategorized section's View all. */
 export const OTHER_PLUGINS = "other";
 
-export const BUILD_A_PLUGIN_DOCS_URL = "https://rakazo.com/docs/build-a-plugin/";
+export const BUILD_A_PLUGIN_DOCS_URL =
+  "https://github.com/lorenzocadet002-sketch/Zeyluna-AI/blob/main/docs/build-a-plugin.md";
 
 /** Registries use their own coarse labels; these are the ones that already say what a plugin is for. */
 const REGISTRY_CATEGORIES: Record<string, PluginCategory> = {
@@ -380,7 +381,7 @@ export const CURATED_SKILL_PACKS: readonly PluginMarketplaceEntry[] = [
     logo: null,
     homepage: "https://skills.sh",
     domains: ["skills.sh"],
-    registry: "Rakazo",
+    registry: "Zeyluna",
     source: "rakazo://skills/find-skills",
     installedSource: "rakazo://skills/find-skills",
     hasConnector: false,
@@ -396,7 +397,7 @@ export const CURATED_SKILL_PACKS: readonly PluginMarketplaceEntry[] = [
     logo: null,
     homepage: "https://vercel.com/domains",
     domains: ["vercel.com"],
-    registry: "Rakazo",
+    registry: "Zeyluna",
     source: "rakazo://skills/find-a-domain",
     installedSource: "rakazo://skills/find-a-domain",
     hasConnector: false,
@@ -413,7 +414,7 @@ export const CURATED_SKILL_PACKS: readonly PluginMarketplaceEntry[] = [
     logo: null,
     homepage: "https://github.com/mvanhorn/last30days-skill",
     domains: [],
-    registry: "Rakazo",
+    registry: "Zeyluna",
     source: "https://github.com/mvanhorn/last30days-skill@7b4eb89f74979945734c6c8601ef25f78e5ce476",
     installedSource: "https://github.com/mvanhorn/last30days-skill",
     hasConnector: false,

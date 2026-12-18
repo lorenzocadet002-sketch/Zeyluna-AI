@@ -76,7 +76,7 @@ type Prepared = {
  */
 type Read = {
   spaceId: string;
-  /** The catalog's name for where it came from, "" for a reply or a Rakazo export. */
+  /** The catalog's name for where it came from, "" for a reply or a Zeyluna export. */
   origin: string;
   reader: AgentImportReader | null;
   candidates: Candidate[];
@@ -89,7 +89,7 @@ const reads = new Map<string, Read>();
 let readsAsked = 0;
 let exportSession = { scope: "", receipts: new Map<string, ExportReceipt>() };
 
-const RAKAZO = "rakazo";
+const ZEYLUNA = "rakazo";
 const ANOTHER = "another";
 
 const TOO_LARGE = "These files are too large to import.";
@@ -104,13 +104,13 @@ function exportError(code: GrokBotExportErrorCode, origin: string): string {
     case "not_export":
       return origin
         ? `That isn't a ${origin} export. Paste its whole reply.`
-        : "That isn't a bot export from Rakazo.";
+        : "That isn't a bot export from Zeyluna.";
     case "cut_off":
       return "The reply looks cut off. Ask for the rest, then paste both.";
     case "too_large":
       return "This export is too large to import.";
     case "newer_version":
-      return "This export is newer than Rakazo can read. Update Rakazo and try again.";
+      return "This export is newer than Zeyluna can read. Update Zeyluna and try again.";
   }
 }
 
@@ -266,7 +266,7 @@ async function exportFileBots(storage: Storage, path: string, name: string): Pro
   return bots;
 }
 
-/** One chosen Rakazo export as a bot, or, when it cannot come over, a row saying why. */
+/** One chosen Zeyluna export as a bot, or, when it cannot come over, a row saying why. */
 async function rakazoCandidate(
   storage: Storage,
   path: string,
@@ -351,7 +351,7 @@ async function read(
     if (!path) throw new Refusal(UNREADABLE);
     return fresh([], await readArchive(storage, path));
   }
-  if ((assistant || originId === RAKAZO) && paths.length > AGENT_IMPORT_MAX_BATCH)
+  if ((assistant || originId === ZEYLUNA) && paths.length > AGENT_IMPORT_MAX_BATCH)
     throw new Refusal(`Choose at most ${AGENT_IMPORT_MAX_BATCH} exports at a time.`);
   if (assistant) {
     try {
@@ -386,7 +386,7 @@ async function read(
       throw error;
     }
   }
-  if (originId === RAKAZO) {
+  if (originId === ZEYLUNA) {
     await checkExportSizes(
       storage,
       paths,
@@ -621,7 +621,7 @@ function reviewOf(prepared: Prepared, readId: string, spaceId: string): Review {
               needs: plan.model.status === "needs_key" ? plan.model.provider : "",
               offNote:
                 plan.model.status === "unknown"
-                  ? "Not in Rakazo's catalog"
+                  ? "Not in Zeyluna's catalog"
                   : need({
                       kind: "api_key",
                       provider: plan.model.providerName ?? plan.model.provider,
@@ -751,7 +751,7 @@ export const agentImportSources: Pick<
       home: assistant.home ?? "",
       prompt: assistant.home ? "" : GROK_BOT_EXPORT_PROMPT,
     })),
-    { id: RAKAZO, name: "Rakazo", kind: "export", home: "", prompt: "" },
+    { id: ZEYLUNA, name: "Zeyluna", kind: "export", home: "", prompt: "" },
     {
       id: ANOTHER,
       name: "Another assistant",

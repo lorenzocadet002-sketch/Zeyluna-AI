@@ -94,7 +94,7 @@ afterEach(() => vi.restoreAllMocks());
 describe("passkey availability", () => {
   it("needs a server this binary is associated with and a supporting device", async () => {
     await expect(passkeysAvailable(server("rakazo.example.test"))).resolves.toBe(true);
-    await expect(passkeysAvailable(server("RAKAZO.example.test"))).resolves.toBe(true);
+    await expect(passkeysAvailable(server("ZEYLUNA.example.test"))).resolves.toBe(true);
     await expect(passkeysAvailable(server("self-hosted.example.test"))).resolves.toBe(false);
     await expect(passkeysAvailable(server(null))).resolves.toBe(false);
     await expect(passkeysAvailable(undefined)).resolves.toBe(false);
@@ -249,7 +249,7 @@ describe("passkey registration", () => {
       .mockResolvedValueOnce(
         challengeResponse({
           challenge: "register",
-          rp: { id: "rakazo.example.test", name: "Rakazo" },
+          rp: { id: "rakazo.example.test", name: "Zeyluna" },
         }),
       )
       .mockResolvedValueOnce({ response: Response.json({}), body: { id: "passkey-1" } });
@@ -260,7 +260,7 @@ describe("passkey registration", () => {
     expect(options?.headers).toMatchObject({ authorization: "Bearer current-session" });
     expect(create).toHaveBeenCalledWith({
       challenge: "register",
-      rp: { id: "rakazo.example.test", name: "Rakazo" },
+      rp: { id: "rakazo.example.test", name: "Zeyluna" },
     });
     expect(verify?.path).toBe("/api/auth/passkey/verify-registration");
     expect(verify?.headers).toMatchObject({
@@ -286,7 +286,7 @@ describe("passkey registration", () => {
     vi.mocked(fetchMobileJson).mockResolvedValueOnce(
       challengeResponse({
         challenge: "register",
-        rp: { id: "rakazo.example.test", name: "Rakazo" },
+        rp: { id: "rakazo.example.test", name: "Zeyluna" },
       }),
     );
     vi.mocked(create).mockRejectedValue({ code: "ERR_USER_CANCELLED" });
@@ -391,7 +391,7 @@ describe("one-time passkey offer", () => {
       .mockResolvedValueOnce(
         challengeResponse({
           challenge: "register",
-          rp: { id: "rakazo.example.test", name: "Rakazo" },
+          rp: { id: "rakazo.example.test", name: "Zeyluna" },
         }),
       )
       .mockResolvedValueOnce({ response: Response.json({}), body: {} });

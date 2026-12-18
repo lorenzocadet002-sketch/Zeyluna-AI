@@ -264,7 +264,7 @@ it("offers the plans when included AI is chosen with no credits on the account",
   );
   await act(async () =>
     [...document.querySelectorAll("button")]
-      .find((button) => button.textContent === "AI included with Rakazo")!
+      .find((button) => button.textContent === "AI included with Zeyluna")!
       .click(),
   );
   await act(async () =>

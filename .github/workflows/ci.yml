@@ -342,7 +342,7 @@ jobs:
       queue: max
     environment:
       name: production
-      url: https://app.rakazo.com
+      url: https://github.com/lorenzocadet002-sketch/Zeyluna-AI
     permissions:
       contents: read
       id-token: write

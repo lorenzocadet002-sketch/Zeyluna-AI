@@ -183,7 +183,7 @@ function formatSummary(spaceId: string, status: BillingStatus): Result<"billingO
     state: STATE[status.state],
     plan:
       status.funding === "credits"
-        ? "Rakazo credits"
+        ? "Zeyluna credits"
         : status.funding === "byok"
           ? (subscribedTier(status)?.name ?? "Own API key")
           : "",

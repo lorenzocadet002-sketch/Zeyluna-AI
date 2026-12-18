@@ -277,7 +277,7 @@ function CalendarAccountForm({
     <>
       <SettingsGroup
         label={calendarLabel}
-        footer={t`Use an app password made for Rakazo. Rakazo reads your upcoming meetings, and you choose which ones your bot joins.`}
+        footer={t`Use an app password made for Zeyluna. Zeyluna reads your upcoming meetings, and you choose which ones your bot joins.`}
       >
         <SettingsInputRow
           accessibilityLabel={t`Server address`}

@@ -22,7 +22,7 @@ pick a **Provider** and add its **API key**:
   connected in **Models**, leave the **API key** empty to use that connection. **Speech model**
   suggests the models OpenRouter lists, and each model has its own voices. A model that returns
   only raw audio is converted to WAV, so it still plays. Speech is billed on your OpenRouter
-  account; Rakazo does not track that spend.
+  account; Zeyluna does not track that spend.
 - **Cartesia** speaks only.
 - **Self-hosted** uses your own OpenAI-compatible speech server, such as Kokoro or Whisper. Enter its
   **Server URL**. If another server transcribes, enter it as **Transcription server URL**, with its own
@@ -68,14 +68,14 @@ locally in each changed image. Windows uses the accessibility tree only. Spoken 
 requests stay in the chat. Live control stops when it detects a recognizable credential.
 Text recognition can miss secrets. Avoid sensitive windows.
 
-Ask where a control is to hear directions. When a provider streams partial transcripts, Rakazo
+Ask where a control is to hear directions. When a provider streams partial transcripts, Zeyluna
 can highlight a uniquely named control as you speak. Partial transcripts never trigger clicks.
 You can ask it to click, scroll or fill a field. If you say “Click Download” and the model picks
-the only button named Download, Rakazo can skip confirmation when the provider ties the final
+the only button named Download, Zeyluna can skip confirmation when the provider ties the final
 transcript to the current request. A transcript alone never clicks a button.
 For providers without that link, spoken clicks require confirmation. Other clicks and field
 edits require **Allow once**. If the view is filtered or incomplete, or a target has no unique name,
-Rakazo can guide you but won’t click or edit it. Review the target and any replacement text first. If microphone
+Zeyluna can guide you but won’t click or edit it. Review the target and any replacement text first. If microphone
 access is unavailable, type requests and read replies in the panel. Speak again to interrupt, type a
 request and press Enter, or choose **Stop** to end the session. Interrupting cannot undo actions
 the app already received. Live control uses accessibility information, so controls drawn only as

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Rakazo",
+    "name": "Zeyluna",
     "slug": "rakazo",
     "scheme": "rakazo",
     "version": "1.0.28",
@@ -25,29 +25,29 @@
         "expo-audio",
         {
           "enableBackgroundPlayback": false,
-          "microphonePermission": "Rakazo uses the microphone for voice calls and to record meetings, including while the screen is locked."
+          "microphonePermission": "Zeyluna uses the microphone for voice calls and to record meetings, including while the screen is locked."
         }
       ],
       [
         "expo-speech-recognition",
         {
-          "speechRecognitionPermission": "Rakazo turns your speech into messages during voice calls.",
-          "microphonePermission": "Rakazo uses the microphone for voice calls and to record meetings, including while the screen is locked."
+          "speechRecognitionPermission": "Zeyluna turns your speech into messages during voice calls.",
+          "microphonePermission": "Zeyluna uses the microphone for voice calls and to record meetings, including while the screen is locked."
         }
       ],
       "expo-localization",
       [
         "expo-media-library",
         {
-          "savePhotosPermission": "Rakazo saves photos and videos you download from Artifacts to your photo library.",
+          "savePhotosPermission": "Zeyluna saves photos and videos you download from Artifacts to your photo library.",
           "granularPermissions": []
         }
       ],
       [
         "expo-calendar",
         {
-          "calendarPermission": "Allow Rakazo to read and add events in calendars you choose for your bots.",
-          "remindersPermission": "Allow Rakazo to create and complete reminders in lists you choose for your bots."
+          "calendarPermission": "Allow Zeyluna to read and add events in calendars you choose for your bots.",
+          "remindersPermission": "Allow Zeyluna to create and complete reminders in lists you choose for your bots."
         }
       ],
       "@react-native-vector-icons/ionicons",
@@ -61,9 +61,9 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Rakazo uses your photo library so you can attach images to a bot message.",
-          "cameraPermission": "Rakazo uses the camera so you can attach photos to a bot message.",
-          "microphonePermission": "Rakazo uses the microphone for voice calls and to record meetings, including while the screen is locked."
+          "photosPermission": "Zeyluna uses your photo library so you can attach images to a bot message.",
+          "cameraPermission": "Zeyluna uses the camera so you can attach photos to a bot message.",
+          "microphonePermission": "Zeyluna uses the microphone for voice calls and to record meetings, including while the screen is locked."
         }
       ],
       "./plugins/with-share-extension",
@@ -138,25 +138,19 @@
       "bundleIdentifier": "com.rakazo.app",
       "buildNumber": "1",
       "supportsTablet": true,
-      "icon": "../../packages/ui-tokens/assets/Rakazo.icon",
+      "icon": "../../packages/ui-tokens/assets/Zeyluna.icon",
       "config": {
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
-        "NSCameraUsageDescription": "Rakazo uses the camera so you can attach photos to a bot message.",
-        "NSPhotoLibraryUsageDescription": "Rakazo uses your photo library so you can attach images to a bot message.",
-        "NSLocalNetworkUsageDescription": "Rakazo connects to a self-hosted Rakazo server on your local network.",
+        "NSCameraUsageDescription": "Zeyluna uses the camera so you can attach photos to a bot message.",
+        "NSPhotoLibraryUsageDescription": "Zeyluna uses your photo library so you can attach images to a bot message.",
+        "NSLocalNetworkUsageDescription": "Zeyluna connects to a self-hosted Zeyluna server on your local network.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
-        "UIBackgroundModes": [
-          "voip",
-          "audio",
-          "remote-notification"
-        ],
-        "NSUserActivityTypes": [
-          "INSendMessageIntent"
-        ]
+        "UIBackgroundModes": ["voip", "audio", "remote-notification"],
+        "NSUserActivityTypes": ["INSendMessageIntent"]
       },
       "entitlements": {
         "com.apple.developer.usernotifications.time-sensitive": true,
@@ -164,9 +158,7 @@
       }
     },
     "android": {
-      "blockedPermissions": [
-        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
-      ],
+      "blockedPermissions": ["android.permission.READ_MEDIA_VISUAL_USER_SELECTED"],
       "package": "com.rakazo.app",
       "versionCode": 10,
       "softwareKeyboardLayoutMode": "resize",
@@ -192,36 +184,28 @@
                   "targetName": "RakazoWatch",
                   "bundleIdentifier": "com.rakazo.app.watchkitapp",
                   "entitlements": {
-                    "com.apple.security.application-groups": [
-                      "group.com.rakazo.app"
-                    ]
+                    "com.apple.security.application-groups": ["group.com.rakazo.app"]
                   }
                 },
                 {
                   "targetName": "RakazoWatchComplications",
                   "bundleIdentifier": "com.rakazo.app.watchkitapp.complications",
                   "entitlements": {
-                    "com.apple.security.application-groups": [
-                      "group.com.rakazo.app"
-                    ]
+                    "com.apple.security.application-groups": ["group.com.rakazo.app"]
                   }
                 },
                 {
                   "targetName": "RakazoWidgets",
                   "bundleIdentifier": "com.rakazo.app.widgets",
                   "entitlements": {
-                    "com.apple.security.application-groups": [
-                      "group.com.rakazo.app"
-                    ]
+                    "com.apple.security.application-groups": ["group.com.rakazo.app"]
                   }
                 },
                 {
                   "targetName": "expo-sharing-extension",
                   "bundleIdentifier": "com.rakazo.app.expo-sharing-extension",
                   "entitlements": {
-                    "com.apple.security.application-groups": [
-                      "group.com.rakazo.app"
-                    ]
+                    "com.apple.security.application-groups": ["group.com.rakazo.app"]
                   }
                 },
                 {

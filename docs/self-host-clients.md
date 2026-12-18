@@ -16,7 +16,7 @@ To pair with the desktop app's **This computer** server, enable **Phone access**
 If a domain login gate redirects the server probe to a browser sign-in page, use the
 app's **Server → Headers** with a dedicated access-proxy credential. See
 [connecting through a login gate](./self-host-kubernetes.md#connect-the-mobile-app-through-the-same-gate)
-for the configuration and checks; an entry key does not replace the Rakazo account login.
+for the configuration and checks; an entry key does not replace the Zeyluna account login.
 
 Native apps need a setting on the server before they can use its [passkeys](./self-host-accounts.md#passkeys).
 
@@ -46,11 +46,11 @@ to `.env` (or the Docker panel's environment variables):
 ```bash
 COMPOSE_PROFILES=tailscale
 TAILSCALE_AUTH_KEY=tskey-auth-...
-TAILSCALE_HOSTNAME=rakazo
-WEB_ORIGIN=https://rakazo.<tailnet>.ts.net
-BETTER_AUTH_URL=https://rakazo.<tailnet>.ts.net
-API_URL=https://rakazo.<tailnet>.ts.net
-RAKAZO_HOST=rakazo.<tailnet>.ts.net
+TAILSCALE_HOSTNAME=zeyluna
+WEB_ORIGIN=https://zeyluna.<tailnet>.ts.net
+BETTER_AUTH_URL=https://zeyluna.<tailnet>.ts.net
+API_URL=https://zeyluna.<tailnet>.ts.net
+RAKAZO_HOST=zeyluna.<tailnet>.ts.net
 ```
 
 `<tailnet>` is your tailnet's DNS name (for example `tail1234`), and the first label is
@@ -266,7 +266,7 @@ base file, or the web service won't find the theme and serves the default look.
 ## Menu links
 
 `RAKAZO_NAV_LINKS` adds items to the account menu that open a page from the same domain inside the
-web app, such as an internal tool your reverse proxy serves next to Rakazo. Set it on the API:
+web app, such as an internal tool your reverse proxy serves next to Zeyluna. Set it on the API:
 
 ```bash
 RAKAZO_NAV_LINKS='[{"id":"clients","label":"Clients","path":"/ext/clients/"}]'
@@ -277,7 +277,7 @@ single `/` and must not be under `/app`, `/api`, `/rpc`, `/novnc` or `/health`. 
 catch-all in your proxy, for example `handle /ext/* { reverse_proxy office:8080 }` in
 `Caddyfile.prod`. A malformed value stops the API from starting.
 
-Pages open sandboxed with an opaque origin, so they cannot read Rakazo's pages or act with the
+Pages open sandboxed with an opaque origin, so they cannot read Zeyluna's pages or act with the
 signed-in user's session; that also blocks their own cookies and storage. Add `"trusted": true` to a
 link only for a service you control: a trusted page runs with the signed-in user's access, like a
 script allowed by `RAKAZO_CSP_SCRIPT_SRC`. The page must allow framing by the app

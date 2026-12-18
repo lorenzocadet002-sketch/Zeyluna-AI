@@ -174,7 +174,7 @@ export function registerDesktopTrayQuickAsk(
             },
           ]
         : []),
-      { label: t("Open Rakazo"), click: () => reveal(false) },
+      { label: t("Open Zeyluna"), click: () => reveal(false) },
       ...(isMac
         ? [
             {
@@ -292,7 +292,7 @@ export function registerDesktopTrayQuickAsk(
           tray?.destroy();
           tray = undefined;
         });
-        tray.setToolTip("Rakazo");
+        tray.setToolTip("Zeyluna");
         if (isMac) updateUnreadTitle();
         refreshMenu();
       })(),

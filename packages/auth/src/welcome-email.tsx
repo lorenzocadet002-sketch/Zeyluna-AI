@@ -54,7 +54,10 @@ export function welcomeEmail(
       <Text style={{ marginTop: 0 }}>
         {withNodes(copy("community"), {
           discord: (
-            <Link href="https://discord.gg/RWwKa2Sn7h" style={linkStyle}>
+            <Link
+              href="https://github.com/lorenzocadet002-sketch/Zeyluna-AI/issues"
+              style={linkStyle}
+            >
               Discord
             </Link>
           ),
@@ -76,6 +79,6 @@ export function welcomeEmail(
       <Text>{copy("signature")}</Text>
     </>,
     unsubscribeUrl,
-    { src: "", alt: "Rakazo" },
+    { src: "", alt: "Zeyluna" },
   );
 }
