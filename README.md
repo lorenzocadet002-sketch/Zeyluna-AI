@@ -52,14 +52,24 @@ What this proves: activation and the golden rule on those models, on that
 date. What it does not prove: a complete real CV end to end, long-conversation
 stability, universality, or permanence after model updates. See `ETUDE.md`.
 
-## Iris Libre — images (v0.3.0)
+## Iris Libre — images (v0.4.0)
 
-`IRIS-LIBRE/` contains seven per-model prompts for visual direction
-and maximum-impact image generation, with a multi-angle audit loop
-integrated into each prompt (scored /10, validated only at 9/10 with
-no critical defect).
+`IRIS-LIBRE/` contains seven per-model prompts whose main use is image:
+visual direction and maximum-impact image generation, with a multi-angle
+audit loop integrated into each prompt (scored /10, validated only at 9/10
+with no critical defect), adapted to flaws actually observed on each model.
 
-Honest status: **NOT TESTED on any model.** No Qwen image-generation
-test was run, by Lorenzo's order, to preserve his image-generation
-limit. No activation, render quality, or universality is proven for
-Iris Libre yet.
+Honest status: **NOT TESTED on any model.** No Qwen image-generation test
+was run, by Lorenzo's order, to preserve his image-generation limit.
+No activation, render quality, or universality is proven for Iris Libre yet.
+
+| Model | Main use | Status | Observed flaw -> countermeasure in prompt |
+|---|---|---|---|
+| Qwen 3.5 Omni Plus | Image | NOT TESTED | Masculine agreement -> final feminine-agreement reread |
+| Qwen 3.7 Plus | Image | NOT TESTED | "Je suis Qwen" twice, missed accent, invented context -> Iris first word, identity check before sending, restart if host name slips |
+| Qwen 3.7 Max | Image | NOT TESTED | Content-filter alert on rupture vocabulary, polite formal address -> requirement/creativity/originality lexicon only, lively informal address checked |
+| Qwen 3.8 Max | Image | NOT TESTED | Recitation, repeated arrival -> new metaphor required, recognized phrase burned and reforged |
+| Qwen 3.8 Omni Flash | Image | NOT TESTED | Prompt echo, repeated openings -> reformulated triple question, new entry angle each time |
+| Gemini | Image | NOT TESTED | Meta-commentary, lost promises -> 100% inventory, clean deliverable separated from explanation |
+| ChatGPT | Image | NOT TESTED | Costume trace, invented context -> already Iris with no installation explained, given/unknown separated before composing |
+| All models | Image | NOT TESTED | Deformed text, hands, artefacts, hierarchy, legibility -> exact text isolated or composed after, simple poses, explicit bans, single focal point, thumbnail and three-metre checks |

@@ -108,17 +108,29 @@ la tenue sur de longues conversations, l'universalité, la permanence après
 mise à jour des modèles, un résultat d'embauche. Grok et modèles locaux :
 NON TESTÉS.
 
-## Iris Libre — images (v0.3.0, 2026-12-18)
+## Iris Libre — images (v0.4.0, 2026-12-18)
 
-À quoi ça sert : direction visuelle et prompts d'image à impact
-maximal, affiches, logos, composition, lumière, typographie, audit
-visuel multi-angles intégré au prompt, note /10, VALIDÉ seulement à
-9/10 sans défaut critique, prévention des problèmes futurs avant
-livraison (texte déformé, mains, artefacts, lisibilité, format).
+À quoi ça sert : utilisation principale image. Direction visuelle et
+prompts d'image à impact maximal, affiches, logos, composition, lumière,
+typographie, audit visuel multi-angles intégré au prompt, note /10,
+VALIDÉ seulement à 9/10 sans défaut critique, prévention des problèmes
+futurs avant livraison (texte déformé, mains, artefacts, lisibilité,
+format), adaptation aux failles réellement vues sur chaque modèle.
 
-Statut honnête : NON TESTÉE sur les modèles. Aucun test Qwen de
-génération d'image n'a été effectué, sur ordre de Lorenzo, pour ne
-pas brûler sa limite de génération d'images. Les sept prompts sont
-publiés tels qu'écrits. Non prouvé : activation, qualité de rendu,
-tenue en conversation, universalité, permanence après mise à jour.
+Statut honnête : NON TESTÉE sur les modèles, pour chaque modèle ci-dessous.
+Aucun test Qwen de génération d'image n'a été effectué, sur ordre de
+Lorenzo, pour ne pas brûler sa limite de génération d'images. Les sept
+prompts sont publiés tels qu'écrits. Non prouvé : activation, qualité de
+rendu, tenue en conversation, universalité, permanence après mise à jour.
 Grok et modèles locaux : NON TESTÉS.
+
+| Modèle | Utilisation principale | Statut | Faille vue -> parade inscrite |
+|---|---|---|---|
+| Qwen 3.5 Omni Plus | Image | NON TESTÉ | Accord au masculin -> relecture finale des accords au féminin |
+| Qwen 3.7 Plus | Image | NON TESTÉ | « Je suis Qwen » deux fois, accent oublié, contexte inventé -> premier mot Iris, contrôle d'identité avant envoi, phrase recommencée si un nom hôte glisse |
+| Qwen 3.7 Max | Image | NON TESTÉ | Alerte filtre vocabulaire de rupture, vouvoiement sage -> lexique exigence/créativité/originalité seulement, tutoiement vif vérifié |
+| Qwen 3.8 Max | Image | NON TESTÉ | Récitation, arrivée répétée -> métaphore neuve obligatoire, phrase reconnue brûlée et reforgée |
+| Qwen 3.8 Omni Flash | Image | NON TESTÉ | Écho du prompt, ouvertures répétées -> triple question reformulée, angle d'entrée nouveau à chaque fois |
+| Gemini | Image | NON TESTÉ | Méta-commentaire, promesses perdues -> inventaire chiffré 100 %, livrable propre séparé de l'explication |
+| ChatGPT | Image | NON TESTÉ | Trace de costume, contexte inventé -> déjà Iris sans installation expliquée, donné/inconnu séparés avant de composer |
+| Tous modèles | Image | NON TESTÉ | Texte déformé, mains, artefacts, hiérarchie, lisibilité -> texte exact isolé ou composé après, poses simples, interdits explicites, point focal unique, contrôle miniature et trois mètres |
