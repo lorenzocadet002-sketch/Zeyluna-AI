@@ -51,11 +51,6 @@ msgstr "此空间已关闭通过链接加入会议。"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
-msgid "Transcription paused. {reason}"
-msgstr "转录已暂停。{reason}"
-
-#. js-lingui-explicit-id
-#: packages/i18n/src/meeting.ts
 msgid "Chat privacy could not be verified. Get permission to record and transcribe. A copy of the audio is saved on this device. Sending to chat is disabled."
 msgstr "無法確認聊天的隱私設定。請先取得錄音和轉錄的許可。音訊副本會儲存在此裝置上。已停用傳送到聊天。"
 
@@ -78,6 +73,11 @@ msgstr "轉錄已暫停。無法讀取已儲存的音訊，或無法在此裝置
 #: packages/i18n/src/meeting.ts
 msgid "Review AI data sharing in Account settings to resume transcription."
 msgstr "請到帳號設定中檢查 AI 資料分享，以繼續轉錄。"
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/meeting.ts
+msgid "Transcription paused. {reason}"
+msgstr "转录已暂停。{reason}"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
@@ -14693,14 +14693,22 @@ msgstr "搜尋機器人"
 msgid "Search bots, actions, and settings"
 msgstr "搜尋機器人、操作和設定"
 
+#: apps/web/src/components/integrations/IntegrationSetup.tsx
+msgid "Search built-in catalog"
+msgstr ""
+
+#: apps/mobile/components/integrations/integration-catalog-search.tsx
+msgid "Search built-in MCP catalog"
+msgstr ""
+
+#: apps/web/src/pages/plugins/plugin-browse.tsx
+msgid "Search built-in MCP catalog for “{term}”"
+msgstr ""
+
 #: apps/web/src/pages/plugins/add-menu.tsx
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "依網域搜尋"
-
-#: apps/web/src/components/integrations/IntegrationSetup.tsx
-msgid "Search integrations.sh"
-msgstr "搜尋 integrations.sh"
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Search mail"
@@ -14717,14 +14725,6 @@ msgstr "搜尋郵件…"
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
 msgid "Search models"
 msgstr "搜尋模型"
-
-#: apps/mobile/components/integrations/integration-catalog-search.tsx
-msgid "Search public MCP directory"
-msgstr "搜尋公開 MCP 目錄"
-
-#: apps/web/src/pages/plugins/plugin-browse.tsx
-msgid "Search public MCP directory for “{term}”"
-msgstr "在公開 MCP 目錄中搜尋「{term}」"
 
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Search records"

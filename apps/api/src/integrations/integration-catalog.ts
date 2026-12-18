@@ -1,5 +1,5 @@
 export {
   IntegrationCatalogUnavailableError,
-  PUBLIC_INTEGRATION_CATALOG_URL,
+  searchEmbeddedIntegrationCatalog,
   searchIntegrationCatalog,
 } from "@rakazo/core";

@@ -23,7 +23,6 @@ import {
   isLoopbackAliasOfManagedStack,
   managedLocalOpenUrl,
   parseSetupInput,
-  RAKAZO_CLOUD_URL,
   serversAfterSwitch,
 } from "./setup-config.js";
 import { clearSetup, readSavedSetup, writeSetup } from "./setup-store.js";
@@ -279,7 +278,6 @@ export function registerSetupIpc({
     const resuming = context?.owner && localStarts.has(context.owner);
     return {
       defaultLocalUrl: desktop.localStack.webUrl(),
-      cloudUrl: RAKAZO_CLOUD_URL,
       saved: resuming ? null : (context?.saved ?? null),
       error: desktop.setupError ?? undefined,
     };

@@ -427,7 +427,7 @@ export function PluginBrowse({
                 {publicSearchBusy ? (
                   <Trans>Searching…</Trans>
                 ) : (
-                  <Trans>Search public MCP directory for “{term}”</Trans>
+                  <Trans>Search built-in MCP catalog for “{term}”</Trans>
                 )}
               </Button>
             </div>

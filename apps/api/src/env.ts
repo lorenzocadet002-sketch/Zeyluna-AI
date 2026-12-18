@@ -156,7 +156,7 @@ export interface AppEnv extends MessagingEnvironmentValues {
   /** Every computer provider's options, read through the provider's own environment bindings. */
   sandboxOptions: SandboxProviderOptions;
   composioApiKey: string | undefined;
-  /** Optional integrations.sh-compatible catalog base URL. */
+  /** Optional operator-run catalog base URL (compatible search API). */
   integrationsCatalogUrl: string | undefined;
   pluginShareCardsUrl: string | undefined;
   pipedreamClientId: string | undefined;

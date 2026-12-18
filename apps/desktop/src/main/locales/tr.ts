@@ -224,7 +224,6 @@ export const TR_MESSAGES: Record<string, string> = {
     "Botlarınız ve verileriniz taşınır. Docker durdurulur, kaldırılmaz.",
   Move: "Taşı",
   "Keep Docker": "Docker'ı koru",
-  "Nothing to install.": "Yüklenecek bir şey yok.",
   "Your data stays on this computer.": "Verileriniz bu bilgisayarda kalır.",
   "Connect to a server you or your team already run.":
     "Sizin veya ekibinizin zaten çalıştırdığı bir sunucuya bağlanın.",
@@ -317,7 +316,6 @@ export const TR_MESSAGES: Record<string, string> = {
   "To pick, allow Zeyluna in System Settings > Privacy & Security > Accessibility.":
     "Seçmek için Sistem Ayarları > Gizlilik ve Güvenlik > Erişilebilirlik'te Zeyluna'ya izin verin.",
   "Turn on accessibility support to pick.": "Seçmek için erişilebilirlik desteğini açın.",
-  "Can’t reach the hosted instance": "Hosted instance adresine ulaşılamıyor",
   "Can’t reach {host}": "{host} adresine ulaşılamıyor",
   "Reconnecting…": "Yeniden bağlanılıyor…",
   "Switch server": "Sunucuyu değiştir",

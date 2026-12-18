@@ -222,7 +222,6 @@ export const HI_MESSAGES: Record<string, string> = {
     "आपके बॉट और डेटा साथ आ जाएँगे। Docker रोका जाएगा, हटाया नहीं जाएगा।",
   Move: "ले जाएँ",
   "Keep Docker": "Docker रखें",
-  "Nothing to install.": "कुछ भी इंस्टॉल नहीं करना।",
   "Your data stays on this computer.": "आपका डेटा इसी कंप्यूटर पर रहता है।",
   "Connect to a server you or your team already run.":
     "उस सर्वर से कनेक्ट करें जिसे आप या आपकी टीम पहले से चलाते हैं।",
@@ -313,7 +312,6 @@ export const HI_MESSAGES: Record<string, string> = {
   "To pick, allow Zeyluna in System Settings > Privacy & Security > Accessibility.":
     "चुनने के लिए, सिस्टम सेटिंग्ज़ > गोपनीयता और सुरक्षा > ऐक्सेसिबिलिटी में Zeyluna को अनुमति दें।",
   "Turn on accessibility support to pick.": "चुनने के लिए ऐक्सेसिबिलिटी सहायता चालू करें।",
-  "Can’t reach the hosted instance": "Hosted instance से कनेक्ट नहीं हो पा रहा",
   "Can’t reach {host}": "{host} से कनेक्ट नहीं हो पा रहा",
   "Reconnecting…": "फिर से कनेक्ट हो रहा है…",
   "Switch server": "सर्वर बदलें",

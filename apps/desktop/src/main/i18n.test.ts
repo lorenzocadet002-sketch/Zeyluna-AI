@@ -27,7 +27,6 @@ const srcDir = path.resolve(import.meta.dirname, "..");
 /** Product and vendor names the setup page shows as they are. */
 const UNTRANSLATED = new Set([
   "Zeyluna",
-  "Hosted instance",
   "Docker Desktop",
   "OrbStack",
   "Docker Engine",

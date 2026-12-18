@@ -215,7 +215,6 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
     "你的機器人和資料會一併移轉。Docker 只會停止，不會移除。",
   Move: "移轉",
   "Keep Docker": "繼續使用 Docker",
-  "Nothing to install.": "無需安裝。",
   "Your data stays on this computer.": "你的資料保留在這台電腦上。",
   "Connect to a server you or your team already run.": "連線到你或你的團隊已在執行的伺服器。",
   "Zeyluna needs Docker Desktop to run on this computer.":
@@ -305,7 +304,6 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
   "To pick, allow Zeyluna in System Settings > Privacy & Security > Accessibility.":
     "若要選取，請在「系統設定 > 隱私權與安全性 > 輔助使用」中允許 Zeyluna。",
   "Turn on accessibility support to pick.": "請開啟輔助使用支援以進行選取。",
-  "Can’t reach the hosted instance": "無法連線至 Hosted instance",
   "Can’t reach {host}": "無法連線至 {host}",
   "Reconnecting…": "正在重新連線…",
   "Switch server": "切換伺服器",

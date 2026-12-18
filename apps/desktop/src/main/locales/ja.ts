@@ -231,7 +231,6 @@ export const JA_MESSAGES: Record<string, string> = {
     "ボットとデータは引き継がれます。Dockerは停止されますが、削除はされません。",
   Move: "移行",
   "Keep Docker": "Dockerを使い続ける",
-  "Nothing to install.": "インストール不要です。",
   "Your data stays on this computer.": "データはこのコンピュータに保存されます。",
   "Connect to a server you or your team already run.":
     "あなたやチームがすでに運用しているサーバーに接続します。",
@@ -324,7 +323,6 @@ export const JA_MESSAGES: Record<string, string> = {
     "選択するには、システム設定 > プライバシーとセキュリティ > アクセシビリティ で Zeyluna を許可してください。",
   "Turn on accessibility support to pick.":
     "選択するには、アクセシビリティのサポートをオンにしてください。",
-  "Can’t reach the hosted instance": "Hosted instanceに接続できません",
   "Can’t reach {host}": "{host}に接続できません",
   "Reconnecting…": "再接続しています…",
   "Switch server": "サーバーを切り替え",

@@ -292,7 +292,7 @@ describe("account preferences", () => {
     expect(credential?.enabledModelIds).toEqual(["main-b", "own-a"]);
   });
 
-  it("keeps an unconfigured catalog offline unless explicitly requested", async () => {
+  it("searches the built-in catalog locally and never calls a hosted directory", async () => {
     const { actor, deps } = preferencesDeps("robot");
     const fetch = vi.fn().mockResolvedValue(
       new Response(JSON.stringify({ results: [] }), {
@@ -312,10 +312,14 @@ describe("account preferences", () => {
         { prefix: "/rpc", context: { actor } },
       );
     const response = await request();
-    await expect(response.json()).resolves.toEqual({ json: { enabled: false, results: [] } });
+    const body = (await response.json()) as {
+      json: { enabled: boolean; results: { name: string }[] };
+    };
+    expect(body.json.enabled).toBe(true);
+    expect(body.json.results.map((result) => result.name)).toContain("Notion");
     expect(fetch).not.toHaveBeenCalled();
     await request(true);
-    expect(fetch).toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it("accepts an avatar style from an older app without storing it", async () => {

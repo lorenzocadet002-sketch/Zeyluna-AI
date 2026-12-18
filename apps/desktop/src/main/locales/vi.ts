@@ -223,7 +223,6 @@ export const VI_MESSAGES: Record<string, string> = {
     "Trợ lý và dữ liệu của bạn sẽ được chuyển sang. Docker chỉ bị dừng, không bị gỡ.",
   Move: "Chuyển",
   "Keep Docker": "Giữ Docker",
-  "Nothing to install.": "Không cần cài gì.",
   "Your data stays on this computer.": "Dữ liệu của bạn nằm trên máy tính này.",
   "Connect to a server you or your team already run.":
     "Kết nối tới máy chủ mà bạn hoặc nhóm bạn đang chạy.",
@@ -314,7 +313,6 @@ export const VI_MESSAGES: Record<string, string> = {
   "To pick, allow Zeyluna in System Settings > Privacy & Security > Accessibility.":
     "Để chọn, hãy cho phép Zeyluna trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Trợ năng.",
   "Turn on accessibility support to pick.": "Bật hỗ trợ trợ năng để chọn.",
-  "Can’t reach the hosted instance": "Không thể kết nối tới Hosted instance",
   "Can’t reach {host}": "Không thể kết nối tới {host}",
   "Reconnecting…": "Đang kết nối lại…",
   "Switch server": "Đổi máy chủ",

@@ -227,7 +227,6 @@ export const UK_MESSAGES: Record<string, string> = {
     "Ваші боти й дані буде перенесено. Docker буде зупинено, але не видалено.",
   Move: "Перенести",
   "Keep Docker": "Залишити Docker",
-  "Nothing to install.": "Нічого встановлювати.",
   "Your data stays on this computer.": "Ваші дані залишаються на цьому комп'ютері.",
   "Connect to a server you or your team already run.":
     "Під'єднайтеся до сервера, який ви або ваша команда вже запускаєте.",
@@ -319,7 +318,6 @@ export const UK_MESSAGES: Record<string, string> = {
   "To pick, allow Zeyluna in System Settings > Privacy & Security > Accessibility.":
     "Щоб вибирати, дозвольте Zeyluna в Системні параметри > Приватність і безпека > Доступність.",
   "Turn on accessibility support to pick.": "Увімкніть підтримку доступності, щоб вибирати.",
-  "Can’t reach the hosted instance": "Не вдається підключитися до Hosted instance",
   "Can’t reach {host}": "Не вдається підключитися до {host}",
   "Reconnecting…": "Повторне підключення…",
   "Switch server": "Змінити сервер",

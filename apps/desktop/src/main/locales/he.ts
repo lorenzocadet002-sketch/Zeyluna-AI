@@ -222,7 +222,6 @@ export const HE_MESSAGES: Record<string, string> = {
     "הבוטים והנתונים שלכם יועברו. Docker ייעצר, לא יוסר.",
   Move: "העברה",
   "Keep Docker": "להשאיר את Docker",
-  "Nothing to install.": "אין מה להתקין.",
   "Your data stays on this computer.": "הנתונים שלכם נשארים במחשב הזה.",
   "Connect to a server you or your team already run.":
     "התחברות לשרת שאתם או הצוות שלכם כבר מפעילים.",
@@ -313,7 +312,6 @@ export const HE_MESSAGES: Record<string, string> = {
   "To pick, allow Zeyluna in System Settings > Privacy & Security > Accessibility.":
     "כדי לבחור, יש לאשר את Zeyluna בהגדרות מערכת > פרטיות ואבטחה > נגישות.",
   "Turn on accessibility support to pick.": "יש להפעיל תמיכה בנגישות כדי לבחור.",
-  "Can’t reach the hosted instance": "לא ניתן להתחבר אל Hosted instance",
   "Can’t reach {host}": "לא ניתן להתחבר אל {host}",
   "Reconnecting…": "מתחבר מחדש…",
   "Switch server": "החלפת שרת",

@@ -20,9 +20,7 @@
 
   function render(state) {
     if (!state) return;
-    heading.textContent = state.isCloud
-      ? t("Can’t reach the hosted instance")
-      : t("Can’t reach {host}", { host: state.host });
+    heading.textContent = t("Can’t reach {host}", { host: state.host });
     detail.textContent = state.detail;
     status.textContent = state.retrying ? t("Reconnecting…") : "";
     retryButton.disabled = state.retrying;

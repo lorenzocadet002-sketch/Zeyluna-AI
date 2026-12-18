@@ -100,7 +100,7 @@ export function IntegrationCatalogSearch({
       {lookup.eligible && (!searching || !search.data) ? (
         <NativeActionButton
           fill={false}
-          label={t`Search public MCP directory`}
+          label={t`Search built-in MCP catalog`}
           busy={fetching}
           onPress={() => (searching ? void search.refetch() : setAsked(trimmed))}
           prominence="secondary"

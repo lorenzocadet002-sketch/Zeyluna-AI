@@ -3,8 +3,57 @@ import { deadlineSignal } from "../primitives/async.js";
 import { ClientError } from "../primitives/client-error.js";
 import { cancelResponseBody } from "../primitives/http-response.js";
 import { isRecord } from "../primitives/records.js";
+import { MCP_SOURCE_PRESETS } from "./mcp-source-presets.js";
 
-export const PUBLIC_INTEGRATION_CATALOG_URL = "https://integrations.sh";
+/**
+ * The built-in catalog: the MCP and integration presets shipped inside the
+ * application, searched locally. No hosted directory is contacted, so search
+ * keeps working offline and on a self-hosted instance. An operator may still
+ * point INTEGRATIONS_CATALOG_URL at a catalog they run themselves; that is
+ * their explicit choice, never a default.
+ */
+export function searchEmbeddedIntegrationCatalog(query: string): IntegrationCatalogResult[] {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (terms.length === 0) return [];
+  const scored: { score: number; result: IntegrationCatalogResult }[] = [];
+  for (const preset of MCP_SOURCE_PRESETS) {
+    const haystack = `${preset.id} ${preset.name} ${preset.description ?? ""}`.toLowerCase();
+    if (!terms.every((term) => haystack.includes(term))) continue;
+    const source = preset.url ?? preset.defaultUrl ?? null;
+    let domain = preset.id;
+    try {
+      domain = new URL(preset.site ?? "").hostname.replace(/^www\./, "");
+    } catch {
+      // A preset without a parseable site keeps its id as the domain label.
+    }
+    const nameHit = terms.some((term) => preset.name.toLowerCase().includes(term));
+    scored.push({
+      score: (nameHit ? 2 : 0) + (preset.featured ? 1 : 0),
+      result: {
+        domain,
+        name: preset.name,
+        description: preset.description ?? "",
+        pageUrl: preset.site ?? null,
+        surfaces: [
+          {
+            kind: "mcp",
+            slug: preset.id,
+            source,
+            auth: preset.signIn
+              ? { type: "oauth", headerName: null, note: null }
+              : preset.noAuth
+                ? { type: "none", headerName: null, note: null }
+                : { type: "bearer", headerName: null, note: null },
+          },
+        ],
+      },
+    });
+  }
+  return scored
+    .sort((a, b) => b.score - a.score)
+    .slice(0, SEARCH_LIMIT)
+    .map(({ result }) => result);
+}
 
 const RESPONSE_LIMIT = 1_000_000;
 const SEARCH_LIMIT = 8;

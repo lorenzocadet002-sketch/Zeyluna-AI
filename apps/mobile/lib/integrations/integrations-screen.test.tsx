@@ -1798,7 +1798,7 @@ it("offers Connect on a catalog server whose sign-in failed", async () => {
   await act(async () => catalog.resolve([]));
   await settle();
   await searchFor("tracker");
-  await press("Search public MCP directory");
+  await press("Search built-in MCP catalog");
   await press("Connect");
 
   expect(container.querySelector('[data-testid="registered-mcp-server"]')?.textContent).toBe(
@@ -1819,7 +1819,7 @@ it("shows a catalog server added while another category was open", async () => {
   await act(async () => catalog.resolve([]));
   await settle();
   await searchFor("tracker");
-  await press("Search public MCP directory");
+  await press("Search built-in MCP catalog");
   await press("Connect");
   await press("Security & Ops");
   await act(async () => browser.resolve({ type: "cancel" }));
@@ -1842,7 +1842,7 @@ it("opens the credential form for a catalog server that needs a token", async ()
   await act(async () => catalog.resolve([]));
   await settle();
   await searchFor("tracker");
-  await press("Search public MCP directory");
+  await press("Search built-in MCP catalog");
 
   await press("Connect");
   expect(container.querySelector('input[placeholder="Bearer token"]')).not.toBeNull();
@@ -1865,7 +1865,7 @@ it("does not say nothing matched when the screen lists a match but the catalog f
   await act(async () => catalog.resolve([item]));
   await settle();
   await searchFor("example");
-  await press("Search public MCP directory");
+  await press("Search built-in MCP catalog");
 
   expect(container.textContent).toContain("Example app");
   expect(container.textContent).not.toContain("No apps match your search.");

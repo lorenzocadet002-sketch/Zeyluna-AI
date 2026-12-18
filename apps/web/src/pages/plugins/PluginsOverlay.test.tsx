@@ -185,7 +185,7 @@ async function type(input: HTMLInputElement, value: string) {
 
 function publicCatalogRow() {
   return Array.from(host.querySelectorAll("button")).find((button) =>
-    button.textContent?.startsWith("Search public MCP directory for"),
+    button.textContent?.startsWith("Search built-in MCP catalog for"),
   );
 }
 

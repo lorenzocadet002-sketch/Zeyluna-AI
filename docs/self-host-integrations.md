@@ -241,10 +241,10 @@ person's account also needs Full Access to the mailbox in Exchange, and a tenant
 consent to the `.Shared` permissions. A new config affects new connections only, so people connected
 before the change must disconnect and reconnect Outlook.
 
-`INTEGRATIONS_CATALOG_URL` points API connector search at an
-[integrations.sh](https://integrations.sh/)-compatible catalog, such as a mirror you host. Give the
-base URL. Zeyluna appends `api/search`. With the setting unset, **Search public MCP directory** can still
-search the public directory on demand. Each service handles its own authorization.
+Connector search uses the catalog built into Zeyluna by default; no hosted directory is
+contacted. `INTEGRATIONS_CATALOG_URL` optionally points API connector search at a compatible
+catalog you run yourself. Give the base URL; Zeyluna appends `api/search`. Each service handles
+its own authorization.
 
 ## Messaging apps
 

@@ -50,11 +50,6 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
-msgid "Transcription paused. {reason}"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: packages/i18n/src/meeting.ts
 msgid "Chat privacy could not be verified. Get permission to record and transcribe. A copy of the audio is saved on this device. Sending to chat is disabled."
 msgstr "Не удалось проверить конфиденциальность чата. Получите разрешение на запись и транскрипцию. Копия аудио сохраняется на этом устройстве. Отправка в чат отключена."
 
@@ -77,6 +72,11 @@ msgstr "Транскрипция приостановлена. Не удалос
 #: packages/i18n/src/meeting.ts
 msgid "Review AI data sharing in Account settings to resume transcription."
 msgstr "Проверьте передачу данных ИИ в настройках аккаунта, чтобы возобновить транскрипцию."
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/meeting.ts
+msgid "Transcription paused. {reason}"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
@@ -14692,14 +14692,22 @@ msgstr "Поиск ботов"
 msgid "Search bots, actions, and settings"
 msgstr "Поиск ботов, действий и настроек"
 
+#: apps/web/src/components/integrations/IntegrationSetup.tsx
+msgid "Search built-in catalog"
+msgstr ""
+
+#: apps/mobile/components/integrations/integration-catalog-search.tsx
+msgid "Search built-in MCP catalog"
+msgstr ""
+
+#: apps/web/src/pages/plugins/plugin-browse.tsx
+msgid "Search built-in MCP catalog for “{term}”"
+msgstr ""
+
 #: apps/web/src/pages/plugins/add-menu.tsx
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "Поиск по домену"
-
-#: apps/web/src/components/integrations/IntegrationSetup.tsx
-msgid "Search integrations.sh"
-msgstr "Поиск integrations.sh"
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Search mail"
@@ -14716,14 +14724,6 @@ msgstr "Поиск по почте…"
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
 msgid "Search models"
 msgstr "Поиск моделей"
-
-#: apps/mobile/components/integrations/integration-catalog-search.tsx
-msgid "Search public MCP directory"
-msgstr "Поиск в публичном каталоге MCP"
-
-#: apps/web/src/pages/plugins/plugin-browse.tsx
-msgid "Search public MCP directory for “{term}”"
-msgstr "Искать «{term}» в публичном каталоге MCP"
 
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Search records"

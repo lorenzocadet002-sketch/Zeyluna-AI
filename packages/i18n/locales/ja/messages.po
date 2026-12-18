@@ -50,11 +50,6 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
-msgid "Transcription paused. {reason}"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: packages/i18n/src/meeting.ts
 msgid "Chat privacy could not be verified. Get permission to record and transcribe. A copy of the audio is saved on this device. Sending to chat is disabled."
 msgstr "チャットのプライバシーを確認できませんでした。録音と文字起こしの許可を得てください。音声のコピーはこのデバイスに保存されます。チャットへの送信は無効です。"
 
@@ -77,6 +72,11 @@ msgstr "文字起こしを一時停止しました。このデバイスで保存
 #: packages/i18n/src/meeting.ts
 msgid "Review AI data sharing in Account settings to resume transcription."
 msgstr "文字起こしを再開するには、アカウント設定でAIデータ共有を確認してください。"
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/meeting.ts
+msgid "Transcription paused. {reason}"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
@@ -14692,14 +14692,22 @@ msgstr "ボットを検索"
 msgid "Search bots, actions, and settings"
 msgstr "ボット、操作、設定を検索"
 
+#: apps/web/src/components/integrations/IntegrationSetup.tsx
+msgid "Search built-in catalog"
+msgstr ""
+
+#: apps/mobile/components/integrations/integration-catalog-search.tsx
+msgid "Search built-in MCP catalog"
+msgstr ""
+
+#: apps/web/src/pages/plugins/plugin-browse.tsx
+msgid "Search built-in MCP catalog for “{term}”"
+msgstr ""
+
 #: apps/web/src/pages/plugins/add-menu.tsx
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "ドメインで検索"
-
-#: apps/web/src/components/integrations/IntegrationSetup.tsx
-msgid "Search integrations.sh"
-msgstr "integrations.shを検索"
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Search mail"
@@ -14716,14 +14724,6 @@ msgstr "メールを検索…"
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
 msgid "Search models"
 msgstr "モデルを検索"
-
-#: apps/mobile/components/integrations/integration-catalog-search.tsx
-msgid "Search public MCP directory"
-msgstr "公開MCPディレクトリを検索"
-
-#: apps/web/src/pages/plugins/plugin-browse.tsx
-msgid "Search public MCP directory for “{term}”"
-msgstr "公開MCPディレクトリで「{term}」を検索"
 
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Search records"

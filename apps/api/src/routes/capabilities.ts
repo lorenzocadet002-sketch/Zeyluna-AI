@@ -39,7 +39,7 @@ import {
 } from "@rakazo/db";
 import { requireAdmin } from "../auth/admins.js";
 import {
-  PUBLIC_INTEGRATION_CATALOG_URL,
+  searchEmbeddedIntegrationCatalog,
   searchIntegrationCatalog,
 } from "../integrations/integration-catalog.js";
 import type { DeviceFlowPreset } from "../integrations/mcp-device-flow.js";
@@ -324,10 +324,13 @@ export function capabilitiesRoutes(ctx: RouterContext) {
         }),
       },
       catalogSearch: authed.capabilities.catalogSearch.handler(async ({ context, input }) => {
-        const baseUrl =
-          deps.env.integrationsCatalogUrl ??
-          (input.usePublicCatalog ? PUBLIC_INTEGRATION_CATALOG_URL : undefined);
-        if (!baseUrl) return { enabled: false, results: [] };
+        // The catalog ships inside the application and is searched locally.
+        // An operator-configured catalog URL is their explicit choice and
+        // still wins; no hosted directory is contacted by default.
+        const baseUrl = deps.env.integrationsCatalogUrl;
+        if (!baseUrl) {
+          return { enabled: true, results: searchEmbeddedIntegrationCatalog(input.query) };
+        }
         const results = await searchIntegrationCatalog({
           baseUrl,
           query: input.query,

@@ -232,7 +232,6 @@ export const AR_MESSAGES: Record<string, string> = {
     "تُنقل بوتاتك وبياناتك. يُوقَف Docker ولا يُزال.",
   Move: "نقل",
   "Keep Docker": "الإبقاء على Docker",
-  "Nothing to install.": "لا يوجد ما يلزم تثبيته.",
   "Your data stays on this computer.": "تبقى بياناتك على هذا الحاسوب.",
   "Connect to a server you or your team already run.": "اتصل بخادم تشغّله أنت أو فريقك بالفعل.",
   "Zeyluna needs Docker Desktop to run on this computer.":
@@ -323,7 +322,6 @@ export const AR_MESSAGES: Record<string, string> = {
   "To pick, allow Zeyluna in System Settings > Privacy & Security > Accessibility.":
     "للاختيار، اسمح لـ Zeyluna في إعدادات النظام > الخصوصية والأمن > تسهيلات الاستخدام.",
   "Turn on accessibility support to pick.": "شغّل دعم تسهيلات الاستخدام للاختيار.",
-  "Can’t reach the hosted instance": "تعذّر الوصول إلى Hosted instance",
   "Can’t reach {host}": "تعذّر الوصول إلى {host}",
   "Reconnecting…": "جارٍ إعادة الاتصال…",
   "Switch server": "تبديل الخادم",

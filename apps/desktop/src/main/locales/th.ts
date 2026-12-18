@@ -215,7 +215,6 @@ export const TH_MESSAGES: Record<string, string> = {
     "บอทและข้อมูลของคุณจะย้ายมาด้วย โดย Docker จะถูกหยุด ไม่ได้ลบออก",
   Move: "ย้าย",
   "Keep Docker": "ใช้ Docker ต่อไป",
-  "Nothing to install.": "ไม่มีอะไรต้องติดตั้ง",
   "Your data stays on this computer.": "ข้อมูลของคุณอยู่บนคอมพิวเตอร์เครื่องนี้",
   "Connect to a server you or your team already run.": "เชื่อมต่อกับเซิร์ฟเวอร์ที่คุณหรือทีมของคุณเปิดใช้อยู่แล้ว",
   "Zeyluna needs Docker Desktop to run on this computer.":
@@ -304,7 +303,6 @@ export const TH_MESSAGES: Record<string, string> = {
   "To pick, allow Zeyluna in System Settings > Privacy & Security > Accessibility.":
     "หากต้องการเลือก ให้อนุญาต Zeyluna ใน การตั้งค่าระบบ > ความเป็นส่วนตัวและความปลอดภัย > การช่วยการเข้าถึง",
   "Turn on accessibility support to pick.": "เปิดการรองรับการช่วยการเข้าถึงเพื่อเลือก",
-  "Can’t reach the hosted instance": "ไม่สามารถเชื่อมต่อกับ Hosted instance ได้",
   "Can’t reach {host}": "ไม่สามารถเชื่อมต่อกับ {host} ได้",
   "Reconnecting…": "กำลังเชื่อมต่อใหม่…",
   "Switch server": "เปลี่ยนเซิร์ฟเวอร์",

@@ -125,7 +125,8 @@ function parseSubmissionEndpoint(source: string): string {
  * An approved MCP server has no repository, so it installs as a plugin made from its listing,
  * under a source of its own that pins the listing's content like a commit pins a repository's.
  */
-const LISTED_SERVER_SOURCE = "https://rakazo.com/mcp/";
+const LISTED_SERVER_SOURCE = "https://listed.zeyluna.local/mcp/"; // local marker, never fetched
+const LEGACY_LISTED_SERVER_SOURCE = "https://rakazo.com/mcp/"; // pre-catalog sources, read-only
 
 function listedServerPlugin(
   row: Pick<PluginSubmissionRow, "name" | "description" | "website">,
@@ -158,12 +159,15 @@ export function withListedServers(
   fetcher: PluginRepoFetcher,
 ): PluginRepoFetcher {
   return async (ref, signal, options) => {
-    if (!ref.gitUrl.startsWith(LISTED_SERVER_SOURCE)) {
+    const listedPrefix = [LISTED_SERVER_SOURCE, LEGACY_LISTED_SERVER_SOURCE].find((prefix) =>
+      ref.gitUrl.startsWith(prefix),
+    );
+    if (!listedPrefix) {
       return options ? fetcher(ref, signal, options) : fetcher(ref, signal);
     }
     const row = await prisma.pluginSubmission.findFirst({
       where: {
-        id: ref.gitUrl.slice(LISTED_SERVER_SOURCE.length),
+        id: ref.gitUrl.slice(listedPrefix.length),
         status: "approved",
         endpoint: { not: null },
       },

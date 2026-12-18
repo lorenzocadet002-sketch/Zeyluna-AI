@@ -156,7 +156,7 @@ export function addedMcpEndpoints(
   ]);
 }
 
-/** Debounce before auto-searching the public MCP directory when local catalogs have no match. */
+/** Debounce before auto-searching the built-in MCP catalog when local catalogs have no match. */
 export const PUBLIC_MCP_SEARCH_DEBOUNCE_MS = 300;
 
 export function publicMcpCatalogQuery(value: string, requestedQuery: string | null) {

@@ -12,7 +12,6 @@ import {
   parseStoredServers,
   parseStoredSetup,
   probeFailureMessage,
-  RAKAZO_CLOUD_URL,
   readProbeJson,
   resolveStartupTarget,
   safeExternalUrl,
@@ -190,15 +189,15 @@ describe("saved setup", () => {
     });
   });
 
-  it("saves Hosted instance as an existing server under the exact origin setup matches", () => {
-    // The setup window recognizes a saved Cloud choice by comparing against this constant.
-    expect(normalizeServerUrl(RAKAZO_CLOUD_URL)).toBe(RAKAZO_CLOUD_URL);
-    expect(parseSetupInput({ mode: "existing", serverUrl: RAKAZO_CLOUD_URL })).toEqual({
+  it("saves an existing server under the exact origin setup matches", () => {
+    const existing = "https://zeyluna.example.com";
+    expect(normalizeServerUrl(existing)).toBe(existing);
+    expect(parseSetupInput({ mode: "existing", serverUrl: existing })).toEqual({
       mode: "existing",
-      serverUrl: RAKAZO_CLOUD_URL,
+      serverUrl: existing,
     });
-    expect(parseSetupInput({ mode: "new", serverUrl: RAKAZO_CLOUD_URL })).toBeNull();
-    expect(servesBundledRenderer(RAKAZO_CLOUD_URL, false)).toBe(false);
+    expect(parseSetupInput({ mode: "new", serverUrl: existing })).toBeNull();
+    expect(servesBundledRenderer(existing, false)).toBe(false);
   });
 });
 
@@ -391,7 +390,7 @@ describe("probe failures", () => {
 });
 
 describe("saved servers", () => {
-  const cloud = { mode: "existing" as const, serverUrl: RAKAZO_CLOUD_URL };
+  const cloud = { mode: "existing" as const, serverUrl: "https://zeyluna.example.com" };
   const team = {
     mode: "existing" as const,
     serverUrl: "https://rakazo.example.com",

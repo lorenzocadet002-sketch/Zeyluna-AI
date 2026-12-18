@@ -50,11 +50,6 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
-msgid "Transcription paused. {reason}"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: packages/i18n/src/meeting.ts
 msgid "Chat privacy could not be verified. Get permission to record and transcribe. A copy of the audio is saved on this device. Sending to chat is disabled."
 msgstr "לא ניתן לאמת את פרטיות הצ׳אט. יש לקבל רשות להקליט ולתמלל. עותק של האודיו נשמר במכשיר הזה. השליחה לצ׳אט מושבתת."
 
@@ -77,6 +72,11 @@ msgstr "התמלול הושהה. לא ניתן לקרוא את האודיו הש
 #: packages/i18n/src/meeting.ts
 msgid "Review AI data sharing in Account settings to resume transcription."
 msgstr "יש לבדוק את שיתוף הנתונים עם AI בהגדרות החשבון כדי לחדש את התמלול."
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/meeting.ts
+msgid "Transcription paused. {reason}"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
@@ -14692,14 +14692,22 @@ msgstr "חיפוש בוטים"
 msgid "Search bots, actions, and settings"
 msgstr "חיפוש בוטים, פעולות והגדרות"
 
+#: apps/web/src/components/integrations/IntegrationSetup.tsx
+msgid "Search built-in catalog"
+msgstr ""
+
+#: apps/mobile/components/integrations/integration-catalog-search.tsx
+msgid "Search built-in MCP catalog"
+msgstr ""
+
+#: apps/web/src/pages/plugins/plugin-browse.tsx
+msgid "Search built-in MCP catalog for “{term}”"
+msgstr ""
+
 #: apps/web/src/pages/plugins/add-menu.tsx
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "חיפוש לפי דומיין"
-
-#: apps/web/src/components/integrations/IntegrationSetup.tsx
-msgid "Search integrations.sh"
-msgstr "חיפוש ב-integrations.sh"
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Search mail"
@@ -14716,14 +14724,6 @@ msgstr "חיפוש בדואר…"
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
 msgid "Search models"
 msgstr "חיפוש מודלים"
-
-#: apps/mobile/components/integrations/integration-catalog-search.tsx
-msgid "Search public MCP directory"
-msgstr "חיפוש במדריך ה-MCP הציבורי"
-
-#: apps/web/src/pages/plugins/plugin-browse.tsx
-msgid "Search public MCP directory for “{term}”"
-msgstr "חיפוש “{term}” במדריך ה-MCP הציבורי"
 
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Search records"

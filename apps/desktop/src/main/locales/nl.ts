@@ -231,7 +231,6 @@ export const NL_MESSAGES: Record<string, string> = {
     "Je bots en gegevens gaan mee. Docker wordt gestopt, niet verwijderd.",
   Move: "Overzetten",
   "Keep Docker": "Docker houden",
-  "Nothing to install.": "Niets te installeren.",
   "Your data stays on this computer.": "Je gegevens blijven op deze computer.",
   "Connect to a server you or your team already run.":
     "Maak verbinding met een server die jij of je team al draait.",
@@ -325,7 +324,6 @@ export const NL_MESSAGES: Record<string, string> = {
     "Sta Zeyluna toe in Systeeminstellingen > Privacy en beveiliging > Toegankelijkheid om te kiezen.",
   "Turn on accessibility support to pick.":
     "Zet ondersteuning voor toegankelijkheid aan om te kiezen.",
-  "Can’t reach the hosted instance": "Kan Hosted instance niet bereiken",
   "Can’t reach {host}": "Kan {host} niet bereiken",
   "Reconnecting…": "Opnieuw verbinden…",
   "Switch server": "Server wisselen",

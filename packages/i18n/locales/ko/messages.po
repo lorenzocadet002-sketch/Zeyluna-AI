@@ -50,11 +50,6 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
-msgid "Transcription paused. {reason}"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: packages/i18n/src/meeting.ts
 msgid "Chat privacy could not be verified. Get permission to record and transcribe. A copy of the audio is saved on this device. Sending to chat is disabled."
 msgstr "채팅 공개 범위를 확인할 수 없습니다. 녹음 및 텍스트 변환에 대한 동의를 받으세요. 오디오 사본은 이 기기에 저장됩니다. 채팅으로 보내기가 비활성화되었습니다."
 
@@ -77,6 +72,11 @@ msgstr "텍스트 변환이 일시 중지되었습니다. 이 기기에서 저�
 #: packages/i18n/src/meeting.ts
 msgid "Review AI data sharing in Account settings to resume transcription."
 msgstr "텍스트 변환을 다시 시작하려면 계정 설정에서 AI 데이터 공유를 확인하세요."
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/meeting.ts
+msgid "Transcription paused. {reason}"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
@@ -14692,14 +14692,22 @@ msgstr "Bot 검색"
 msgid "Search bots, actions, and settings"
 msgstr "봇, 작업, 설정 검색"
 
+#: apps/web/src/components/integrations/IntegrationSetup.tsx
+msgid "Search built-in catalog"
+msgstr ""
+
+#: apps/mobile/components/integrations/integration-catalog-search.tsx
+msgid "Search built-in MCP catalog"
+msgstr ""
+
+#: apps/web/src/pages/plugins/plugin-browse.tsx
+msgid "Search built-in MCP catalog for “{term}”"
+msgstr ""
+
 #: apps/web/src/pages/plugins/add-menu.tsx
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "도메인으로 검색"
-
-#: apps/web/src/components/integrations/IntegrationSetup.tsx
-msgid "Search integrations.sh"
-msgstr "integrations.sh 검색"
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Search mail"
@@ -14716,14 +14724,6 @@ msgstr "메일 검색…"
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
 msgid "Search models"
 msgstr "모델 검색"
-
-#: apps/mobile/components/integrations/integration-catalog-search.tsx
-msgid "Search public MCP directory"
-msgstr "공개 MCP 디렉터리 검색"
-
-#: apps/web/src/pages/plugins/plugin-browse.tsx
-msgid "Search public MCP directory for “{term}”"
-msgstr "공개 MCP 디렉터리에서 “{term}” 검색"
 
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Search records"

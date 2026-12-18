@@ -70,13 +70,12 @@ also asks to let Zeyluna control Messages; if you declined, allow it under **Aut
 
 GitHub, Linear and Notion can connect directly from Integrations without a managed app catalog.
 GitHub uses a personal access token and starts with read-only tools. Linear and Notion use browser
-sign-in. To look beyond the built-in entries, search for an app and choose **Search public MCP directory**
-to see public directory results alongside the other matches.
+sign-in. Search for an app and choose **Search built-in MCP catalog** to search the catalog shipped
+inside Zeyluna. No hosted directory is contacted.
 
 The **+** in **Integrations** adds tools that aren't in the catalog:
 
-- **MCP server**: any remote MCP server at an HTTPS address. **Browse MCP servers** searches a public
-  directory of them. A self-hosted server can also run local (stdio) MCP servers, which an admin
+- **MCP server**: any remote MCP server at an HTTPS address. **Browse MCP servers** searches the built-in catalog. A self-hosted server can also run local (stdio) MCP servers, which an admin
   adds; see [Tools and integrations](./self-host-integrations.md).
 - **OpenAPI** and **GraphQL**: point at an API's description and the bot can call it.
 - **Executor**: a tool gateway you sign in to with your Executor account. For a self-hosted

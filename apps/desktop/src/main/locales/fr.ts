@@ -229,7 +229,6 @@ export const FR_MESSAGES: Record<string, string> = {
     "Vos bots et vos données sont transférés. Docker est arrêté, pas supprimé.",
   Move: "Transférer",
   "Keep Docker": "Garder Docker",
-  "Nothing to install.": "Rien à installer.",
   "Your data stays on this computer.": "Vos données restent sur cet ordinateur.",
   "Connect to a server you or your team already run.":
     "Connectez-vous à un serveur que vous ou votre équipe exploitez déjà.",
@@ -325,7 +324,6 @@ export const FR_MESSAGES: Record<string, string> = {
     "Pour sélectionner, autorisez Zeyluna dans Réglages Système > Confidentialité et sécurité > Accessibilité.",
   "Turn on accessibility support to pick.":
     "Activez la prise en charge de l'accessibilité pour sélectionner.",
-  "Can’t reach the hosted instance": "Impossible de joindre Hosted instance",
   "Can’t reach {host}": "Impossible de joindre {host}",
   "Reconnecting…": "Reconnexion…",
   "Switch server": "Changer de serveur",

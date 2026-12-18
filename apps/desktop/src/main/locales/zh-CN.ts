@@ -211,7 +211,6 @@ export const ZH_CN_MESSAGES: Record<string, string> = {
     "你的 Bot 和数据会一并迁移。Docker 只会被停止，不会被删除。",
   Move: "迁移",
   "Keep Docker": "继续使用 Docker",
-  "Nothing to install.": "无需安装。",
   "Your data stays on this computer.": "你的数据保留在这台电脑上。",
   "Connect to a server you or your team already run.": "连接到你或你的团队已在运行的服务器。",
   "Zeyluna needs Docker Desktop to run on this computer.":
@@ -301,7 +300,6 @@ export const ZH_CN_MESSAGES: Record<string, string> = {
   "To pick, allow Zeyluna in System Settings > Privacy & Security > Accessibility.":
     "要进行选择，请在“系统设置 > 隐私与安全性 > 辅助功能”中允许 Zeyluna。",
   "Turn on accessibility support to pick.": "请打开辅助功能支持以进行选择。",
-  "Can’t reach the hosted instance": "无法连接到 Hosted instance",
   "Can’t reach {host}": "无法连接到 {host}",
   "Reconnecting…": "正在重新连接…",
   "Switch server": "切换服务器",

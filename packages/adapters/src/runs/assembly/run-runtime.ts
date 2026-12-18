@@ -17,8 +17,8 @@ import {
   availableChatApps,
   mcpSourcePresetsFor,
   messagingProviderName,
-  PUBLIC_INTEGRATION_CATALOG_URL,
   phoneCallSettings,
+  searchEmbeddedIntegrationCatalog,
   searchIntegrationCatalog,
   uploadSizeFromEnv,
 } from "@rakazo/core";
@@ -133,7 +133,7 @@ export interface RunRuntimeEnv extends PipedreamEnvironmentValues, DigitalOceanE
   inboundEmailDomain: string | undefined;
   /** The web app's origin; an ask sent to a chat app links to the bot's chat there. */
   webOrigin: string;
-  /** Optional integrations.sh-compatible catalog base URL. */
+  /** Optional operator-run catalog base URL (compatible search API). */
   integrationsCatalogUrl?: string;
 }
 
@@ -392,12 +392,14 @@ export function createRunRuntime(
     searchPublicMcpCatalog:
       executorDeps.searchPublicMcpCatalog ??
       ((query, signal) =>
-        searchIntegrationCatalog({
-          baseUrl: env.integrationsCatalogUrl ?? PUBLIC_INTEGRATION_CATALOG_URL,
-          query,
-          signal,
-          fetch: connectors.networkFetch,
-        })),
+        env.integrationsCatalogUrl
+          ? searchIntegrationCatalog({
+              baseUrl: env.integrationsCatalogUrl,
+              query,
+              signal,
+              fetch: connectors.networkFetch,
+            })
+          : Promise.resolve(searchEmbeddedIntegrationCatalog(query))),
     mcpEvents: connectors.mcpEvents,
     userCloudAgents: connectors.userCloudAgents,
     listConnectedPlugins: (userId) => connectors.integrationSettings.listConnectedPlugins(userId),

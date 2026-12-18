@@ -4,7 +4,7 @@ import { retryDelayMs } from "@rakazo/core";
 import { bestEffort } from "@rakazo/logging";
 import type { BrowserWindow, IpcMainInvokeEvent, WebContents } from "electron";
 import { desktopDirection, desktopLocale, desktopMessages, errorDetail } from "../i18n.js";
-import { probeFailureMessage, RAKAZO_CLOUD_URL } from "../setup/setup-config.js";
+import { probeFailureMessage } from "../setup/setup-config.js";
 
 /** Initial backoff and cap for automatic reconnects; stops after 5 attempts until focus/online/Retry. */
 export const OFFLINE_RETRY_BASE_MS = 2_000;
@@ -14,7 +14,6 @@ const MAX_OFFLINE_CRASH_RELOADS = 2;
 const FOCUS_RETRY_COOLDOWN_MS = 2_000;
 
 type OfflineRecoveryState = {
-  isCloud: boolean;
   host: string;
   detail: string;
   retrying: boolean;
@@ -122,7 +121,6 @@ export function enterOfflineRecovery(
   const contents = win.webContents;
   controllers.get(contents)?.dispose();
 
-  const isCloud = targetUrl === RAKAZO_CLOUD_URL;
   const host = hostFor(targetUrl);
   let detail = initialDetail;
   let retrying = false;
@@ -133,7 +131,7 @@ export function enterOfflineRecovery(
   let timer: ReturnType<typeof setTimeout> | undefined;
   let inFlight: Promise<void> | null = null;
 
-  const currentState = (): OfflineRecoveryState => ({ isCloud, host, detail, retrying });
+  const currentState = (): OfflineRecoveryState => ({ host, detail, retrying });
 
   const pushState = () => {
     if (disposed || win.isDestroyed() || contents.isDestroyed()) return;

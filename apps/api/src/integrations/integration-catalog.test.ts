@@ -1,8 +1,24 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   IntegrationCatalogUnavailableError,
+  searchEmbeddedIntegrationCatalog,
   searchIntegrationCatalog,
 } from "./integration-catalog.js";
+
+describe("searchEmbeddedIntegrationCatalog", () => {
+  it("searches the catalog shipped in the application, with no network call", () => {
+    const results = searchEmbeddedIntegrationCatalog("notion");
+    expect(results.length).toBeGreaterThan(0);
+    expect(results[0]).toMatchObject({ name: "Notion" });
+    expect(results[0]?.surfaces[0]).toMatchObject({
+      kind: "mcp",
+      source: "https://mcp.notion.com/mcp",
+      auth: { type: "oauth" },
+    });
+    expect(searchEmbeddedIntegrationCatalog("")).toEqual([]);
+    expect(searchEmbeddedIntegrationCatalog("zzz-no-such-app")).toEqual([]);
+  });
+});
 
 describe("searchIntegrationCatalog", () => {
   it("normalizes an integrations.sh-compatible feed and keeps unsupported surfaces visible", async () => {

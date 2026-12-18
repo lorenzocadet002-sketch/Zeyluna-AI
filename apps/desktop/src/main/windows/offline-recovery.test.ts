@@ -1,7 +1,9 @@
 import { EventEmitter } from "node:events";
 import type { BrowserWindow, WebContents } from "electron";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { RAKAZO_CLOUD_URL } from "../setup/setup-config.js";
+
+const SERVER_URL = "https://zeyluna.example.com";
+
 import {
   cancelOfflineRecovery,
   enterOfflineRecovery,
@@ -63,7 +65,7 @@ describe("offline recovery", () => {
     const load = vi.fn(async () => undefined);
     const onRecovered = vi.fn();
 
-    enterOfflineRecovery(win, RAKAZO_CLOUD_URL, "Timed out reaching that address.", {
+    enterOfflineRecovery(win, SERVER_URL, "Timed out reaching that address.", {
       probe,
       load,
       onRecovered,
@@ -73,8 +75,7 @@ describe("offline recovery", () => {
     expect(isOfflineRecovering(win)).toBe(true);
     expect(win.loadFile).toHaveBeenCalledTimes(1);
     expect(offlineStateFor(webContents)).toMatchObject({
-      isCloud: true,
-      host: "app.rakazo.com",
+      host: "zeyluna.example.com",
       detail: "Timed out reaching that address.",
       retrying: false,
     });
@@ -92,7 +93,7 @@ describe("offline recovery", () => {
     // Second scheduled retry succeeds and hands the window back to the app.
     await vi.advanceTimersByTimeAsync(OFFLINE_RETRY_BASE_MS * 2);
     expect(probe).toHaveBeenCalledTimes(2);
-    expect(load).toHaveBeenCalledWith(win, RAKAZO_CLOUD_URL);
+    expect(load).toHaveBeenCalledWith(win, SERVER_URL);
     expect(onRecovered).toHaveBeenCalledTimes(1);
     expect(isOfflineRecovering(win)).toBe(false);
     expect(offlineStateFor(webContents)).toBeNull();
@@ -137,7 +138,7 @@ describe("offline recovery", () => {
 
   it("accepts offline IPC only from the bundled offline page main frame", () => {
     const { win, webContents, mainFrame } = createFakeWindow();
-    enterOfflineRecovery(win, RAKAZO_CLOUD_URL, "Could not reach that address.", {
+    enterOfflineRecovery(win, SERVER_URL, "Could not reach that address.", {
       probe: vi.fn(async () => new Error("ECONNREFUSED")),
       load: vi.fn(async () => undefined),
       onRecovered: vi.fn(),
@@ -148,7 +149,7 @@ describe("offline recovery", () => {
     expect(
       fromOfflineFrame({
         sender: webContents,
-        senderFrame: { url: "https://app.rakazo.com/" } as never,
+        senderFrame: { url: "https://zeyluna.example.com/" } as never,
       }),
     ).toBe(false);
     expect(fromOfflineFrame({ sender: webContents, senderFrame: null })).toBe(false);

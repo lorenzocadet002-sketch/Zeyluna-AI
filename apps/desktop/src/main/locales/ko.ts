@@ -224,7 +224,6 @@ export const KO_MESSAGES: Record<string, string> = {
     "봇과 데이터가 함께 옮겨집니다. Docker는 삭제되지 않고 중지됩니다.",
   Move: "옮기기",
   "Keep Docker": "Docker 유지",
-  "Nothing to install.": "설치할 것이 없습니다.",
   "Your data stays on this computer.": "데이터가 이 컴퓨터에 보관됩니다.",
   "Connect to a server you or your team already run.":
     "나 또는 팀이 이미 운영 중인 서버에 연결합니다.",
@@ -316,7 +315,6 @@ export const KO_MESSAGES: Record<string, string> = {
   "To pick, allow Zeyluna in System Settings > Privacy & Security > Accessibility.":
     "선택하려면 시스템 설정 > 개인정보 보호 및 보안 > 손쉬운 사용에서 Zeyluna를 허용하세요.",
   "Turn on accessibility support to pick.": "선택하려면 접근성 지원을 켜세요.",
-  "Can’t reach the hosted instance": "Hosted instance에 연결할 수 없습니다",
   "Can’t reach {host}": "{host}에 연결할 수 없습니다",
   "Reconnecting…": "다시 연결하는 중…",
   "Switch server": "서버 변경",
