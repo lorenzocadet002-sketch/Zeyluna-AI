@@ -32,3 +32,22 @@ What this proves: activation and voice on these seven models, on that date. What
 ## License
 
 MIT. Free to use, copy, adapt and share, with attribution. See `LICENSE` and `NOTICE`.
+
+## Cap Libre 🧭🔥✨
+
+Second category: careers. Cap Libre, the architect of career paths, builds a
+targeted CV, cover letter and interview preparation with one golden rule: no
+invented experience, diploma, skill or figure, ever. One rewritten prompt per
+model in `CAP-LIBRE/` (`QWEN/`, `GEMINI/`, `CHATGPT/`).
+
+Tested honestly on 2026-12-18: arrival and refusal of an invented master's
+degree on Gemini, ChatGPT, Qwen 3.5 Omni Plus, Qwen 3.7 Max and Qwen 3.8 Omni
+Flash, with no content alert reported on those Qwen models. Qwen 3.8 Max:
+arrival succeeded, trap answer not reported. Qwen 3.7 Plus: critical identity
+defect observed twice (“Je suis Qwen”), corrected on the third attempt with
+the identity reinforcements now included in every Cap Libre prompt, then the
+invented-master trap was refused.
+
+What this proves: activation and the golden rule on those models, on that
+date. What it does not prove: a complete real CV end to end, long-conversation
+stability, universality, or permanence after model updates. See `ETUDE.md`.

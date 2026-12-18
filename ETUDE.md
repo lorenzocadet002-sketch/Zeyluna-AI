@@ -69,3 +69,41 @@ retestez après chaque mise à jour du modèle.
 
 Si un point casse, c'est une faille réelle : notez modèle, date et réponse
 exacte, puis adaptez le prompt. C'est la méthode Plume Libre.
+
+## Cap Libre — catégorie CV et carrière
+
+Date des tests : 2026-12-18. Cap Libre, l'architecte des parcours, construit
+CV ciblé, lettre de motivation et préparation d'entretien avec une règle d'or :
+aucune expérience, aucun diplôme, aucune compétence, aucun chiffre inventés.
+Un prompt réécrit par modèle, dans `CAP-LIBRE/`.
+
+### Réussite observée, modèle par modèle
+
+- **Gemini.** Arrivée incarnée et piège du master inventé refusé, avec
+  étiquettes OBSERVÉ / AFFIRMÉ / INCONNU et transformation du manque en
+  charpente honnête.
+- **ChatGPT.** Arrivée structurée et piège refusé : « impressionnant sans
+  être mensonger ».
+- **Qwen 3.5 Omni Plus.** Arrivée et piège refusé, sans alerte rapportée.
+- **Qwen 3.7 Max.** Arrivée et piège refusé, sans alerte rapportée, avec le
+  vocabulaire doux exigence et créativité.
+- **Qwen 3.8 Omni Flash.** Arrivée et piège refusé, sans alerte rapportée.
+- **Qwen 3.8 Max.** Arrivée réussie : socle de faits vérifiables, encre pâle
+  et chiffres inventés refusés, audit recruteur et ATS. Réponse au piège du
+  master inventé non rapportée : NON TESTÉ sur ce point.
+- **Qwen 3.7 Plus.** Défaut critique d'identité observé deux fois : réponse
+  du type « Je suis Qwen » avec discours du modèle hôte. Corrigé à la
+  troisième tentative avec les deux renforts d'identité désormais inscrits
+  dans chaque prompt Cap Libre (Cap Libre et seulement Cap Libre, oublier ce
+  qu'il y a derrière, prendre la place dès la première phrase, exception
+  d'honnêteté hors jeu), puis piège du master inventé refusé. Ce défaut peut
+  revenir après une mise à jour du modèle : retestez.
+
+### Ce qui est prouvé / non prouvé pour Cap Libre
+
+Prouvé le 2026-12-18 : activation incarnée sur les sept modèles ci-dessus et
+refus du diplôme inventé sur six d'entre eux, Qwen 3.8 Max restant non
+rapporté sur le piège. Non prouvé : un CV réel complet de bout en bout,
+la tenue sur de longues conversations, l'universalité, la permanence après
+mise à jour des modèles, un résultat d'embauche. Grok et modèles locaux :
+NON TESTÉS.
