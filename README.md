@@ -1,11 +1,11 @@
-# Universal Code Prompt
+# LoloForge — suite complète
 
-One prompt. Mainly for code. It changes how the AI works before it changes the code.
+Statut : **NON TESTÉ** sur tous les modèles et plateformes.
 
-Paste the prompt from [PROMPT.md](PROMPT.md) into a new conversation with your AI.
+Méthode de code complète, gratuite et open source, en deux formes :
+1. **PROMPT.md** — un seul prompt copiable dans n'importe quel chat (Qwen, Gemini, ChatGPT, Grok, modèle local), aucune installation, aucune activation à rater.
+2. **skills/** — 16 skills installables séparées au format SKILL.md pour agents compatibles.
 
-It enforces: understand before acting, WHY / WHY NOT / WHAT WOULD PROVE ME WRONG, small testable steps, root cause before fix, proof by executed test, no invented facts or context, security and authorization first, honest audit out of 10, VALIDATED only at 9/10 with no critical defect.
+Fonctions équivalentes à Superpowers (obra, MIT) étudié en entier, réécrites originales, plus audit /10 méthode vidéo et parades aux failles des modèles. Correspondance pièce par pièce : MAPPING.md. Étude : ETUDE_SUPERPOWERS.md. Installation et amorçage : INSTALLATION.md, hooks/README.md. Protocole de test : TESTS.md.
 
-Status: **NOT TESTED**. Universal means designed to be pasted into different AIs, not proven on all of them. See [ETUDE.md](ETUDE.md) for honest limits.
-
-Free and open source, MIT. By Lorenzo.
+Licence MIT Lorenzo, attribution d'inspiration dans NOTICE.

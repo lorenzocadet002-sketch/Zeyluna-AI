@@ -1,5 +1,7 @@
-Universal Code Prompt
-Copyright (c) 2026 Lorenzo
+LoloForge — suite originale de Lorenzo, licence MIT (voir LICENSE).
 
-Free and open source under the MIT License. See LICENSE.
-Status: NOT TESTED. No universality, compatibility or improvement is claimed beyond future documented tests.
+Inspiration de méthode : Superpowers par Jesse Vincent (obra) et contributeurs,
+https://github.com/obra/superpowers , licence MIT, Copyright (c) 2025 Jesse Vincent.
+Fonctions équivalentes étudiées puis réécrites en texte original ; aucun texte,
+script ou asset amont copié. Ajouts propres : prompt universel copiable,
+persona contremaître, audit /10, parades aux failles des modèles.
