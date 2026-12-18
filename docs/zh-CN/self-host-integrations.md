@@ -72,7 +72,7 @@ Zeyluna 会在传入的 access token 快过期前刷新授权并重启进程，�
 
 当 Outlook 登录没有请求对应的 `.Shared` 权限时，对共享邮箱的调用会被拒绝；Composio 默认 Outlook 配置创建的连接曾被观察到缺少该权限。要让机器人读取或代发共享邮箱，请在 Composio 控制台创建 Outlook auth config，列出默认权限加上需要的 `.Shared` 变体（`Mail.Read.Shared`、`Mail.ReadWrite.Shared`、`Mail.Send.Shared`），并让新的 Outlook 连接使用该配置。该用户的账号还需要在 Exchange 中拥有邮箱的 Full Access，租户管理员可能需要同意 `.Shared` 权限。新配置只影响新连接，因此修改前已连接的人必须断开并重新连接 Outlook。
 
-`INTEGRATIONS_CATALOG_URL` 让 API 连接器搜索指向兼容 [integrations.sh](https://integrations.sh/) 的目录，例如你托管的镜像。填写 base URL。Zeyluna 会追加 `api/search`。未设置时，**Search public MCP directory** 仍可按需搜索公共目录。每个服务自行处理授权。
+连接器搜索默认使用 Zeyluna 内置目录，不联系任何托管目录。`INTEGRATIONS_CATALOG_URL` 可选地让 API 连接器搜索指向你自己托管的兼容目录。填写 base URL，Zeyluna 会追加 `api/search`。每个服务自行处理授权。
 
 ## 消息应用
 

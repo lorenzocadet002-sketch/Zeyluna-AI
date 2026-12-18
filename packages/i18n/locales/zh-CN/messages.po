@@ -14694,15 +14694,15 @@ msgstr "搜索 Bot、操作和设置"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search built-in catalog"
-msgstr ""
+msgstr "搜索内置目录"
 
 #: apps/mobile/components/integrations/integration-catalog-search.tsx
 msgid "Search built-in MCP catalog"
-msgstr ""
+msgstr "搜索内置 MCP 目录"
 
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 msgid "Search built-in MCP catalog for “{term}”"
-msgstr ""
+msgstr "在内置 MCP 目录中搜索“{term}”"
 
 #: apps/web/src/pages/plugins/add-menu.tsx
 #: apps/web/src/pages/plugins/domain-search.tsx

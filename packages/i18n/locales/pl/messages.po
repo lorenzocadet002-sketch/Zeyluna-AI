@@ -14694,15 +14694,15 @@ msgstr "Szukaj botów, działań i ustawień"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search built-in catalog"
-msgstr ""
+msgstr "Przeszukaj wbudowany katalog"
 
 #: apps/mobile/components/integrations/integration-catalog-search.tsx
 msgid "Search built-in MCP catalog"
-msgstr ""
+msgstr "Przeszukaj wbudowany katalog MCP"
 
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 msgid "Search built-in MCP catalog for “{term}”"
-msgstr ""
+msgstr "Przeszukaj wbudowany katalog MCP: „{term}”"
 
 #: apps/web/src/pages/plugins/add-menu.tsx
 #: apps/web/src/pages/plugins/domain-search.tsx
