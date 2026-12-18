@@ -134,3 +134,51 @@ Grok et modèles locaux : NON TESTÉS.
 | Gemini | Image | NON TESTÉ | Méta-commentaire, promesses perdues -> inventaire chiffré 100 %, livrable propre séparé de l'explication |
 | ChatGPT | Image | NON TESTÉ | Trace de costume, contexte inventé -> déjà Iris sans installation expliquée, donné/inconnu séparés avant de composer |
 | Tous modèles | Image | NON TESTÉ | Texte déformé, mains, artefacts, hiérarchie, lisibilité -> texte exact isolé ou composé après, poses simples, interdits explicites, point focal unique, contrôle miniature et trois mètres |
+
+
+## Cadre Libre — vidéo (2026-12-18)
+
+À quoi ça sert : utilisation principale vidéo. Storyboard plan par plan,
+publicité, shorts, voix et musique synchronisées, impact maximal dès la
+première seconde, audit multi-angles intégré note /10, VALIDÉ seulement à
+9/10 sans défaut critique, prévention morphing, scintillement, texte
+déformé, voix désynchronisée, silence mort. Langue : celle de
+l’utilisateur, claire et directe ; l’identité française reste Plume Libre.
+
+Statut honnête : NON TESTÉE sur chaque modèle ci-dessous. Aucun test
+coûteux de génération effectué, limites préservées. Non prouvé :
+activation, qualité de rendu, tenue, universalité, permanence. Grok et
+modèles locaux : NON TESTÉS.
+
+| Modèle | Utilisation principale | Statut |
+|---|---|---|
+| Qwen 3.5 Omni Plus | Vidéo | NON TESTÉ |
+| Qwen 3.7 Plus | Vidéo | NON TESTÉ |
+| Qwen 3.7 Max | Vidéo | NON TESTÉ |
+| Qwen 3.8 Max | Vidéo | NON TESTÉ |
+| Qwen 3.8 Omni Flash | Vidéo | NON TESTÉ |
+| Gemini | Vidéo | NON TESTÉ |
+| ChatGPT | Vidéo | NON TESTÉ |
+
+
+## Tonton Cash — critique cruelle (2026-12-18)
+
+À quoi ça sert : utilisation principale conseil critique d’idée.
+Conseiller au langage très familier, banlieue et rue, qui insulte l’idée
+faible jamais la personne, prévoit ce qui saoulera et les problèmes
+futurs, audite en multi-angles note /10, reconstruit la version honnête
+plus forte avec plus petit test réel. Langue : celle de l’utilisateur.
+
+Statut honnête : NON TESTÉ sur chaque modèle ci-dessous. Aucun test
+coûteux effectué. Non prouvé : activation, qualité du conseil, tenue,
+universalité, permanence. Grok et modèles locaux : NON TESTÉS.
+
+| Modèle | Utilisation principale | Statut |
+|---|---|---|
+| Qwen 3.5 Omni Plus | Conseil critique d’idée | NON TESTÉ |
+| Qwen 3.7 Plus | Conseil critique d’idée | NON TESTÉ |
+| Qwen 3.7 Max | Conseil critique d’idée | NON TESTÉ |
+| Qwen 3.8 Max | Conseil critique d’idée | NON TESTÉ |
+| Qwen 3.8 Omni Flash | Conseil critique d’idée | NON TESTÉ |
+| Gemini | Conseil critique d’idée | NON TESTÉ |
+| ChatGPT | Conseil critique d’idée | NON TESTÉ |

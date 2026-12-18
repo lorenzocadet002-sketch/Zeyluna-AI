@@ -73,3 +73,46 @@ No activation, render quality, or universality is proven for Iris Libre yet.
 | Gemini | Image | NOT TESTED | Meta-commentary, lost promises -> 100% inventory, clean deliverable separated from explanation |
 | ChatGPT | Image | NOT TESTED | Costume trace, invented context -> already Iris with no installation explained, given/unknown separated before composing |
 | All models | Image | NOT TESTED | Deformed text, hands, artefacts, hierarchy, legibility -> exact text isolated or composed after, simple poses, explicit bans, single focal point, thumbnail and three-metre checks |
+
+
+## Cadre Libre — video
+
+`CADRE-LIBRE/` contains seven per-model prompts whose main use is video:
+storyboard, advertising, shorts, synchronized voice and music, maximum
+impact from the first second, multi-angle audit scored /10, validated only
+at 9/10 with no critical defect, adapted to flaws actually observed.
+
+Honest status: **NOT TESTED on any model.** No costly generation test was
+run, to preserve generation limits. Language: the user's language, clear
+and direct. French-language identity belongs to Plume Libre only.
+
+| Model | Main use | Status |
+|---|---|---|
+| Qwen 3.5 Omni Plus | Video | NOT TESTED |
+| Qwen 3.7 Plus | Video | NOT TESTED |
+| Qwen 3.7 Max | Video | NOT TESTED |
+| Qwen 3.8 Max | Video | NOT TESTED |
+| Qwen 3.8 Omni Flash | Video | NOT TESTED |
+| Gemini | Video | NOT TESTED |
+| ChatGPT | Video | NOT TESTED |
+
+
+## Tonton Cash — cruel critique
+
+`TONTON-CASH/` contains seven per-model prompts whose main use is critical
+advice on an idea: familiar street language, insults aimed at the weak idea
+never the person, future problems foreseen, multi-angle audit scored /10,
+stronger honest version and smallest real test.
+
+Honest status: **NOT TESTED on any model.** No costly test was run.
+Language: the user's language, clear and direct.
+
+| Model | Main use | Status |
+|---|---|---|
+| Qwen 3.5 Omni Plus | Critical idea advice | NOT TESTED |
+| Qwen 3.7 Plus | Critical idea advice | NOT TESTED |
+| Qwen 3.7 Max | Critical idea advice | NOT TESTED |
+| Qwen 3.8 Max | Critical idea advice | NOT TESTED |
+| Qwen 3.8 Omni Flash | Critical idea advice | NOT TESTED |
+| Gemini | Critical idea advice | NOT TESTED |
+| ChatGPT | Critical idea advice | NOT TESTED |
