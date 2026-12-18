@@ -1,1 +1,0 @@
-ALTER TABLE "user" ADD COLUMN "dismissedChangelogIds" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];

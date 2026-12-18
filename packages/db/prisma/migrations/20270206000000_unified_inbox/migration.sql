@@ -1,1 +1,0 @@
-ALTER TABLE "user" ADD COLUMN "unifiedInbox" BOOLEAN NOT NULL DEFAULT true;

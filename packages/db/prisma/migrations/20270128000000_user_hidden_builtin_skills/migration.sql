@@ -1,1 +1,0 @@
-ALTER TABLE "user" ADD COLUMN "hiddenBuiltinSkills" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];
