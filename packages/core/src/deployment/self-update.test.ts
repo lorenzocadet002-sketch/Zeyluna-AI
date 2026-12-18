@@ -65,16 +65,16 @@ describe("normalizeRepoUrl", () => {
 
 describe("repoIdentity", () => {
   it("treats every spelling of the same remote as one repository", () => {
-    const identity = "github.com/elie222/rakazo";
+    const identity = "github.com/lorenzocadet002-sketch/zeyluna-ai";
     expect(repoIdentity("https://github.com/lorenzocadet002-sketch/Zeyluna-AI")).toBe(identity);
     expect(repoIdentity("https://github.com/lorenzocadet002-sketch/Zeyluna-AI.git")).toBe(identity);
-    expect(repoIdentity("git@github.com:elie222/rakazo.git")).toBe(identity);
+    expect(repoIdentity("git@github.com:lorenzocadet002-sketch/Zeyluna-AI.git")).toBe(identity);
     expect(repoIdentity("ssh://git@github.com/Elie222/Rakazo")).toBe(identity);
     expect(repoIdentity("not a url")).toBeNull();
   });
 
   it("only calls the real upstream official", () => {
-    expect(isOfficialRepoUrl("git@github.com:elie222/rakazo.git")).toBe(true);
+    expect(isOfficialRepoUrl("git@github.com:lorenzocadet002-sketch/Zeyluna-AI.git")).toBe(true);
     expect(isOfficialRepoUrl("https://github.com/rakazobot/rakazo.git")).toBe(false);
     expect(isOfficialRepoUrl("git@github.com:rakazobot/rakazo.git")).toBe(false);
     expect(isOfficialRepoUrl("https://github.com/attacker/rakazo")).toBe(false);

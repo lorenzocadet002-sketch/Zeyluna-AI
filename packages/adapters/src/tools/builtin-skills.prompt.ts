@@ -1,7 +1,7 @@
 import { buildSkillMd } from "@rakazo/core";
 
 const RAKAZO_DOCS: ReadonlyArray<readonly [topics: string, url: string]> = [
-  ["Getting started, first bot, what Rakazo does", "https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/docs/index.md"],
+  ["Getting started, first bot, what Rakazo does", "https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/docs/getting-started.md"],
   [
     "Creating bots, chatting, bot settings, sidebar, search",
     "https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/docs/bots-and-chats.md",

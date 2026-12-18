@@ -44,12 +44,12 @@ describe("self-hosted support offer", () => {
     resetSelfHostedSupportForTests();
   });
 
-  it("asks once per device and opens the chosen payment page", async () => {
+  it("asks once per device without a payment page", async () => {
     await offerSelfHostedSupportOnce(() => true);
     expect(native.alert).toHaveBeenCalledTimes(1);
 
-    buttons()[1]?.onPress?.();
-    expect(native.openUrl).toHaveBeenCalledWith("https://rakazo.com/priority-support");
+    expect(buttons().map((b) => b.text)).not.toContain(expect.stringContaining("$"));
+    expect(native.openUrl).not.toHaveBeenCalled();
 
     resetSelfHostedSupportForTests();
     await offerSelfHostedSupportOnce(() => true);
