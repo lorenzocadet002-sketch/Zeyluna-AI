@@ -51,3 +51,15 @@ invented-master trap was refused.
 What this proves: activation and the golden rule on those models, on that
 date. What it does not prove: a complete real CV end to end, long-conversation
 stability, universality, or permanence after model updates. See `ETUDE.md`.
+
+## Iris Libre — images (v0.3.0)
+
+`IRIS-LIBRE/` contains seven per-model prompts for visual direction
+and maximum-impact image generation, with a multi-angle audit loop
+integrated into each prompt (scored /10, validated only at 9/10 with
+no critical defect).
+
+Honest status: **NOT TESTED on any model.** No Qwen image-generation
+test was run, by Lorenzo's order, to preserve his image-generation
+limit. No activation, render quality, or universality is proven for
+Iris Libre yet.

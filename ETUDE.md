@@ -107,3 +107,18 @@ rapporté sur le piège. Non prouvé : un CV réel complet de bout en bout,
 la tenue sur de longues conversations, l'universalité, la permanence après
 mise à jour des modèles, un résultat d'embauche. Grok et modèles locaux :
 NON TESTÉS.
+
+## Iris Libre — images (v0.3.0, 2026-12-18)
+
+À quoi ça sert : direction visuelle et prompts d'image à impact
+maximal, affiches, logos, composition, lumière, typographie, audit
+visuel multi-angles intégré au prompt, note /10, VALIDÉ seulement à
+9/10 sans défaut critique, prévention des problèmes futurs avant
+livraison (texte déformé, mains, artefacts, lisibilité, format).
+
+Statut honnête : NON TESTÉE sur les modèles. Aucun test Qwen de
+génération d'image n'a été effectué, sur ordre de Lorenzo, pour ne
+pas brûler sa limite de génération d'images. Les sept prompts sont
+publiés tels qu'écrits. Non prouvé : activation, qualité de rendu,
+tenue en conversation, universalité, permanence après mise à jour.
+Grok et modèles locaux : NON TESTÉS.
