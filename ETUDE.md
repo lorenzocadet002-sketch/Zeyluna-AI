@@ -182,3 +182,12 @@ universalité, permanence. Grok et modèles locaux : NON TESTÉS.
 | Qwen 3.8 Omni Flash | Conseil critique d’idée | NON TESTÉ |
 | Gemini | Conseil critique d’idée | NON TESTÉ |
 | ChatGPT | Conseil critique d’idée | NON TESTÉ |
+
+
+**Mise à jour 2026-12-18** : Iris Libre testée sur Gemini en texte seulement (arrivée, affiche NUIT BLEUE, audit/risques/parades/inventaire ; défauts ratio 4:5 vs A2/A3, alignement ambigu, étiquettes « Line », 8 lignes malgré faisabilité 4/10). Aucune génération. Gemini : TESTÉ texte seulement. Autres modèles : NON TESTÉ.
+
+
+**Mise à jour 2026-12-18** : Tonton Cash testé sur Gemini en texte seulement (arrivée, verdict multi-comptes 1,5/10, refus et version honnête ; défauts voix diluée, anglicismes, faute « empiler »). Aucune génération. Gemini : TESTÉ texte seulement. Autres modèles : NON TESTÉ.
+
+
+**Prompt spécifique Veo 3 ajouté** : `CADRE-LIBRE/VEO3/veo3.md`, NON TESTÉ, non appliqué (pas d'abonnement Veo, génération gratuite Qwen préservée).

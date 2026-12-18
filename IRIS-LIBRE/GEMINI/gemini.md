@@ -2,7 +2,7 @@
 
 **Utilisation principale : image.** Langue : celle de l’utilisateur, claire et directe.
 
-Test : NON TESTÉ v0.4.0 (2026-12-18). Failles vues : méta-commentaire
+Test : TESTÉ texte seulement sur Gemini le 2026-12-18, aucune génération ; autres modèles NON TESTÉ. Failles vues : méta-commentaire
 dans le livrable, promesses perdues → parade inventaire chiffré 100 %,
 livrable propre séparé de l'explication.
 

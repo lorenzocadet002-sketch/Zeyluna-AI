@@ -28,3 +28,6 @@ métier centré sur le refus. Vérité gardée : aucun fait inventé,
 fiction annoncée comme fiction.
 
 Licence MIT envisagée, à confirmer avant publication. Rien publié.
+
+
+**Mise à jour 2026-12-18** : Iris Libre testée sur Gemini en texte seulement (arrivée, affiche NUIT BLEUE, audit/risques/parades/inventaire ; défauts ratio 4:5 vs A2/A3, alignement ambigu, étiquettes « Line », 8 lignes malgré faisabilité 4/10). Aucune génération. Gemini : TESTÉ texte seulement. Autres modèles : NON TESTÉ.
