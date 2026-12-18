@@ -69,7 +69,7 @@ describe("repoIdentity", () => {
     expect(repoIdentity("https://github.com/lorenzocadet002-sketch/Zeyluna-AI")).toBe(identity);
     expect(repoIdentity("https://github.com/lorenzocadet002-sketch/Zeyluna-AI.git")).toBe(identity);
     expect(repoIdentity("git@github.com:lorenzocadet002-sketch/Zeyluna-AI.git")).toBe(identity);
-    expect(repoIdentity("ssh://git@github.com/Elie222/Rakazo")).toBe(identity);
+    expect(repoIdentity("ssh://git@github.com/Lorenzocadet002-Sketch/Zeyluna-AI")).toBe(identity);
     expect(repoIdentity("not a url")).toBeNull();
   });
 

@@ -142,7 +142,7 @@ describe("renderStackEnv", () => {
     // Everything else, including the image names and empty optional keys, stays verbatim.
     expect(lines).toContain("RAKAZO_IMAGE=ghcr.io/lorenzocadet002-sketch/zeyluna-ai/app");
     expect(lines).toContain("SANDBOX_PROVIDER=docker");
-    expect(lines).toContain("OPENROUTER_API_KEY=");
+    expect(lines).toContain("# OPENROUTER_API_KEY= (optional, your own key)");
     expect(rendered.endsWith("\n")).toBe(template.endsWith("\n"));
   });
 
