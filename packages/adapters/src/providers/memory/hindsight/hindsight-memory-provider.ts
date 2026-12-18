@@ -52,7 +52,7 @@ const RECALL_MAX_TOKENS = 4_096;
 const MAX_RECALL_BANKS = 10;
 const RECALL_BANK = /^[^\s/?#%\\,]{1,256}$/;
 // Space IDs include legacy identifiers, so the whole generated namespace is reserved.
-const RESERVED_BANK = /^rakazo-/i;
+const RESERVED_BANK = /^(rakazo|zeyluna)-/i;
 /** A failing extra bank is skipped this long; used only for recall. */
 const EXTRA_BANK_COOLDOWN_MS = 5 * 60_000;
 /** An extra bank still silent after this much of the recall timeout counts as failing. */
@@ -161,7 +161,7 @@ export function parseRecallBanks(value: string | undefined): string[] {
   }
   // Zeyluna's own banks are recalled automatically; another Space's must never be named.
   if (banks.some((bank) => RESERVED_BANK.test(bank))) {
-    throw new Error("Bank names starting with rakazo- are reserved.");
+    throw new Error("Bank names starting with rakazo- or zeyluna- are reserved.");
   }
   if (banks.length > MAX_RECALL_BANKS) throw new Error("recallBanks may list at most 10 banks");
   return banks;

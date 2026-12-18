@@ -119,7 +119,7 @@ If a question can be answered by exploring the codebase or available context, ex
   },
   {
     name: "Zeyluna",
-    description: "What Zeyluna is and how to use it: chat apps, computers, billing, hosting",
+    description: "What Zeyluna is and how to use it: apps, computers, billing, hosting",
     body: `Answer questions about Zeyluna itself from its docs. Fetch the matching page with web_fetch before answering, then answer briefly in your own words and link the page. If fetching fails or is unavailable, use only this index and currentRun and link the page. Never invent menus, buttons, or steps the page doesn't show. Account-specific facts (credit balance, plan, usage) aren't in the docs: point to the screen that shows them.
 
 ${RAKAZO_DOCS.map(([topics, url]) => `- ${topics}: ${url}`).join("\n")}

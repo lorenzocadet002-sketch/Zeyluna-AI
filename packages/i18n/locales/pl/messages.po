@@ -16,42 +16,42 @@ msgstr ""
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
 msgid "Get permission to record. Everyone in this space can read the transcript."
-msgstr ""
+msgstr "Uzyskaj zgodę na nagrywanie. Każdy w tej przestrzeni może przeczytać transkrypcję."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
 msgid "Auto-join calendar meetings"
-msgstr ""
+msgstr "Automatycznie dołączaj do spotkań z kalendarza"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
 msgid "Set up calendar access so your bot can join upcoming meetings automatically."
-msgstr ""
+msgstr "Skonfiguruj dostęp do kalendarza, aby bot mógł automatycznie dołączać do nadchodzących spotkań."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
 msgid "Join by link"
-msgstr ""
+msgstr "Dołącz przez link"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
 msgid "A meeting provider is connected. Ask the server administrator to enable this Space."
-msgstr ""
+msgstr "Dostawca spotkań jest połączony. Poproś administratora serwera o włączenie tej przestrzeni."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
 msgid "Connect a meeting provider on the server to join Google Meet, Zoom or Microsoft Teams calls."
-msgstr ""
+msgstr "Połącz dostawcę spotkań na serwerze, aby dołączać do rozmów Google Meet, Zoom lub Microsoft Teams."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
 msgid "Joining meetings by link is off for this Space."
-msgstr ""
+msgstr "Dołączanie do spotkań przez link jest wyłączone dla tej przestrzeni."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
 msgid "Transcription paused. {reason}"
-msgstr ""
+msgstr "Transkrypcja wstrzymana. {reason}"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
@@ -1193,7 +1193,7 @@ msgstr "/ miesiąc"
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "+ means some calls did not report this figure."
-msgstr ""
+msgstr "+ oznacza, że niektóre rozmowy nie zgłosiły tej liczby."
 
 #. placeholder {0}: nextStep.rewardCents
 #. placeholder {0}: step.rewardCents
@@ -1326,7 +1326,7 @@ msgstr "Token dostępu (opcjonalnie)"
 
 #: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Accessibility"
-msgstr ""
+msgstr "Dostępność"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/avatar-messages.ts
@@ -2062,7 +2062,7 @@ msgstr "Zezwól na zapis"
 
 #: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Allow Zeyluna to identify the text and controls you point to in other apps."
-msgstr ""
+msgstr "Zezwól Zeyluna na rozpoznawanie tekstu i elementów sterujących wskazywanych w innych aplikacjach."
 
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Zeyluna to use Speech Recognition and the microphone in System Settings."
@@ -2136,15 +2136,15 @@ msgstr "Zawsze zezwalaj"
 
 #: packages/i18n/src/approval-action.ts
 msgid "Always allow for these items"
-msgstr ""
+msgstr "Zawsze zezwalaj dla tych elementów"
 
 #: packages/i18n/src/approval-action.ts
 msgid "Always allow for these owners"
-msgstr ""
+msgstr "Zawsze zezwalaj dla tych właścicieli"
 
 #: packages/i18n/src/approval-action.ts
 msgid "Always allow for these recipients"
-msgstr ""
+msgstr "Zawsze zezwalaj dla tych odbiorców"
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Always allow routine updates"
@@ -2538,7 +2538,7 @@ msgstr "Poproś tego bota na czacie o utworzenie rutyny."
 
 #: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Ask your bot about anything on your screen."
-msgstr ""
+msgstr "Zapytaj bota o cokolwiek na ekranie."
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
@@ -2548,7 +2548,7 @@ msgstr "Poproś administratora serwera o pomoc lub skonfiguruj dostawcę poczty 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/messaging/DeploymentMessagingSection.tsx
 msgid "Ask your server operator to enable these apps."
-msgstr ""
+msgstr "Poproś operatora serwera o włączenie tych aplikacji."
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -2663,7 +2663,7 @@ msgstr "Autodołączanie"
 #: apps/mobile/app/meetings.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Auto-join calendar meetings"
-msgstr ""
+msgstr "Automatycznie dołączaj do spotkań z kalendarza"
 
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
@@ -2710,7 +2710,7 @@ msgstr "Awatar"
 
 #: apps/web/src/pages/shell/bots/avatar-download-menu.tsx
 msgid "Avatar actions"
-msgstr ""
+msgstr "Akcje awatara"
 
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Avatar Studio"
@@ -3440,7 +3440,7 @@ msgstr "Anuluj odpowiedź"
 #: apps/mobile/components/meetings/in-person-meeting.tsx
 #: apps/web/src/pages/shell/meetings/in-person-meeting.tsx
 msgid "Cancel send"
-msgstr ""
+msgstr "Anuluj wysyłanie"
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Canceled"
@@ -3651,7 +3651,7 @@ msgstr "Czaty i inne zadania"
 #: apps/mobile/lib/voice/VoiceIdLookupSection.tsx
 #: apps/web/src/pages/settings/VoiceIdLookupRow.tsx
 msgid "Check"
-msgstr ""
+msgstr "Sprawdź"
 
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
@@ -5347,7 +5347,7 @@ msgstr "Nie udało się wyeksportować dziennika."
 #: apps/mobile/lib/voice/VoiceIdLookupSection.tsx
 #: apps/web/src/pages/settings/VoiceIdLookupRow.tsx
 msgid "Could not find a voice with that ID"
-msgstr ""
+msgstr "Nie znaleziono głosu o tym ID"
 
 #: apps/mobile/lib/auth/use-subscription-sign-in.ts
 msgid "Could not finish sign-in"
@@ -5363,7 +5363,7 @@ msgstr "Nie udało się tego usłyszeć."
 
 #: apps/mobile/lib/calls/live-voice-client.ts
 msgid "Could not hear that. Please say it again."
-msgstr ""
+msgstr "Nie usłyszałem. Powiedz to jeszcze raz."
 
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/web/src/components/vault/VaultSettings.tsx
@@ -5829,7 +5829,7 @@ msgstr "Nie udało się połączyć z tym serwerem modelu"
 
 #: apps/web/src/pages/auth/ServerUpdateSection.tsx
 msgid "Could not read the server update status"
-msgstr ""
+msgstr "Nie udało się odczytać stanu aktualizacji serwera"
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/web/src/pages/shell/bots/use-agent-import-source.ts
@@ -6521,7 +6521,7 @@ msgstr "Nie udało się usunąć etykiety"
 
 #: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Couldn't finish setup. Try again."
-msgstr ""
+msgstr "Nie udało się dokończyć konfiguracji. Spróbuj ponownie."
 
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Couldn't install this app. Try again."
@@ -6560,7 +6560,7 @@ msgstr "Nie udało się wczytać stron."
 
 #: apps/web/src/pages/settings/messaging/DeploymentMessagingSection.tsx
 msgid "Couldn't load server chat apps"
-msgstr ""
+msgstr "Nie udało się wczytać aplikacji czatu serwera"
 
 #: apps/web/src/pages/bot-templates/SharedBotsPanel.tsx
 msgid "Couldn't load shared bots"
@@ -7054,11 +7054,11 @@ msgstr "Domyślne ({0})"
 
 #: apps/web/src/pages/settings/VoiceSpeechModelRow.tsx
 msgid "Default ({defaultLabel})"
-msgstr ""
+msgstr "Domyślne ({defaultLabel})"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Default ({defaultSpeechModelLabel})"
-msgstr ""
+msgstr "Domyślne ({defaultSpeechModelLabel})"
 
 #: packages/i18n/src/import-need.ts
 msgid "Default from Hermes"
@@ -7702,7 +7702,7 @@ msgstr "Pobierz dźwięk"
 
 #: apps/web/src/pages/shell/bots/avatar-download-menu.tsx
 msgid "Download avatar"
-msgstr ""
+msgstr "Pobierz awatar"
 
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "Download CSV"
@@ -8626,7 +8626,7 @@ msgstr "Wygeneruj portret"
 
 #: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
 msgid "Generate a set"
-msgstr ""
+msgstr "Wygeneruj zestaw"
 
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "Get a free month for each friend who starts a trial."
@@ -9095,7 +9095,7 @@ msgstr "Jeśli coś pójdzie nie tak"
 
 #: packages/i18n/src/voice.ts
 msgid "If the main voice service can’t connect, this backup receives your audio and call context. You can decline and still call."
-msgstr ""
+msgstr "Jeśli główna usługa głosowa nie może się połączyć, ta kopia zapasowa otrzyma Twój dźwięk i kontekst rozmowy. Możesz odmówić i nadal dzwonić."
 
 #: apps/web/src/pages/settings/PointAskSettings.tsx
 msgid "If the shortcut doesn't work on Wayland, have your desktop run this command. On GNOME, add it under Settings, Keyboard, Custom shortcuts."
@@ -9763,7 +9763,7 @@ msgstr "Pozwól botom używać tego komputera"
 
 #: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Let Zeyluna include a picture when you select an area. You can still pick text without this permission."
-msgstr ""
+msgstr "Zezwól Zeyluna na dołączanie obrazu przy zaznaczaniu obszaru. Bez tej zgody nadal możesz wybierać tekst."
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
@@ -11691,7 +11691,7 @@ msgstr "Nie wysłano. Dotknij, aby spróbować ponownie"
 #. js-lingui-explicit-id
 #: packages/i18n/src/import-need.ts
 msgid "kR-emp"
-msgstr ""
+msgstr "Nieobsługiwane w Zeyluna"
 
 #: apps/web/src/pages/shell/bots/import-status.ts
 msgid "Not supported in Zeyluna"
@@ -11700,7 +11700,7 @@ msgstr "Nieobsługiwane w Zeyluna"
 #. js-lingui-explicit-id
 #: packages/i18n/src/import-need.ts
 msgid "90AAFu"
-msgstr ""
+msgstr "Nieużywane przez Zeyluna"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -12081,7 +12081,7 @@ msgstr "Otwórz ustawienia"
 
 #: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Open System Settings"
-msgstr ""
+msgstr "Otwórz ustawienia systemowe"
 
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -12172,7 +12172,7 @@ msgstr "Lub wklej klucz API"
 #: apps/mobile/lib/voice/VoiceIdLookupSection.tsx
 #: apps/web/src/pages/settings/VoiceIdLookupRow.tsx
 msgid "Or use a voice ID"
-msgstr ""
+msgstr "Lub użyj ID głosu"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -12526,7 +12526,7 @@ msgstr "Wklej nowy klucz"
 #: apps/mobile/lib/voice/VoiceIdLookupSection.tsx
 #: apps/web/src/pages/settings/VoiceIdLookupRow.tsx
 msgid "Paste a voice ID"
-msgstr ""
+msgstr "Wklej ID głosu"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
@@ -12863,7 +12863,7 @@ msgstr "Naciśnij nowy skrót lub Esc, aby anulować"
 
 #: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Press the shortcut in another app, click what you want to ask about, then type your question."
-msgstr ""
+msgstr "Naciśnij skrót w innej aplikacji, kliknij to, o co chcesz zapytać, a potem wpisz pytanie."
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/skills.tsx
@@ -13304,7 +13304,7 @@ msgstr "Płyta winylowa"
 #: apps/web/src/pages/shell/meetings/in-person-meeting.tsx
 #: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
 msgid "Record in-person meeting"
-msgstr ""
+msgstr "Nagraj spotkanie na żywo"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
@@ -14640,7 +14640,7 @@ msgstr "Ekran nie jest połączony"
 
 #: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Screen Recording"
-msgstr ""
+msgstr "Nagrywanie ekranu"
 
 #: apps/web/src/pages/shell/point-ask/point-ask-layout.tsx
 msgid "Screen selections need a private chat. Click a bot’s name in Zeyluna, then choose Settings → Conversations → Private per member."
@@ -14839,7 +14839,7 @@ msgstr "Własny serwer"
 
 #: apps/web/src/pages/settings/messaging/DeploymentMessagingSection.tsx
 msgid "Self-hosted setup"
-msgstr ""
+msgstr "Konfiguracja self-hosted"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/paywall.tsx
@@ -14957,7 +14957,7 @@ msgstr "nadawca"
 #: apps/mobile/components/meetings/in-person-meeting.tsx
 #: apps/web/src/pages/shell/meetings/in-person-meeting.tsx
 msgid "Sending when transcription finishes…"
-msgstr ""
+msgstr "Wysyłanie po zakończeniu transkrypcji…"
 
 #: apps/mobile/app/(settings)/feedback/index.tsx
 #: apps/mobile/components/thread/failed-send-bubble.tsx
@@ -15083,7 +15083,7 @@ msgstr "Skonfiguruj {0}"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Set up server chat apps in the web or desktop app."
-msgstr ""
+msgstr "Skonfiguruj aplikacje czatu serwera w aplikacji internetowej lub desktopowej."
 
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Zeyluna"
@@ -15417,7 +15417,7 @@ msgstr "Wyświetlany jest ostatni odczyt"
 
 #: apps/mobile/components/thread/thread-error-notice.tsx
 msgid "Showing the last loaded messages."
-msgstr ""
+msgstr "Wyświetlanie ostatnio wczytanych wiadomości."
 
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/settings-search.ts
@@ -15479,7 +15479,7 @@ msgstr "Zaloguj się ponownie do {0}"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Sign in to let this bot use the server’s tools."
-msgstr ""
+msgstr "Zaloguj się, aby ten bot mógł używać narzędzi serwera."
 
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Sign in to the desktop app on a computer to let your bots use it."
@@ -15659,7 +15659,7 @@ msgstr "Pomiń {name} dla modelu"
 
 #: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Skip for now"
-msgstr ""
+msgstr "Pomiń na razie"
 
 #: apps/web/src/lib/models/localized-provider-hint.ts
 msgid "Skip or deploy key"
@@ -16042,7 +16042,7 @@ msgstr "Zatrzymaj i zapisz"
 #: apps/mobile/components/meetings/in-person-meeting.tsx
 #: apps/web/src/pages/shell/meetings/in-person-meeting.tsx
 msgid "Stop and send"
-msgstr ""
+msgstr "Zatrzymaj i wyślij"
 
 #: apps/mobile/components/composer/dictation-bar.tsx
 msgid "Stop dictating"
@@ -16172,7 +16172,7 @@ msgstr "Podsumowania i fakty"
 
 #: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "Summarize this"
-msgstr ""
+msgstr "Podsumuj to"
 
 #: apps/mobile/app/(settings)/bot-templates/share.tsx
 #: apps/web/src/components/bot-templates/share-bot-template-dialog.tsx
@@ -16406,7 +16406,7 @@ msgstr "To nie jest eksport z Grok Bot. Wklej całą odpowiedź Bota."
 
 #: apps/web/src/pages/shell/sidebar/PointAskOffer.tsx
 msgid "That shortcut is unavailable. Choose another one."
-msgstr ""
+msgstr "Ten skrót jest niedostępny. Wybierz inny."
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL did not look like a Zeyluna server"
@@ -17913,7 +17913,7 @@ msgstr "Użyj maksymalnie 512 liter, cyfr, _ lub -."
 #: apps/mobile/lib/voice/VoiceIdLookupSection.tsx
 #: apps/web/src/pages/settings/VoiceIdLookupRow.tsx
 msgid "Use voice"
-msgstr ""
+msgstr "Użyj głosu"
 
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 msgid "Use your bots from scripts and other agents"
@@ -18149,7 +18149,7 @@ msgstr "Czat głosowy nie jest gotowy na tym urządzeniu."
 #: apps/mobile/lib/voice/VoiceIdLookupSection.tsx
 #: apps/web/src/pages/settings/VoiceIdLookupRow.tsx
 msgid "Voice ID"
-msgstr ""
+msgstr "ID głosu"
 
 #: apps/web/src/pages/settings/settings-search.ts
 msgid "Voice provider"
@@ -18862,7 +18862,7 @@ msgstr "Środki Zeyluna"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
 msgid "Zeyluna is free to self-host. For help, email support.zeylunaai@gmail.com."
-msgstr ""
+msgstr "Zeyluna jest darmowa do samodzielnego hostowania. Pomoc: support.zeylunaai@gmail.com."
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
