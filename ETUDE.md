@@ -191,3 +191,8 @@ universalité, permanence. Grok et modèles locaux : NON TESTÉS.
 
 
 **Prompt spécifique Veo 3 ajouté** : `CADRE-LIBRE/VEO3/veo3.md`, NON TESTÉ, non appliqué (pas d'abonnement Veo, génération gratuite Qwen préservée).
+
+
+## Catégories ajoutées le 2026-12-18
+
+Code, documents professionnels, études, connecteurs et audit : README et sept prompts par modèle pour chacune. Statut honnête : NON TESTÉ pour chaque modèle, aucune génération coûteuse, aucune universalité prouvée.

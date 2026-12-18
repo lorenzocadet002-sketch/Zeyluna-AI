@@ -125,3 +125,8 @@ Language: the user's language, clear and direct.
 
 
 **Prompt spécifique Veo 3 ajouté** : `CADRE-LIBRE/VEO3/veo3.md`, NON TESTÉ, non appliqué (pas d'abonnement Veo, génération gratuite Qwen préservée).
+
+
+## New categories (2026-12-18)
+
+Code, professional documents, studies, connectors and audit categories added: CODE-LIBRE, DOCUMENTS-LIBRE, ETUDES-LIBRE, CONNECTEURS-LIBRE, AUDIT-LIBRE. Each has a README and seven per-model prompts. Status: NOT TESTED on every model. No costly generation was run.
