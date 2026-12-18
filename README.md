@@ -2,7 +2,7 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md)
 
-[![GitHub stars](https://img.shields.io/github/stars/elie222/rakazo?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/elie222/rakazo/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/elie222/rakazo?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/stargazers)
 [![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?labelColor=black&style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/RWwKa2Sn7h)
 [![Download on the App Store](https://img.shields.io/badge/App%20Store-Download%20for%20iPhone-black?labelColor=black&style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/rakazo/id6801531099)
 [![Get Android on Google Play](https://img.shields.io/badge/Google%20Play-Get%20the%20app-black?labelColor=black&style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.rakazo.app)
@@ -106,7 +106,7 @@ the installer installs Docker for you when run as root.
 
 ```bash
 mkdir -p rakazo && cd rakazo &&
-curl -fsSLO https://raw.githubusercontent.com/elie222/rakazo/main/infra/compose/install-images.sh &&
+curl -fsSLO https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/infra/compose/install-images.sh &&
 bash install-images.sh
 ```
 
@@ -134,7 +134,7 @@ Choose a one-click deployment option.
 
 - [Deploy on DigitalOcean](https://marketplace.digitalocean.com/apps/rakazo?refcode=de7fd0239eb7&action=deploy) (referral link)
 - [Deploy on Railway](https://railway.com/new/template/rakazo-template) ([setup guide](./infra/railway/README.md))
-- [Deploy on Render](https://render.com/deploy?repo=https://github.com/elie222/rakazo) ([setup guide](./infra/render/README.md))
+- [Deploy on Render](https://render.com/deploy?repo=https://github.com/lorenzocadet002-sketch/Zeyluna-AI) ([setup guide](./infra/render/README.md))
 
 Bots stay on when the backend runs on a server. Use the same installer on a VPS with 2 vCPUs and
 4 GB of RAM, then connect from the desktop app, the mobile app, or a browser.
@@ -155,7 +155,7 @@ You need Node.js 24.24.0 or newer in the 24.x line, or Node.js 26.15.0 or newer;
 and Docker. Node.js 25.x is not supported.
 
 ```bash
-git clone https://github.com/elie222/rakazo.git
+git clone https://github.com/lorenzocadet002-sketch/Zeyluna-AI.git
 cd rakazo
 cp .env.example .env
 ```

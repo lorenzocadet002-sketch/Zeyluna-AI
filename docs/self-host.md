@@ -15,7 +15,7 @@ Choose a one-click deployment option.
 
 - [Deploy on DigitalOcean](https://marketplace.digitalocean.com/apps/rakazo?refcode=de7fd0239eb7&action=deploy) (referral link) to create a Droplet with Rakazo preinstalled.
 - [Deploy on Railway](https://railway.com/new/template/rakazo-template) ([setup guide](../infra/railway/README.md))
-- [Deploy on Render](https://render.com/deploy?repo=https://github.com/elie222/rakazo) ([setup guide](../infra/render/README.md))
+- [Deploy on Render](https://render.com/deploy?repo=https://github.com/lorenzocadet002-sketch/Zeyluna-AI) ([setup guide](../infra/render/README.md))
 
 ## What you need
 
@@ -30,12 +30,12 @@ Choose a one-click deployment option.
 
 ## Published images (no checkout)
 
-Pull Postgres and `ghcr.io/elie222/rakazo/app` into any empty folder. No clone or image build.
+Pull Postgres and `ghcr.io/lorenzocadet002-sketch/zeyluna-ai/app` into any empty folder. No clone or image build.
 Requires Docker Engine 26+ (API 1.45+ for bot home volume subpaths), the Compose plugin, curl, and OpenSSL.
 
 ```bash
 mkdir -p rakazo && cd rakazo &&
-curl -fsSLO https://raw.githubusercontent.com/elie222/rakazo/main/infra/compose/install-images.sh &&
+curl -fsSLO https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/infra/compose/install-images.sh &&
 bash install-images.sh
 ```
 
@@ -50,7 +50,7 @@ when `RAKAZO_IMAGE_TAG` is one such as `v0.8.0`, the same commit for a `sha-<ful
 the newest stable release for `latest`. Other tags, such as `edge`, use `main`.
 
 `SANDBOX_PROVIDER` defaults to `docker`. The images Compose file runs a sandbox supervisor
-(from the app image, on the internal network only) and pulls `ghcr.io/elie222/rakazo/computer`.
+(from the app image, on the internal network only) and pulls `ghcr.io/lorenzocadet002-sketch/zeyluna-ai/computer`.
 Signup and local Docker computers work without an E2B account. Optional remote providers: set
 `SANDBOX_PROVIDER` to `e2b`, `novita`, `daytona`, `createos`, `boat`, or `digitalocean` and add the matching API key. The published-images
 Compose stack requires `SANDBOX_SUPERVISOR_TOKEN` for every provider; leave it empty and `compose up` fails closed.
@@ -95,7 +95,7 @@ Server panels that deploy a Compose file from a URL (Hostinger's Docker Manager,
 and similar) need no shell, installer or `.env`. Paste:
 
 ```text
-https://raw.githubusercontent.com/elie222/rakazo/main/infra/compose/docker-compose.standalone.yml
+https://raw.githubusercontent.com/lorenzocadet002-sketch/Zeyluna-AI/main/infra/compose/docker-compose.standalone.yml
 ```
 
 It is the images Compose file with one addition: on first start, a one-shot `secrets` service
@@ -314,7 +314,7 @@ node dist/cli/admin.js billing refund person@example.test EXAMPLE-0001 --confirm
 
 ## Reporting a problem
 
-Attach a diagnostics report to a [self-host issue](https://github.com/elie222/rakazo/issues/new?template=self-host.yml):
+Attach a diagnostics report to a [self-host issue](https://github.com/lorenzocadet002-sketch/Zeyluna-AI/issues/new?template=self-host.yml):
 
 ```bash
 docker compose -f docker-compose.images.yml exec api node dist/cli/diagnostics.js

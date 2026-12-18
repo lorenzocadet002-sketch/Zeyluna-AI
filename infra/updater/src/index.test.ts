@@ -140,7 +140,7 @@ describe("updater HTTP surface", () => {
     fixture.config.autoUpdateIntervalMs = 6 * 3_600_000;
     fixture.config.updateServices = ["api", "worker", "web", "supervisor", "computer"];
     let runningCommit = currentCommit;
-    let computerRef = "ghcr.io/elie222/rakazo/computer:latest";
+    let computerRef = "ghcr.io/lorenzocadet002-sketch/zeyluna-ai/computer:latest";
     const calls: Array<{ command: string; args: string[] }> = [];
     const run: UpdaterCommandRunner = async (command, args) => {
       calls.push({ command, args });
@@ -163,7 +163,7 @@ describe("updater HTTP surface", () => {
         );
       if (args.includes("up")) {
         runningCommit = targetCommit;
-        computerRef = `ghcr.io/elie222/rakazo/computer:sha-${targetCommit}`;
+        computerRef = `ghcr.io/lorenzocadet002-sketch/zeyluna-ai/computer:sha-${targetCommit}`;
       }
       return ok();
     };
@@ -751,7 +751,7 @@ describe("updater orchestration", () => {
 
   it.each([
     [
-      `failed to resolve reference "ghcr.io/elie222/rakazo/computer:sha-${targetCommit}": not found`,
+      `failed to resolve reference "ghcr.io/lorenzocadet002-sketch/zeyluna-ai/computer:sha-${targetCommit}": not found`,
       true,
     ],
     ["manifest unknown", true],
@@ -806,7 +806,7 @@ describe("updater orchestration", () => {
     const run: UpdaterCommandRunner = async (command, args) => {
       if (command === "git" && args.includes("--heads"))
         return ok(`${"3".repeat(40)}\trefs/heads/main\n`);
-      if (command === "docker" && args.includes("ghcr.io/elie222/rakazo/app:edge")) {
+      if (command === "docker" && args.includes("ghcr.io/lorenzocadet002-sketch/zeyluna-ai/app:edge")) {
         return ok(`${targetCommit}\n${targetCommit}\n`);
       }
       return ok();

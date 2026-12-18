@@ -239,7 +239,7 @@ describe("server request headers", () => {
 describe("startup target", () => {
   const saved = { mode: "existing", serverUrl: "https://rakazo.example.com" } as const;
 
-  it("opens Rakazo Cloud on a first launch", () => {
+  it("opens setup on a first launch", () => {
     expect(resolveStartupTarget({})).toEqual({
       kind: "app",
       url: RAKAZO_CLOUD_URL,
